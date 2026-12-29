@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>FP2級 スタディフィード | 定義・定理・注意・例題で学ぶ全6分野</title>
+<title>FP2級 スタディフィード｜1投稿1トピック完全版</title>
 <style>
   :root {
     --bg: #f1f5f9;
@@ -13,18 +13,11 @@
     --border: #e2e8f0;
     --primary: #2563eb;
     --primary-soft: #eff6ff;
-    --def: #0284c7;
-    --def-bg: #f0f9ff;
-    --thm: #4f46e5;
-    --thm-bg: #eef2ff;
-    --rat: #059669;
-    --rat-bg: #ecfdf5;
-    --warn: #d97706;
-    --warn-bg: #fffbeb;
-    --ex: #9333ea;
-    --ex-bg: #faf5ff;
-    --danger: #dc2626;
-    --danger-bg: #fef2f2;
+    --def: #0284c7; --def-bg: #f0f9ff;
+    --thm: #4f46e5; --thm-bg: #eef2ff;
+    --rat: #059669; --rat-bg: #ecfdf5;
+    --warn: #d97706; --warn-bg: #fffbeb;
+    --ex: #9333ea; --ex-bg: #faf5ff;
     --radius: 16px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -46,12 +39,11 @@
     position: relative;
     box-shadow: 0 0 30px rgba(15,23,42,0.12);
   }
-  /* Header */
   .top-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(255,255,255,0.92);
+    background: rgba(255,255,255,0.94);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
     padding: 12px 16px 10px;
@@ -68,19 +60,18 @@
     gap: 8px;
     font-weight: 800;
     font-size: 16px;
-    color: var(--text);
     letter-spacing: -0.02em;
   }
   .brand-badge {
     background: linear-gradient(135deg, #2563eb, #4f46e5);
     color: #fff;
-    font-size: 11px;
+    font-size: 10.5px;
     padding: 2px 7px;
     border-radius: 999px;
     font-weight: 700;
   }
   .progress-pill {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--primary);
     background: var(--primary-soft);
@@ -100,46 +91,72 @@
     background: linear-gradient(90deg, #2563eb, #6366f1);
     transition: width 0.3s ease;
   }
-  /* Filter Chips */
+  .filter-area {
+    background: var(--bg);
+    padding: 8px 12px 2px;
+    border-bottom: 1px solid rgba(226,232,240,0.8);
+  }
   .chip-row {
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    padding: 10px 14px 4px;
+    padding-bottom: 6px;
     scrollbar-width: none;
   }
   .chip-row::-webkit-scrollbar { display: none; }
   .chip {
     flex-shrink: 0;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 6px 12px;
+    padding: 5px 11px;
     border-radius: 999px;
     background: var(--card);
     color: var(--muted);
     border: 1px solid var(--border);
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.15s;
   }
   .chip.active {
     background: var(--text);
     color: #fff;
     border-color: var(--text);
   }
-  /* Main Content */
+  .type-chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
   .main-content {
     flex: 1;
-    padding: 8px 12px 90px;
+    padding: 8px 12px 92px;
   }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
+  .law-banner {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 10px;
+    margin: 4px 0 10px;
+    border: 1px solid #fde68a;
+  }
+  .feed-count {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 0 4px 8px;
+    display: flex;
+    justify-content: space-between;
+  }
 
-  /* Post Card (SNS Thread Style) */
+  /* 1-Topic SNS Post Card */
   .post-card {
     background: var(--card);
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     overflow: hidden;
     box-shadow: 0 2px 8px rgba(15,23,42,0.04);
   }
@@ -147,177 +164,107 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 14px 14px 10px;
+    padding: 12px 14px 8px;
   }
   .avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 900;
     color: #fff;
-    font-size: 17px;
+    font-size: 15px;
     flex-shrink: 0;
   }
   .post-meta { flex: 1; min-width: 0; }
   .post-author {
     font-weight: 800;
-    font-size: 14px;
+    font-size: 13px;
     display: flex;
     align-items: center;
     gap: 6px;
+    flex-wrap: wrap;
   }
   .post-handle {
     font-size: 11px;
     color: var(--muted);
     font-weight: 500;
   }
-  .post-sub {
-    font-size: 11px;
-    color: var(--muted);
-  }
-  .badge-week {
+  .type-pill {
     font-size: 10px;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: #dbeafe;
-    color: #1d4ed8;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
   }
-  .post-intro {
-    padding: 0 14px 10px;
-    font-size: 13.5px;
-    color: var(--text);
+  .tp-def { background: var(--def-bg); color: var(--def); border: 1px solid #bae6fd; }
+  .tp-thm { background: var(--thm-bg); color: var(--thm); border: 1px solid #c7d2fe; }
+  .tp-rat { background: var(--rat-bg); color: var(--rat); border: 1px solid #a7f3d0; }
+  .tp-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+  .tp-ex { background: var(--ex-bg); color: var(--ex); border: 1px solid #e9d5ff; }
+
+  .post-body-wrap { padding: 0 14px 12px; }
+  .post-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    line-height: 1.4;
   }
-  /* Logical Thread Blocks */
-  .thread-wrap {
-    position: relative;
-    padding: 4px 14px 12px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .logic-block {
+  .logic-box {
     border-radius: 12px;
     padding: 10px 12px;
-    font-size: 12.8px;
-    line-height: 1.55;
+    font-size: 13px;
+    line-height: 1.6;
     border-left: 4px solid transparent;
   }
-  .logic-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-  }
-  .b-def { background: var(--def-bg); border-left-color: var(--def); }
-  .b-def .logic-label { color: var(--def); }
-  .b-thm { background: var(--thm-bg); border-left-color: var(--thm); }
-  .b-thm .logic-label { color: var(--thm); }
-  .b-rat { background: var(--rat-bg); border-left-color: var(--rat); }
-  .b-rat .logic-label { color: var(--rat); }
-  .b-warn { background: var(--warn-bg); border-left-color: var(--warn); }
-  .b-warn .logic-label { color: var(--warn); }
-  .b-ex { background: var(--ex-bg); border-left-color: var(--ex); }
-  .b-ex .logic-label { color: var(--ex); }
+  .lb-def { background: var(--def-bg); border-left-color: var(--def); }
+  .lb-thm { background: var(--thm-bg); border-left-color: var(--thm); }
+  .lb-rat { background: var(--rat-bg); border-left-color: var(--rat); }
+  .lb-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+  .lb-ex { background: var(--ex-bg); border-left-color: var(--ex); }
 
-  .logic-block ul {
-    padding-left: 16px;
-    margin-top: 3px;
-  }
-  .logic-block li { margin-bottom: 3px; }
+  .logic-box ul { padding-left: 17px; margin-top: 4px; }
+  .logic-box li { margin-bottom: 4px; }
+  .logic-box li:last-child { margin-bottom: 0; }
+
   .ans-toggle {
-    margin-top: 6px;
+    margin-top: 8px;
     display: inline-block;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--ex);
     background: #fff;
     border: 1px solid #d8b4fe;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
     cursor: pointer;
   }
   .ans-box {
     display: none;
-    margin-top: 6px;
-    padding: 8px 10px;
+    margin-top: 8px;
+    padding: 9px 11px;
     background: #fff;
-    border-radius: 8px;
+    border-radius: 10px;
     border: 1px dashed #c084fc;
-    font-size: 12.2px;
+    font-size: 12.5px;
+    line-height: 1.6;
   }
   .ans-box.open { display: block; }
 
-  /* Checklist inside Post */
-  .checklist-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    background: #f8fafc;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    cursor: pointer;
-  }
-  .checklist-body {
-    display: none;
-    padding: 6px 14px 12px;
-    background: #f8fafc;
-    border-top: 1px dashed var(--border);
-  }
-  .checklist-body.open { display: block; }
-  .chk-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 4px;
-    font-size: 12.5px;
-    border-bottom: 1px solid #e2e8f0;
-    cursor: pointer;
-  }
-  .chk-item:last-child { border-bottom: none; }
-  .chk-item input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--primary);
-    flex-shrink: 0;
-  }
-  .chk-item.done .chk-title {
-    text-decoration: line-through;
-    color: #94a3b8;
-  }
-  .chk-title { flex: 1; }
-  .chk-cnt {
-    font-size: 11px;
-    font-weight: 700;
-    color: #475569;
-    background: #e2e8f0;
-    padding: 1px 7px;
-    border-radius: 999px;
-  }
-
-  /* Post Actions (SNS bar) */
   .post-actions {
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 8px 10px;
+    padding: 7px 10px;
     border-top: 1px solid var(--border);
     background: #fff;
   }
   .act-btn {
     background: none;
     border: none;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--muted);
     display: flex;
@@ -330,7 +277,7 @@
   .act-btn.liked { color: #e11d48; }
   .act-btn.saved { color: #2563eb; }
 
-  /* Map Tab */
+  /* Map & Checklist Tab */
   .section-title {
     font-size: 14px;
     font-weight: 800;
@@ -352,10 +299,11 @@
     border-radius: 12px;
     padding: 12px;
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
   }
-  .hub-center h3 { font-size: 15px; margin-bottom: 2px; }
-  .hub-center p { font-size: 11.5px; opacity: 0.92; }
+  .hub-center h3 { font-size: 14.5px; margin-bottom: 2px; }
+  .hub-center p { font-size: 11.2px; opacity: 0.92; }
   .hub-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -365,14 +313,13 @@
     background: #f8fafc;
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 10px;
+    padding: 9px 10px;
     font-size: 12px;
     cursor: pointer;
-    transition: transform 0.15s;
   }
-  .hub-node:active { transform: scale(0.97); }
-  .hub-node strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
-  .hub-node span { font-size: 11px; color: var(--muted); }
+  .hub-node strong { display: block; font-size: 12.2px; margin-bottom: 2px; }
+  .hub-node span { font-size: 10.8px; color: var(--muted); }
+
   .flow-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -392,22 +339,22 @@
     display: flex;
     align-items: stretch;
     gap: 4px;
+    margin-bottom: 8px;
   }
   .flow-step {
     flex: 1;
     background: #f1f5f9;
     border-radius: 8px;
-    padding: 7px 6px;
-    font-size: 10.8px;
+    padding: 7px 5px;
+    font-size: 10.5px;
     text-align: center;
     font-weight: 700;
-    color: var(--text);
   }
   .flow-arrow {
     display: flex;
     align-items: center;
     color: #94a3b8;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 900;
   }
   .jump-btn {
@@ -420,18 +367,51 @@
     border-radius: 999px;
     cursor: pointer;
   }
+  .chk-toggle {
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .chk-list {
+    display: none;
+    margin-top: 6px;
+    padding: 4px 6px;
+    background: #f8fafc;
+    border-radius: 8px;
+  }
+  .chk-list.open { display: block; }
+  .chk-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 2px;
+    font-size: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+  }
+  .chk-item:last-child { border-bottom: none; }
+  .chk-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
+  .chk-item.done .chk-title { text-decoration: line-through; color: #94a3b8; }
+  .chk-title { flex: 1; }
+  .chk-cnt { font-size: 10.5px; font-weight: 700; color: #475569; background: #e2e8f0; padding: 1px 6px; border-radius: 999px; }
 
   /* Cards Tab */
-  .flashcard-wrap {
-    perspective: 1000px;
-    margin: 8px 0 12px;
-  }
+  .flashcard-wrap { perspective: 1000px; margin: 8px 0 12px; }
   .flashcard {
     width: 100%;
-    min-height: 210px;
+    min-height: 205px;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.5s;
+    transition: transform 0.45s;
     cursor: pointer;
   }
   .flashcard.flipped { transform: rotateY(180deg); }
@@ -464,16 +444,10 @@
     border-radius: 999px;
     margin-bottom: 12px;
   }
-  .fc-q { font-size: 15px; font-weight: 800; line-height: 1.5; }
+  .fc-q { font-size: 14.5px; font-weight: 800; line-height: 1.5; }
   .fc-a { font-size: 13.5px; font-weight: 700; line-height: 1.6; color: #1e293b; }
   .fc-hint { font-size: 11px; color: var(--muted); margin-top: 12px; }
-  .fc-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
+  .fc-controls { display: flex; gap: 8px; margin-bottom: 16px; }
   .fc-btn {
     flex: 1;
     background: var(--card);
@@ -484,11 +458,7 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .fc-btn.primary {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
+  .fc-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
   .cheat-acc {
     background: var(--card);
     border: 1px solid var(--border);
@@ -520,7 +490,7 @@
     bottom: 0;
     width: 100%;
     max-width: 480px;
-    background: rgba(255,255,255,0.95);
+    background: rgba(255,255,255,0.96);
     backdrop-filter: blur(10px);
     border-top: 1px solid var(--border);
     display: flex;
@@ -543,16 +513,6 @@
   }
   .nav-btn .ico { font-size: 18px; }
   .nav-btn.active { color: var(--primary); }
-  .law-banner {
-    background: #fef3c7;
-    color: #92400e;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 10px;
-    margin: 6px 0 10px;
-    border: 1px solid #fde68a;
-  }
 </style>
 </head>
 <body>
@@ -561,7 +521,7 @@
     <div class="header-row">
       <div class="brand">
         <span>FP2級 スタディフィード</span>
-        <span class="brand-badge">論理講義版</span>
+        <span class="brand-badge">1投稿1トピック</span>
       </div>
       <div class="progress-pill" id="progressPill">0 / 2,340問</div>
     </div>
@@ -570,16 +530,25 @@
     </div>
   </header>
 
-  <!-- Feed Filter Chips -->
-  <div class="chip-row" id="filterChips">
-    <button class="chip active" data-filter="ALL">すべて</button>
-    <button class="chip" data-filter="D">D. タックス</button>
-    <button class="chip" data-filter="A">A. ライフ</button>
-    <button class="chip" data-filter="B">B. リスク</button>
-    <button class="chip" data-filter="C">C. 金融</button>
-    <button class="chip" data-filter="E">E. 不動産</button>
-    <button class="chip" data-filter="F">F. 相続</button>
-    <button class="chip" data-filter="EX">★ 例題のみ</button>
+  <div class="filter-area" id="filterArea">
+    <div class="chip-row" id="fieldChips">
+      <button class="chip active" data-field="ALL">全分野</button>
+      <button class="chip" data-field="D">D. タックス</button>
+      <button class="chip" data-field="A">A. ライフ</button>
+      <button class="chip" data-field="B">B. リスク</button>
+      <button class="chip" data-field="C">C. 金融</button>
+      <button class="chip" data-field="E">E. 不動産</button>
+      <button class="chip" data-field="F">F. 相続</button>
+    </div>
+    <div class="chip-row" id="typeChips">
+      <button class="chip type-chip active" data-type="ALL">すべて</button>
+      <button class="chip type-chip" data-type="def">📘 定義</button>
+      <button class="chip type-chip" data-type="thm">📐 定理・ルール</button>
+      <button class="chip type-chip" data-type="rat">💡 趣旨・導出</button>
+      <button class="chip type-chip" data-type="warn">⚠️ 注意・ひっかけ</button>
+      <button class="chip type-chip" data-type="ex">✏️ 例題</button>
+      <button class="chip type-chip" data-type="SAVED">🔖 保存済</button>
+    </div>
   </div>
 
   <main class="main-content">
@@ -588,6 +557,10 @@
       <div class="law-banner">
         ✅ 2026年12月最新法令準拠：iDeCo限度額改正・交際費1万円以下除外・青色申告控除注記 反映済
       </div>
+      <div class="feed-count">
+        <span id="feedCountText">表示中：0件</span>
+        <span>タップで「理解した／保存」</span>
+      </div>
       <div id="feedContainer"></div>
     </section>
 
@@ -595,26 +568,26 @@
     <section class="tab-panel" id="tab-map">
       <div class="section-title">🗺️ 全6分野の俯瞰図（D.タックスが全領域のハブ）</div>
       <div class="hub-box">
-        <div class="hub-center">
-          <h3>D. タックスプランニング（第1週メイン）</h3>
+        <div class="hub-center" onclick="jumpToField('D')">
+          <h3>D. タックスプランニング（全分野の税務ハブ）</h3>
           <p>10種類の所得 → 損益通算 → 所得控除15種 → 税額控除・申告</p>
         </div>
         <div class="hub-grid">
-          <div class="hub-node" onclick="jumpToField('A')"><strong>A. ライフ・資金計画</strong><span>年金・iDeCo・6つの係数</span></div>
-          <div class="hub-node" onclick="jumpToField('B')"><strong>B. リスク管理</strong><span>生保・損保・一時所得/雑所得</span></div>
-          <div class="hub-node" onclick="jumpToField('C')"><strong>C. 金融資産運用</strong><span>債券/株式計算・配当/譲渡課税</span></div>
-          <div class="hub-node" onclick="jumpToField('E')"><strong>E. 不動産</strong><span>取引・法令制限・譲渡所得</span></div>
+          <div class="hub-node" onclick="jumpToField('A')"><strong>A. ライフ・資金計画</strong><span>社会保険・年金・6つの係数</span></div>
+          <div class="hub-node" onclick="jumpToField('B')"><strong>B. リスク管理</strong><span>生保・損保・受取時課税</span></div>
+          <div class="hub-node" onclick="jumpToField('C')"><strong>C. 金融資産運用</strong><span>債券/株式計算・NISA・税制</span></div>
+          <div class="hub-node" onclick="jumpToField('E')"><strong>E. 不動産</strong><span>取引・法令制限・譲渡特例</span></div>
           <div class="hub-node" onclick="jumpToField('F')" style="grid-column: span 2;"><strong>F. 相続・事業承継</strong><span>贈与/相続税・財産評価・小規模宅地等の特例</span></div>
         </div>
       </div>
 
-      <div class="section-title">📐 各分野ごとの構造フロー（定義→ルール→適用）</div>
+      <div class="section-title">📐 各分野ごとの構造フロー ＆ 小分類チェック</div>
       <div id="fieldFlowsContainer"></div>
     </section>
 
     <!-- TAB 3: CARDS -->
     <section class="tab-panel" id="tab-cards">
-      <div class="section-title">⚡ 定義・定理・計算フラッシュカード（全14問）</div>
+      <div class="section-title">⚡ 合格必須フラッシュカード（全18問）</div>
       <div class="flashcard-wrap">
         <div class="flashcard" id="flashcard" onclick="flipCard()">
           <div class="fc-face fc-front">
@@ -634,24 +607,40 @@
         <button class="fc-btn primary" onclick="nextCard()">次へ →</button>
       </div>
 
-      <div class="section-title">📌 分野別・最新法令チートシート</div>
+      <div class="section-title">📌 分野別・重要数字チートシート</div>
       <div id="cheatContainer"></div>
     </section>
   </main>
 
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="feed"><span class="ico">📱</span><span>論理フィード</span></button>
-    <button class="nav-btn" data-tab="map"><span class="ico">🗺️</span><span>全体マップ</span></button>
+    <button class="nav-btn" data-tab="map"><span class="ico">🗺️</span><span>俯瞰・進捗</span></button>
     <button class="nav-btn" data-tab="cards"><span class="ico">⚡</span><span>暗記カード</span></button>
   </nav>
 </div>
 
 <script>
-// === 全6分野 小分類データ（FP2級ドットコム準拠） ===
+const FIELD_META = {
+  A: { name: "A. ライフ", color: "#0284c7" },
+  B: { name: "B. リスク", color: "#059669" },
+  C: { name: "C. 金融", color: "#7c3aed" },
+  D: { name: "D. タックス", color: "#2563eb" },
+  E: { name: "E. 不動産", color: "#ea580c" },
+  F: { name: "F. 相続", color: "#db2777" }
+};
+
+const TYPE_META = {
+  def: { label: "定義", icon: "📘", pillClass: "tp-def", boxClass: "lb-def" },
+  thm: { label: "定理・ルール", icon: "📐", pillClass: "tp-thm", boxClass: "lb-thm" },
+  rat: { label: "趣旨・導出", icon: "💡", pillClass: "tp-rat", boxClass: "lb-rat" },
+  warn: { label: "注意・ひっかけ", icon: "⚠️", pillClass: "tp-warn", boxClass: "lb-warn" },
+  ex: { label: "例題", icon: "✏️", pillClass: "tp-ex", boxClass: "lb-ex" }
+};
+
+// === 全6分野 小分類データ（FP2級ドットコム準拠・計2,340問） ===
 const FIELD_CHECKLISTS = {
   A: {
-    name: "A. ライフプランニングと資金計画",
-    color: "#0284c7",
+    name: "A. ライフプランニングと資金計画", color: "#0284c7",
     items: [
       ["1. FPと倫理", 3], ["2. FPと関連法規", 36], ["3. ライフプランニングの考え方・手法", 34],
       ["4. 社会保険", 76], ["5. 公的年金", 96], ["6. 企業年金・個人年金等", 48],
@@ -660,16 +649,14 @@ const FIELD_CHECKLISTS = {
     ]
   },
   B: {
-    name: "B. リスク管理",
-    color: "#059669",
+    name: "B. リスク管理", color: "#059669",
     items: [
       ["1. リスクマネジメント", 0], ["2. 保険制度全般", 21], ["3. 生命保険", 168],
       ["4. 損害保険", 114], ["5. 第三分野の保険", 38], ["6. リスク管理と保険", 49]
     ]
   },
   C: {
-    name: "C. 金融資産運用",
-    color: "#7c3aed",
+    name: "C. 金融資産運用", color: "#7c3aed",
     items: [
       ["1. マーケット環境の理解", 30], ["2. 預貯金・金融類似商品", 27], ["3. 投資信託", 43],
       ["4. 債券投資", 52], ["5. 株式投資", 60], ["6. 外貨建て商品", 20],
@@ -679,8 +666,7 @@ const FIELD_CHECKLISTS = {
     ]
   },
   D: {
-    name: "D. タックスプランニング",
-    color: "#2563eb",
+    name: "D. タックスプランニング", color: "#2563eb",
     items: [
       ["1. わが国の税制", 6], ["2. 所得税の仕組み", 32], ["3. 各種所得の内容", 49],
       ["4. 損益通算", 39], ["5. 所得控除", 38], ["6. 税額控除", 39],
@@ -690,8 +676,7 @@ const FIELD_CHECKLISTS = {
     ]
   },
   E: {
-    name: "E. 不動産",
-    color: "#ea580c",
+    name: "E. 不動産", color: "#ea580c",
     items: [
       ["1. 不動産の見方", 53], ["2. 不動産の取引", 105], ["3. 不動産に関する法令上の規制", 99],
       ["4. 不動産の取得・保有に係る税金", 39], ["5. 不動産の譲渡に係る税金", 45], ["6. 不動産の賃貸", 2],
@@ -699,8 +684,7 @@ const FIELD_CHECKLISTS = {
     ]
   },
   F: {
-    name: "F. 相続・事業承継",
-    color: "#db2777",
+    name: "F. 相続・事業承継", color: "#db2777",
     items: [
       ["1. 贈与と法律", 39], ["2. 贈与と税金", 73], ["3. 相続と法律", 81],
       ["4. 相続と税金", 66], ["5. 相続財産の評価（不動産以外）", 21], ["6. 相続財産の評価（不動産）", 43],
@@ -710,141 +694,165 @@ const FIELD_CHECKLISTS = {
   }
 };
 
-// === 論理講義スタイル投稿データ（定義 → 定理 → 趣旨・系 → 注意 → 例題） ===
+// === 1投稿＝1トピック（定義・定理・趣旨・注意・例題を完全分割） ===
 const POSTS = [
-  {
-    id: "D1", field: "D", badge: "第1週・第1章", avatar: "D", color: "#2563eb",
-    author: "所得税の体系（STEP1〜4）", handle: "@tax_income · D-1〜7",
-    intro: "全分野のハブとなる個人の所得税。まずは「分類・課税方式の定義」から「4ステップの演算ルール」へ順を追って理解しよう。",
-    blocks: [
-      { type: "def", label: "📘 定義 1.1｜税金の分類と課税方式", html: "<ul><li><strong>直接税 / 間接税：</strong>担税者と納税義務者が一致（所得税・法人税・相続税・住民税など） vs 一致しない（消費税・酒税・印紙税）。</li><li><strong>申告納税 / 賦課課税：</strong>自分で計算し申告（所得税・法人税・相続税・贈与税・消費税） vs 自治体が通知（個人住民税・固定資産税・不動産取得税）。</li><li><strong>非課税所得：</strong>通勤手当（月15万まで）、遺族/障害年金、雇用保険給付、傷病手当金、損害保険金、NISA口座内の配当・譲渡益など。</li></ul>" },
-      { type: "thm", label: "📐 定理 1.2｜所得税額算定の基本4ステップ", html: "<ul><li><strong>① 所得金額の計算（D-3）：</strong>10種類の所得ごとに「収入−必要経費（法定控除）」を算出。</li><li><strong>② 課税標準の計算（D-4）：</strong>損益通算・繰越控除。</li><li><strong>③ 課税所得金額（D-5）：</strong>全15種の所得控除を差し引く。</li><li><strong>④ 納付税額（D-6・7）：</strong>税率（5〜45%超過累進等）を乗じ、税額控除を引いて復興特別所得税（×2.1%）を加算。</li></ul>" },
-      { type: "rat", label: "💡 趣旨・導出｜なぜ10種類に分類するのか？", html: "同じ100万円でも、労働の対価（給与）・土地売却益（譲渡）・老後の退職金（退職）では<strong>担税力や発生の臨時性</strong>が異なるため、性質ごとに計算ルールを変える仕組みになっている。" },
-      { type: "warn", label: "⚠️ 注意｜所得計算の3大ひっかけ境界線", html: "<ul><li><strong>退職所得の1/2除外：</strong>勤続5年以下の役員は1/2なし。役員以外の短期退職手当等も控除後300万円超の部分は1/2なし。</li><li><strong>一時所得の1/2タイミング：</strong>計算式自体にはなく、<strong>総所得金額へ合算する段階</strong>で1/2にする。</li><li><strong>総合譲渡の所有期間：</strong>土地建物（譲渡年1月1日基準）と異なり、ゴルフ会員権等は<strong>譲渡日時点</strong>で5年超か判定。</li></ul>" }
-    ],
-    hasChecklist: true
-  },
-  {
-    id: "D2", field: "D", badge: "第1週・第1章", avatar: "D", color: "#1d4ed8",
-    author: "損益通算と例題演習", handle: "@tax_loss · D-4",
-    intro: "赤字（損失）が出たときの相殺ルール「富士山譲渡の法則」と、試験で頻出の計算例題をチェック！",
-    blocks: [
-      { type: "def", label: "📘 定義 1.6｜損益通算", html: "1暦年内に複数の所得がある場合に、特定の所得に生じた損失（赤字）を、他の所得の黒字から一定順序で控除すること。" },
-      { type: "thm", label: "📐 定理 1.7｜損益通算の対象（富士山譲渡の法則）", html: "通算できる赤字は<strong>不動産所得・事業所得・山林所得・譲渡所得</strong>の4種類のみ（雑・一時・配当の赤字は通算不可）。" },
-      { type: "warn", label: "⚠️ 注意｜例外（通算できない赤字）", html: "<ul><li>不動産所得の<strong>土地等取得の負債利子</strong>（※建物分は可）</li><li>土地・建物の譲渡損失（一定特例除く）</li><li>生活に通常必要でない資産（別荘・ゴルフ会員権・30万円超の貴金属等）の譲渡損失</li></ul>" },
-      { type: "ex", label: "✏️ 例題 1.8｜総所得金額の計算", q: "会社員Aさんの所得が「給与 600万」「不動産 ▲90万（うち土地取得利子 40万）」「一時 40万（特別控除後）」「雑 ▲20万」のとき、総所得金額は？", a: "雑所得の赤字（▲20万）は通算不可。不動産所得の通算可能赤字は 90−40＝<strong>50万</strong>。一時所得の総所得算入額は 40×1/2＝<strong>20万</strong>。よって (600−50)＋20＝<strong>570万円</strong>。" }
-    ]
-  },
-  {
-    id: "D3", field: "D", badge: "第1週・第1〜2章", avatar: "D", color: "#2563eb",
-    author: "所得控除・青色申告・法人税・消費税", handle: "@tax_corp · D-5〜15",
-    intro: "人的・物的控除から青色申告、法人税（交際費・租税公課）、消費税のインボイス・簡易課税まで横断整理。",
-    blocks: [
-      { type: "def", label: "📘 定義 1.12｜青色申告制度", html: "不動産・事業・山林所得者が、原則その年の<strong>3月15日まで</strong>（新規開業は開業日から2ヶ月以内）に承認申請して帳簿を備える制度。" },
-      { type: "thm", label: "📐 定理 1.13 & 2.3｜主要ルール（最新法令対応）", html: "<ul><li><strong>青色申告特別控除：</strong>2026年分は65万（複式＋e-Tax等）・55万（書面）・10万（※2027年分から75万新設・55万廃止の改正予定）。</li><li><strong>交際費（中小法人）：</strong>1人<strong>1万円以下</strong>の飲食費（社内除く）は除外され全額損金算入。年800万円または飲食費50%を選択可。</li><li><strong>租税公課：</strong>法人税・法人住民税の本税は損金<strong>不算入</strong>／法人事業税・固定資産税・印紙税は損金<strong>算入可</strong>。</li></ul>" },
-      { type: "warn", label: "⚠️ 注意｜消費税の課税事業者と簡易課税", html: "基準期間（前々年/前々期）の課税売上高<strong>1,000万円超</strong>で課税事業者（インボイス登録者は1,000万円以下でも課税）。簡易課税は<strong>5,000万円以下</strong>で選択可（原則2年継続）。" }
-    ]
-  },
-  {
-    id: "A1", field: "A", badge: "第1週・第3章実技", avatar: "A", color: "#0284c7",
-    author: "6つの係数とライフ・年金", handle: "@life_plan · A-3〜6",
-    intro: "実技試験（資産設計提案業務）で必ず問われる「6つの係数」の双対関係と、2026年12月施行の最新iDeCo上限をチェック！",
-    blocks: [
-      { type: "def", label: "📘 定義 3.1｜複利運用の6つの係数", html: "<ul><li><strong>一括ペア：</strong>終価（今→将来）⇔ 現価（将来→今）</li><li><strong>積立ペア：</strong>年金終価（毎年積立→将来）⇔ 減債基金（将来→毎年積立）</li><li><strong>取崩ペア：</strong>年金現価（毎年受取→今必要な原資）⇔ 資本回収（今→毎年受取/ローン返済）</li></ul>" },
-      { type: "rat", label: "💡 趣旨・導出｜3組の逆数（双対）関係", html: "各ペアは互いに逆数（例：終価 × 現価 ＝ 1）。「何を求めていて、一括か毎年か」を整理すれば迷わない。" },
-      { type: "warn", label: "⚠️ 最新法令（2026年12月施行）｜iDeCo拠出限度額", html: "<ul><li>第1号（自営業等）：国民年金基金等と合算 <strong>月7.5万円</strong>（旧6.8万）</li><li>第2号（企業年金なし会社員）：<strong>月6.2万円</strong>（旧2.3万）</li><li>第2号（企業年金あり・公務員）：他制度掛金相当額と合算 <strong>月6.2万円</strong></li><li>第3号（専業主婦/夫）：<strong>月2.3万円</strong>（変更なし）</li></ul>" },
-      { type: "ex", label: "✏️ 例題 3.2｜2段階係数計算", q: "45歳のBさんが65歳から20年間、毎年100万ずつ取り崩すため、45〜65歳の20年間毎年積み立てる（年利2.0%）。毎年の積立額は？（年金現価16.3514／減債基金0.0412）", a: "①65歳時点の必要原資＝100万×16.3514＝<strong>1,635.14万円</strong>。<br>②毎年の積立額＝1,635.14万×0.0412＝<strong>約67万3,678円</strong>。" }
-    ],
-    hasChecklist: true
-  },
-  {
-    id: "C1", field: "C", badge: "第1週・第3章実技", avatar: "C", color: "#7c3aed",
-    author: "債券利回り・株式・ポートフォリオ", handle: "@finance_calc · C-4,5,9",
-    intro: "暗記で差がつく債券の4利回りと株式指標（PER・PBR・ROE）、シャープ・レシオの計算式を定義から押さえる。",
-    blocks: [
-      { type: "thm", label: "📐 定理 3.3｜債券の4つの利回り（単利）", html: "分母は常に<strong>最初に支払った価格（発行または買付価格）</strong>。分子は「表面利率＋1年あたりの差損益」。<ul><li>最終利回り＝{表面利率＋(100−買付価格)÷残存期間}÷買付価格×100</li></ul>" },
-      { type: "thm", label: "📐 定理 3.4｜株式・ポートフォリオ指標", html: "<ul><li><strong>PER：</strong>株価÷EPS（低いほど割安）</li><li><strong>PBR：</strong>株価÷BPS（1倍未満は解散価値割れ。<strong>PBR＝PER×ROE</strong>）</li><li><strong>相関係数：</strong>−1.0で分散効果最大、＋1.0で効果なし。</li><li><strong>シャープ・レシオ：</strong>(収益率−無リスク利子率)÷標準偏差（大きいほど優秀）</li></ul>" },
-      { type: "ex", label: "✏️ 例題 3.5｜最終利回りとシャープ・レシオ", q: "①表面利率1.0%、残存5年、買付98.00円の最終利回りは？ ②無リスク1.0%のとき、A(収益6%/σ10%)とB(収益8%/σ16%)で優秀なのは？", a: "① {1.0＋(100−98)÷5}÷98×100 ＝ 1.4÷98×100 ≒ <strong>1.43%</strong>。<br>② A＝(6−1)÷10＝<strong>0.50</strong> ／ B＝(8−1)÷16＝<strong>0.4375</strong> → <strong>ファンドA</strong>が優秀。" }
-    ],
-    hasChecklist: true
-  },
-  {
-    id: "B1", field: "B", badge: "全体構造", avatar: "B", color: "#059669",
-    author: "リスク管理（生命・損害・第三分野）", handle: "@risk_ins · B-1〜6",
-    intro: "保険の「契約形態と税金（D分野連携）」および地震保険の補償限度額が試験の王道。",
-    blocks: [
-      { type: "def", label: "📘 定義｜契約者・被保険者・受取人による課税関係", html: "死亡保険金の税金は<strong>契約者（保険料負担者）・被保険者・受取人</strong>の3者の組み合わせで決まる。" },
-      { type: "thm", label: "📐 定理｜死亡保険金・地震保険の重要ルール", html: "<ul><li>契約者＝被保険者（夫）、受取人＝妻 → <strong>相続税</strong>（500万×法定相続人の非課税枠）</li><li>契約者＝夫、被保険者＝妻、受取人＝夫 → <strong>一時所得</strong></li><li>契約者＝夫、被保険者＝妻、受取人＝子 → <strong>贈与税</strong></li><li><strong>地震保険：</strong>火災保険の<strong>30〜50%</strong>、上限は建物5,000万／家財1,000万円。</li></ul>" }
-    ],
-    hasChecklist: true
-  },
-  {
-    id: "E1", field: "E", badge: "全体構造", avatar: "E", color: "#ea580c",
-    author: "不動産（取引・法令・税金）", handle: "@real_estate · E-1〜8",
-    intro: "建蔽率・容積率などの法令上の制限と、不動産の譲渡所得（長期・短期）の判定基準を整理。",
-    blocks: [
-      { type: "def", label: "📘 定義｜長期・短期譲渡所得の判定日", html: "株式やゴルフ会員権と異なり、土地・建物の所有期間は<strong>「譲渡した年の1月1日時点」で5年超か</strong>で判定する。" },
-      { type: "thm", label: "📐 定理｜居住用財産の3,000万円特別控除・軽減税率", html: "<ul><li><strong>3,000万円特別控除：</strong>所有期間を問わず適用可（配偶者・直系血族等への譲渡は不可）。</li><li><strong>10年超の軽減税率：</strong>6,000万円以下の部分は<strong>14.21%</strong>（所得税10.21%＋住民税4%）。</li></ul>" }
-    ],
-    hasChecklist: true
-  },
-  {
-    id: "F1", field: "F", badge: "全体構造", avatar: "F", color: "#db2777",
-    author: "相続・事業承継", handle: "@inheritance · F-1〜11",
-    intro: "基礎控除・法定相続分・小規模宅地等の特例をセットで押さえ、確実に得点源にしよう。",
-    blocks: [
-      { type: "def", label: "📘 定義｜相続税の基礎控除額", html: "<strong>3,000万円 ＋ 600万円 × 法定相続人の数</strong>（相続放棄した人がいても、放棄がなかったものとして人数に含める）。" },
-      { type: "thm", label: "📐 定理｜小規模宅地等の特例（減額割合・限度面積）", html: "<ul><li><strong>特定居住用宅地等：</strong><strong>330㎡</strong>まで<strong>80%減額</strong></li><li><strong>特定事業用宅地等：</strong><strong>400㎡</strong>まで<strong>80%減額</strong></li><li><strong>貸付事業用宅地等：</strong><strong>200㎡</strong>まで<strong>50%減額</strong></li></ul>" }
-    ],
-    hasChecklist: true
-  }
+  // ---------- D. タックスプランニング ----------
+  { id:"D-01", field:"D", type:"def", ref:"D-1・2", title:"直接税／間接税・申告納税／賦課課税・非課税所得",
+    body:"<ul><li><strong>直接税：</strong>担税者と納税義務者が一致（所得税・法人税・相続税・贈与税・住民税など）。</li><li><strong>間接税：</strong>一致しない（消費税・酒税・印紙税など）。</li><li><strong>申告納税方式：</strong>自分で計算して申告（所得税・法人税・相続税・贈与税・消費税）。</li><li><strong>賦課課税方式：</strong>国や自治体が通知（個人住民税・個人事業税・固定資産税・不動産取得税）。</li><li><strong>主な非課税所得：</strong>通勤手当（月15万まで）、遺族・障害年金、雇用保険給付、傷病手当金、損害保険金、宝くじ当選金、NISA内の配当・譲渡益。</li></ul>" },
+  { id:"D-02", field:"D", type:"thm", ref:"D-2", title:"所得税額算定の基本4ステップ",
+    body:"<ul><li><strong>① 所得金額（D-3）：</strong>10種類の所得区分ごとに「収入 − 必要経費（法定控除）」を計算。</li><li><strong>② 課税標準（D-4）：</strong>損益通算・繰越控除を適用。</li><li><strong>③ 課税所得金額（D-5）：</strong>全15種類の所得控除を差し引く。</li><li><strong>④ 納付税額（D-6・7）：</strong>税率（5〜45%の7段階超過累進税率等）を乗じ、税額控除を差し引き、復興特別所得税（×2.1%）を加算。</li></ul>" },
+  { id:"D-03", field:"D", type:"rat", ref:"D-3", title:"なぜ所得を10種類に分類するのか？",
+    body:"同じ100万円でも、労働の対価（給与）・土地売却益（譲渡）・老後の退職金（退職）では<strong>担税力（税金を負担する力）や発生の臨時性</strong>が異なるため、性質ごとに控除額や税率の計算ルールを変える仕組みになっている。" },
+  { id:"D-04", field:"D", type:"thm", ref:"D-3", title:"10種類の所得と計算式・課税方式",
+    body:"<ul><li><strong>利子：</strong>収入（経費なし）／源泉分離20.315%</li><li><strong>配当：</strong>収入−負債利子／総合（上場株は申告分離・不要も可）</li><li><strong>不動産・事業：</strong>総収入−必要経費／総合</li><li><strong>給与：</strong>収入−給与所得控除／総合（年末調整）</li><li><strong>退職：</strong>(収入−退職所得控除)×1/2／申告分離</li><li><strong>山林：</strong>収入−経費−特別控除(最高50万)／申告分離(5分5乗)</li><li><strong>譲渡：</strong>収入−(取得費+譲渡費用)−特別控除／土地株は申告分離、ゴルフ会員権等は総合</li><li><strong>一時：</strong>収入−支出−特別控除(最高50万)／総合（<strong>合算時に1/2</strong>）</li><li><strong>雑：</strong>公的年金等＋その他／総合（FX等は申告分離20.315%）</li></ul>" },
+  { id:"D-05", field:"D", type:"warn", ref:"D-3", title:"所得計算の3大ひっかけ境界線",
+    body:"<ul><li><strong>退職所得の1/2除外：</strong>勤続5年以下の役員は1/2なし。役員以外の短期退職手当等も、控除後<strong>300万円超</strong>の部分に1/2なし。</li><li><strong>一時所得の1/2タイミング：</strong>計算式自体にはなく、<strong>総所得金額へ合算する段階</strong>で1/2にする。</li><li><strong>総合譲渡の所有期間：</strong>土地建物（譲渡年1月1日基準）と異なり、ゴルフ会員権・金地金等は<strong>譲渡日時点</strong>で5年超か判定。</li></ul>" },
+  { id:"D-06", field:"D", type:"def", ref:"D-4", title:"損益通算（定義）",
+    body:"1暦年（1/1〜12/31）内に複数の所得がある場合、特定の所得区分で生じた損失（赤字）を、他の所得区分の黒字から一定の順序で控除すること。" },
+  { id:"D-07", field:"D", type:"thm", ref:"D-4", title:"損益通算の対象4所得（富士山譲渡の法則）",
+    body:"他の所得と通算できる赤字は <strong>不動産所得・事業所得・山林所得・譲渡所得</strong> の4種類のみ。雑・一時・配当所得等の赤字は通算できない。" },
+  { id:"D-08", field:"D", type:"warn", ref:"D-4", title:"通算できない4つの例外赤字",
+    body:"<ul><li>不動産所得のうち<strong>土地等取得のための負債利子</strong>（※建物分は通算可）</li><li>土地・建物の譲渡損失（一定の居住用財産の買換え特例等を除く）</li><li>上場株式等の譲渡損失（申告分離の配当・特定公社債利子との通算を除く）</li><li>生活に通常必要でない資産（別荘・ゴルフ会員権・1個30万円超の貴金属等）の譲渡損失</li></ul>" },
+  { id:"D-09", field:"D", type:"ex", ref:"D-4", title:"総所得金額の計算演習",
+    q:"会社員Aさんの所得が「給与 600万」「不動産 ▲90万（うち土地取得の負債利子 40万）」「一時 40万（特別控除後）」「雑 ▲20万」であるとき、総所得金額は？",
+    a:"雑所得の赤字（▲20万）は通算不可。不動産所得の通算可能赤字は 90−40＝<strong>50万円</strong>。一時所得の総所得算入額は 40×1/2＝<strong>20万円</strong>。<br>よって (600−50)＋20＝<strong>570万円</strong>。" },
+  { id:"D-10", field:"D", type:"thm", ref:"D-5", title:"頻出の所得控除（全15種のうち重要数字）",
+    body:"<ul><li><strong>基礎控除：</strong>合計所得2,400万以下は48万円（2,500万超は0円）。</li><li><strong>配偶者控除：</strong>本人所得900万以下で38万円（老人48万）。配偶者所得48万以下（給与103万以下）。</li><li><strong>配偶者特別控除：</strong>配偶者所得48万超〜95万以下（給与150万以下）まで満額38万円、133万以下まで段階減額。</li><li><strong>扶養控除：</strong>一般(16歳以上)38万／特定(19〜22歳)63万／老人(70歳以上)同居58万・別居48万。16歳未満は0円。</li><li><strong>医療費控除：</strong>(支払−補填)−10万円（上限200万）。</li><li><strong>生命保険料控除(新)：</strong>一般・介護医療・個人年金の各上限4万円（合計12万円）。<strong>地震保険料控除：</strong>上限5万円。</li><li><strong>ひとり親控除：</strong>35万円（男女共通・所得500万以下）。</li></ul>" },
+  { id:"D-11", field:"D", type:"thm", ref:"D-6・7", title:"住宅ローン控除・青色申告・準確定申告",
+    body:"<ul><li><strong>住宅ローン控除：</strong>年末残高×<strong>0.7%</strong>（床面積50㎡以上〔所得1,000万以下は40㎡可〕・返済10年以上・所得2,000万以下・6ヶ月以内入居）。</li><li><strong>青色申告特別控除：</strong>2026年分は<strong>65万</strong>(複式＋e-Tax等)・<strong>55万</strong>(書面)・<strong>10万</strong>（※2027年分から75万新設・55万廃止の改正予定）。</li><li><strong>準確定申告：</strong>相続の開始を知った日の翌日から<strong>4ヶ月以内</strong>。</li></ul>" },
+  { id:"D-12", field:"D", type:"warn", ref:"D-7", title:"年末調整でできない3大控除",
+    body:"<strong>医療費控除・寄附金控除（ワンストップ特例除く）・雑損控除</strong>の3つは年末調整では受けられず確定申告が必要。住宅ローン控除の適用<strong>1年目</strong>も確定申告が必要。" },
+  { id:"D-13", field:"D", type:"thm", ref:"D-8〜12", title:"個人住民税・法人税・交際費・租税公課",
+    body:"<ul><li><strong>個人住民税：</strong>前年所得に課税（賦課課税）。所得割一律<strong>10%</strong>。</li><li><strong>個人事業税：</strong>事業主控除は一律<strong>年290万円</strong>。</li><li><strong>法人税率：</strong>原則23.2%（中小法人の年800万以下は軽減税率15%）。申告期限は期末翌日から<strong>2ヶ月以内</strong>。</li><li><strong>交際費（中小法人）：</strong>1人<strong>1万円以下</strong>の飲食費（社内除く）は除外され全額損金算入。年800万円枠か飲食費50%か選択。</li><li><strong>租税公課：</strong>法人税・法人住民税の本税は損金<strong>不算入</strong>／法人事業税・固定資産税・印紙税は損金<strong>算入可</strong>。</li></ul>" },
+  { id:"D-14", field:"D", type:"def", ref:"D-13", title:"消費税・インボイス・簡易課税",
+    body:"<ul><li><strong>納税義務：</strong>基準期間（前々年・前々事業年度）の課税売上高<strong>1,000万円超</strong>で課税事業者。ただしインボイス登録者は1,000万円以下でも課税。</li><li><strong>簡易課税：</strong>基準期間の課税売上高<strong>5,000万円以下</strong>で事前届出により選択可（原則<strong>2年間継続</strong>）。</li><li><strong>主な非課税取引：</strong>土地の譲渡・貸付、住宅の貸付（1ヶ月未満除く）、有価証券譲渡、預貯金利子、社会保険医療。</li></ul>" },
+
+  // ---------- A. ライフプランニングと資金計画 ----------
+  { id:"A-01", field:"A", type:"def", ref:"A-1・2", title:"FPの職業倫理と関連法規（やってはいけないこと）",
+    body:"<ul><li><strong>弁護士法：</strong>個別の法律判断・遺産分割協議書の作成・紛争代理は不可。</li><li><strong>税理士法：</strong>具体的な税額計算・税務書類の作成・税務相談は不可（一般的な税制解説や仮定事例の計算は可）。</li><li><strong>金融商品取引法：</strong>無登録で投資助言・個別銘柄の推奨は不可。</li><li><strong>社会保険労務士法：</strong>年金の請求代行等は不可。</li></ul>" },
+  { id:"A-02", field:"A", type:"def", ref:"A-3", title:"複利運用の6つの係数（3組の双対ペア）",
+    body:"<ul><li><strong>一括ペア：</strong>終価係数（今→将来）⇔ 現価係数（将来→今）</li><li><strong>積立ペア：</strong>年金終価係数（毎年積立→将来）⇔ 減債基金係数（将来→毎年積立）</li><li><strong>取崩ペア：</strong>年金現価係数（毎年受取→今必要な原資）⇔ 資本回収係数（今→毎年受取・ローン返済）</li></ul>" },
+  { id:"A-03", field:"A", type:"rat", ref:"A-3", title:"なぜ6つの係数は「3組の逆数」なのか？",
+    body:"各ペアは互いに逆数（例：終価 × 現価 ＝ 1）。「今か将来か」「一括か毎年か」の矢印の向きだけ見極めれば、6つすべて暗記しなくても自然に判定できる。" },
+  { id:"A-04", field:"A", type:"ex", ref:"A-3", title:"実技頻出：2段階係数計算（老後資金）",
+    q:"45歳のBさんが65歳から20年間、毎年100万円ずつ取り崩す老後資金を準備するため、45〜65歳の20年間、毎年一定額を積み立てる（年利2.0%複利）。毎年の積立額は？（20年・2.0%：年金現価16.3514／減債基金0.0412）",
+    a:"① 65歳時点で必要な原資 ＝ 100万 × 16.3514（年金現価）＝ <strong>1,635.14万円</strong>。<br>② 毎年の必要積立額 ＝ 1,635.14万 × 0.0412（減債基金）＝ <strong>約67万3,678円</strong>。" },
+  { id:"A-05", field:"A", type:"thm", ref:"A-4", title:"社会保険（健康保険・雇用保険・労災保険）",
+    body:"<ul><li><strong>傷病手当金：</strong>業務外で連続3日間休んだ後、4日目から支給。通算<strong>1年6ヶ月</strong>、支給額は標準報酬日額の<strong>約2/3</strong>。</li><li><strong>出産手当金：</strong>産前<strong>42日</strong>（多胎98日）〜産後<strong>56日</strong>。</li><li><strong>任意継続被保険者：</strong>退職後<strong>20日以内</strong>に申請、最長<strong>2年間</strong>（保険料は全額自己負担・上限あり）。</li><li><strong>雇用保険の基本手当：</strong>自己都合等は通算12ヶ月以上の加入が必要。会社都合（特定受給資格者）は6ヶ月以上。</li></ul>" },
+  { id:"A-06", field:"A", type:"thm", ref:"A-5", title:"公的年金（繰上げ・繰下げ・在職老齢・遺族年金）",
+    body:"<ul><li><strong>老齢基礎年金：</strong>受給資格期間<strong>10年以上</strong>、満額は40年（480ヶ月）納付。</li><li><strong>繰上げ受給：</strong>1ヶ月あたり <strong>−0.4%</strong>（最大60歳から−24%）。</li><li><strong>繰下げ受給：</strong>1ヶ月あたり <strong>＋0.7%</strong>（最大75歳まで＋84%）。</li><li><strong>加給年金：</strong>厚生年金加入20年以上などの要件で65歳未満の配偶者等がいる間加算。</li></ul>" },
+  { id:"A-07", field:"A", type:"warn", ref:"A-6", title:"最新法令（2026年12月施行）｜iDeCoの拠出限度額",
+    body:"<ul><li><strong>第1号（自営業等）：</strong>国民年金基金等と合算で <strong>月額7.5万円</strong>（旧6.8万）</li><li><strong>第2号（企業年金なし会社員）：</strong><strong>月額6.2万円</strong>（旧2.3万）</li><li><strong>第2号（企業年金あり・公務員）：</strong>他制度掛金相当額と合算で <strong>月額6.2万円</strong></li><li><strong>第3号（専業主婦・夫）：</strong><strong>月額2.3万円</strong>（変更なし）</li></ul>" },
+  { id:"A-08", field:"A", type:"thm", ref:"A-8・9", title:"住宅ローンの返済方式・フラット35・奨学金",
+    body:"<ul><li><strong>元利均等返済：</strong>毎回の返済額（元金＋利息）が一定。総返済額は元金均等より多い。</li><li><strong>元金均等返済：</strong>毎回の元金部分が一定。当初の返済額は多いが、総返済額は少ない。</li><li><strong>フラット35：</strong>全期間固定金利、保証人・繰上返済手数料不要、融資金額は100万〜8,000万円。</li></ul>" },
+
+  // ---------- B. リスク管理 ----------
+  { id:"B-01", field:"B", type:"def", ref:"B-2", title:"ソルベンシー・マージン比率とクーリング・オフ",
+    body:"<ul><li><strong>ソルベンシー・マージン比率：</strong>通常の予測を超えるリスクに対する保険会社の支払余力指標。<strong>200%以上</strong>で健全性の目安。</li><li><strong>クーリング・オフ：</strong>申込日または書面受領日のいずれか遅い日を含め<strong>8日以内</strong>に書面等で撤回可能（営業所での申込や1年以内の短期契約等は対象外）。</li></ul>" },
+  { id:"B-02", field:"B", type:"thm", ref:"B-3", title:"生命保険の基本3型と契約者配当",
+    body:"<ul><li><strong>定期保険：</strong>一定期間の死亡保障。掛け捨て型で保険料は割安。</li><li><strong>終身保険：</strong>一生涯の死亡保障。解約返戻金があり貯蓄性あり。</li><li><strong>養老保険：</strong>死亡保険金と満期保険金が同額。</li><li><strong>生命保険料控除(新)：</strong>一般・介護医療・個人年金の各枠で所得税上限4万円（合計12万）、住民税各2.8万円（合計7万）。</li></ul>" },
+  { id:"B-03", field:"B", type:"thm", ref:"B-3・6", title:"死亡保険金の課税関係（3者の組み合わせ）",
+    body:"<ul><li>契約者＝被保険者（夫）、受取人＝妻 → <strong>相続税</strong>（500万×法定相続人の非課税枠）</li><li>契約者＝夫、被保険者＝妻、受取人＝夫 → <strong>一時所得</strong></li><li>契約者＝夫、被保険者＝妻、受取人＝子 → <strong>贈与税</strong></li></ul>" },
+  { id:"B-04", field:"B", type:"thm", ref:"B-4", title:"地震保険の補償割合・上限・割引",
+    body:"<ul><li>火災保険と<strong>セット加入</strong>（単独加入不可）。</li><li>補償額は火災保険の <strong>30〜50%</strong> の範囲内。上限は<strong>建物5,000万円・家財1,000万円</strong>。</li><li>割引は4種（免震建築物50%・耐震等級最大50%・建築年10%・耐震診断10%）。<strong>重複適用不可</strong>。</li></ul>" },
+  { id:"B-05", field:"B", type:"warn", ref:"B-4・5", title:"損害保険の税金と自動車保険（自賠責）",
+    body:"<ul><li><strong>自賠責保険の限度額：</strong>死亡3,000万円・傷害120万円・後遺障害最大4,000万円（被害者1名あたり）。</li><li><strong>損害保険金：</strong>身体の傷害や資産の損害に対して受け取る保険金は原則<strong>非課税</strong>。</li><li><strong>個人賠償責任保険：</strong>本人および生計を一にする家族が日常生活で他人にケガ等をさせた場合を補償（業務中は対象外）。</li></ul>" },
+
+  // ---------- C. 金融資産運用 ----------
+  { id:"C-01", field:"C", type:"def", ref:"C-1", title:"GDPと日銀の金融政策・景気動向指数",
+    body:"<ul><li><strong>名目GDP／実質GDP：</strong>物価変動を含むか、除いたか（実質GDPの伸び率が経済成長率）。</li><li><strong>景気動向指数：</strong>先行・一致・遅行の3系列。</li><li><strong>マネーストック：</strong>金融機関から経済全体（一般法人・個人・地方公共団体）に供給されている通貨量。</li></ul>" },
+  { id:"C-02", field:"C", type:"thm", ref:"C-2・3", title:"NISA（2024年〜現行）と投資信託のコスト",
+    body:"<ul><li><strong>つみたて投資枠：</strong>年間<strong>120万円</strong> ／ <strong>成長投資枠：</strong>年間<strong>240万円</strong>（併用可・計360万円/年）。</li><li><strong>非課税保有限度額：</strong>生涯<strong>1,800万円</strong>（うち成長投資枠は1,200万円まで）。売却すると翌年以降、簿価分で枠が復活。</li><li><strong>投資信託の3コスト：</strong>購入時手数料・運用管理費用（信託報酬）・信託財産留保額。</li></ul>" },
+  { id:"C-03", field:"C", type:"thm", ref:"C-4", title:"債券の4つの利回り公式（単利）",
+    body:"分母は常に<strong>最初に支払った価格（発行または買付価格）</strong>。<ul><li><strong>直接利回り：</strong>表面利率 ÷ 買付価格 × 100</li><li><strong>応募者利回り：</strong>{表面利率＋(100−発行価格)÷償還年限} ÷ 発行価格 × 100</li><li><strong>最終利回り：</strong>{表面利率＋(100−買付価格)÷残存期間} ÷ 買付価格 × 100</li><li><strong>所有期間利回り：</strong>{表面利率＋(売却価格−買付価格)÷所有期間} ÷ 買付価格 × 100</li></ul>" },
+  { id:"C-04", field:"C", type:"thm", ref:"C-5", title:"株式投資指標（PER・PBR・ROE・配当性向）",
+    body:"<ul><li><strong>PER：</strong>株価 ÷ EPS（低いほど割安）</li><li><strong>PBR：</strong>株価 ÷ BPS（1倍未満は解散価値割れ。<strong>PBR ＝ PER × ROE</strong>）</li><li><strong>ROE：</strong>(当期純利益 ÷ 自己資本) × 100（高いほど資本効率優秀）</li><li><strong>配当利回り：</strong>1株配当 ÷ 株価 × 100 ／ <strong>配当性向：</strong>配当総額 ÷ 当期純利益 × 100</li></ul>" },
+  { id:"C-05", field:"C", type:"thm", ref:"C-9", title:"相関係数とシャープ・レシオ",
+    body:"<ul><li><strong>相関係数：</strong>−1.0 〜 ＋1.0。<strong>−1.0に近いほど分散投資効果が最大</strong>、＋1.0では分散効果なし。</li><li><strong>シャープ・レシオ：</strong>(ポートフォリオ収益率 − 無リスク資産利子率) ÷ 標準偏差。<strong>数値が大きいほど運用効率が優秀</strong>。</li></ul>" },
+  { id:"C-06", field:"C", type:"ex", ref:"C-4・9", title:"最終利回りとシャープ・レシオの計算演習",
+    q:"①表面利率1.0%、残存5年、買付価格98.00円の最終利回り（単利）は？ ②無リスク利子率1.0%で、ファンドA(収益6%/標準偏差10%)とファンドB(収益8%/標準偏差16%)のどちらが優秀か？",
+    a:"① {1.0 ＋ (100−98.00)÷5} ÷ 98.00 × 100 ＝ 1.4 ÷ 98 × 100 ≒ <strong>1.43%</strong>。<br>② A＝(6−1)÷10＝<strong>0.50</strong> ／ B＝(8−1)÷16＝<strong>0.4375</strong> → 数値が大きい<strong>ファンドA</strong>が優秀。" },
+  { id:"C-07", field:"C", type:"warn", ref:"C-10・11", title:"金融商品と税金・セーフティネット",
+    body:"<ul><li><strong>税率：</strong>上場株式等の配当・譲渡益、預貯金・債券利子は <strong>20.315%</strong>（所得税15.315%＋住民税5%）。</li><li><strong>預金保険制度：</strong>決済用預金は全額保護、一般預金は1金融機関ごとに預金者1人あたり<strong>元本1,000万円＋破綻日までの利息</strong>。</li><li><strong>投資者保護基金：</strong>証券会社分別管理資産の補償上限は1人<strong>1,000万円</strong>。</li></ul>" },
+
+  // ---------- E. 不動産 ----------
+  { id:"E-01", field:"E", type:"def", ref:"E-1", title:"不動産の価格（公示価格・路線価・固定資産税評価額）",
+    body:"<ul><li><strong>公示価格（1/1時点）：</strong>土地取引の指標（国土交通省）。</li><li><strong>相続税路線価（1/1時点）：</strong>公示価格の<strong>約80%</strong>（国税庁）。</li><li><strong>固定資産税評価額（1/1時点）：</strong>公示価格の<strong>約70%</strong>（市町村等・3年ごと評価替え）。</li></ul>" },
+  { id:"E-02", field:"E", type:"thm", ref:"E-2", title:"宅建業法（手付金・仲介手数料・重要事項説明）",
+    body:"<ul><li><strong>手付金の上限：</strong>売主が宅建業者の場合、代金の<strong>20%</strong>まで。</li><li><strong>仲介手数料（売買・400万超）：</strong>速算式は <strong>(売買代金 × 3% ＋ 6万円) ＋ 消費税</strong>。</li><li><strong>重要事項説明：</strong>契約締結<strong>前</strong>に宅地建物取引士が書面交付・説明。</li></ul>" },
+  { id:"E-03", field:"E", type:"thm", ref:"E-3", title:"建築基準法（建蔽率・容積率・接道義務）",
+    body:"<ul><li><strong>接道義務：</strong>原則、幅員<strong>4m以上</strong>の道路に<strong>2m以上</strong>接すること。</li><li><strong>セットバック：</strong>幅員4m未満の道路は、道路中心線から<strong>2m後退</strong>した線が境界線。</li><li><strong>建蔽率の緩和：</strong>防火地域内の耐火建築物、または特定行政庁指定の角地は各<strong>＋10%</strong>（両方満たせば＋20%）。</li></ul>" },
+  { id:"E-04", field:"E", type:"def", ref:"E-5", title:"不動産の長期・短期譲渡所得の判定基準日",
+    body:"株式やゴルフ会員権と異なり、土地・建物の所有期間は<strong>「譲渡した年の1月1日時点」で5年超かどうか</strong>で判定する（長期：税率20.315%、短期：39.63%）。" },
+  { id:"E-05", field:"E", type:"thm", ref:"E-5", title:"マイホーム売却の特例（3,000万控除・軽減税率）",
+    body:"<ul><li><strong>3,000万円特別控除：</strong>所有期間を問わず適用可（配偶者・直系血族等への譲渡は不可）。</li><li><strong>10年超所有の軽減税率：</strong>6,000万円以下の部分は <strong>14.21%</strong>（所得税10.21%＋住民税4%）。3,000万円特別控除と<strong>併用可</strong>。</li></ul>" },
+  { id:"E-06", field:"E", type:"thm", ref:"E-4・7・8", title:"固定資産税の軽減・借地借家法・J-REIT",
+    body:"<ul><li><strong>住宅用地の固定資産税：</strong>小規模住宅用地（<strong>200㎡以下</strong>）は課税標準が<strong>1/6</strong>、一般住宅用地（200㎡超）は<strong>1/3</strong>。</li><li><strong>普通借地権：</strong>当初存続期間<strong>30年</strong>、1回目更新20年、2回目以降10年。</li><li><strong>定期借家契約：</strong>更新なし。契約書は<strong>書面（電磁的記録可）</strong>が必要。</li></ul>" },
+
+  // ---------- F. 相続・事業承継 ----------
+  { id:"F-01", field:"F", type:"def", ref:"F-2", title:"贈与税（暦年課税と相続時精算課税）",
+    body:"<ul><li><strong>暦年課税：</strong>受贈者1人あたり年間基礎控除<strong>110万円</strong>。</li><li><strong>相続時精算課税：</strong>原則60歳以上の父母・祖父母から18歳以上の子・孫への贈与。年110万円の基礎控除（2024年〜）＋累計<strong>2,500万円</strong>の特別控除。選択後は暦年課税に戻れない。</li><li><strong>生前贈与加算：</strong>死亡前<strong>7年以内</strong>（経過措置あり）の暦年課税贈与は相続財産に加算。</li></ul>" },
+  { id:"F-02", field:"F", type:"thm", ref:"F-3", title:"法定相続分と遺留分",
+    body:"<ul><li><strong>配偶者＋子：</strong>配偶者<strong>1/2</strong>、子<strong>1/2</strong>。</li><li><strong>配偶者＋直系尊属：</strong>配偶者<strong>2/3</strong>、直系尊属<strong>1/3</strong>。</li><li><strong>配偶者＋兄弟姉妹：</strong>配偶者<strong>3/4</strong>、兄弟姉妹<strong>1/4</strong>。</li><li><strong>遺留分：</strong>直系尊属のみが相続人の場合は<strong>1/3</strong>、それ以外は<strong>1/2</strong>（<strong>兄弟姉妹に遺留分なし</strong>）。</li></ul>" },
+  { id:"F-03", field:"F", type:"def", ref:"F-4", title:"相続税の基礎控除額と申告期限",
+    body:"<ul><li><strong>基礎控除額：</strong><strong>3,000万円 ＋ 600万円 × 法定相続人の数</strong>（相続放棄した人がいても、放棄がなかったものとして人数に含める）。</li><li><strong>申告・納付期限：</strong>相続の開始があったことを知った日の翌日から<strong>10ヶ月以内</strong>。</li></ul>" },
+  { id:"F-04", field:"F", type:"thm", ref:"F-4・6", title:"小規模宅地等の特例（減額割合と限度面積）",
+    body:"<ul><li><strong>特定居住用宅地等：</strong><strong>330㎡</strong>まで <strong>80%減額</strong></li><li><strong>特定事業用宅地等：</strong><strong>400㎡</strong>まで <strong>80%減額</strong></li><li><strong>貸付事業用宅地等：</strong><strong>200㎡</strong>まで <strong>50%減額</strong></li></ul>" },
+  { id:"F-05", field:"F", type:"warn", ref:"F-4", title:"配偶者の税額軽減（相続税）",
+    body:"配偶者が取得した正味の遺産額が、<strong>「1億6,000万円」または「配偶者の法定相続分相当額」のどちらか多い金額まで</strong>は相続税がかからない。適用には<strong>期限内の申告書提出が必要</strong>（税額0円でも申告必須）。" },
+  { id:"F-06", field:"F", type:"thm", ref:"F-5・9", title:"相続財産の評価（非上場株式・貸家建付地）",
+    body:"<ul><li><strong>貸家建付地：</strong>自用地評価額 × (1 − 借地権割合 × 借家権割合〔一律30%〕 × 賃貸割合)。</li><li><strong>非上場株式：</strong>同族株主は<strong>類似業種比準方式・純資産価額方式</strong>（または併用）。それ以外の少数株主は<strong>配当還元方式</strong>。</li></ul>" }
 ];
 
 const FIELD_FLOWS = [
-  { code: "D", title: "D. タックスプランニング", color: "#2563eb", steps: ["10種類の所得<br>(定義・計算)", "損益通算・<br>所得控除15種", "税額控除・申告<br>法人/消費税"] },
-  { code: "A", title: "A. ライフプランニング", color: "#0284c7", steps: ["社会保険・<br>公的年金", "iDeCo(2026改正)<br>企業年金", "6つの係数<br>(実技計算)"] },
-  { code: "B", title: "B. リスク管理", color: "#059669", steps: ["保険制度・<br>ソルベンシー", "生命/損害/<br>第三分野", "受取時課税<br>(D分野連携)"] },
-  { code: "C", title: "C. 金融資産運用", color: "#7c3aed", steps: ["マーケット・<br>NISA/預貯金", "債券4利回り・<br>PER/PBR/ROE", "ポートフォリオ・<br>税制20.315%"] },
-  { code: "E", title: "E. 不動産", color: "#ea580c", steps: ["不動産の見方・<br>取引(宅建法)", "法令制限<br>(建蔽率/容積率)", "譲渡所得・<br>特例3,000万"] },
-  { code: "F", title: "F. 相続・事業承継", color: "#db2777", steps: ["贈与税・<br>民法/相続分", "財産評価<br>(路線価等)", "小規模宅地・<br>事業承継"] }
+  { code:"D", title:"D. タックスプランニング", color:"#2563eb", steps:["10種類の所得<br>(定義・計算)", "損益通算・<br>所得控除15種", "税額控除・申告<br>法人/消費税"] },
+  { code:"A", title:"A. ライフプランニング", color:"#0284c7", steps:["社会保険・<br>公的年金", "iDeCo(2026改正)<br>企業年金", "6つの係数<br>(実技計算)"] },
+  { code:"B", title:"B. リスク管理", color:"#059669", steps:["ソルベンシー・<br>クーリングオフ", "生命/損害/<br>第三分野", "受取時課税<br>(D分野連携)"] },
+  { code:"C", title:"C. 金融資産運用", color:"#7c3aed", steps:["GDP/NISA・<br>投資信託", "債券4利回り・<br>PER/PBR/ROE", "シャープ・レシオ<br>税制20.315%"] },
+  { code:"E", title:"E. 不動産", color:"#ea580c", steps:["価格3種・<br>宅建業法", "建築基準法<br>(建蔽率/接道)", "譲渡所得・<br>3,000万控除"] },
+  { code:"F", title:"F. 相続・事業承継", color:"#db2777", steps:["贈与税・<br>法定相続分", "基礎控除・<br>配偶者軽減", "小規模宅地・<br>財産評価"] }
 ];
 
 const FLASHCARDS = [
-  { tag: "D. タックス", q: "損益通算ができる4つの所得は？", a: "不動産所得・事業所得・山林所得・譲渡所得（「富士山譲渡」の法則）" },
-  { tag: "D. タックス", q: "一時所得の1/2を掛けるタイミングは？", a: "一時所得の計算式自体にはなく、「総所得金額に算入（合算）する段階」で1/2にする。" },
-  { tag: "D. タックス", q: "中小法人の交際費で除外される飲食費の上限は？", a: "1人あたり1万円以下（社内飲食費を除く）。全額損金算入OK。" },
-  { tag: "D. タックス", q: "青色申告特別控除（2026年分）の金額区分は？", a: "65万円（複式＋e-Tax等）・55万円（書面）・10万円。※2027年分から75万新設・55万廃止の改正予定。" },
-  { tag: "D. タックス", q: "法人税・法人住民税・法人事業税のうち損金算入できるのは？", a: "法人事業税のみ損金算入OK（法人税・法人住民税の本税は損金不算入）。" },
-  { tag: "D. タックス", q: "消費税の簡易課税制度を選択できる基準期間の売上高上限は？", a: "5,000万円以下（原則2年間は継続適用が必要）。" },
-  { tag: "A. ライフ", q: "iDeCoの第1号（自営業等）の拠出限度額（2026年12月〜）は？", a: "月額7.5万円（国民年金基金等と合算／旧6.8万円）。" },
-  { tag: "A. ライフ", q: "iDeCoの第2号（企業年金なし会社員）の限度額（2026年12月〜）は？", a: "月額6.2万円（企業年金あり・公務員は他制度掛金相当額と合算で月6.2万円）。" },
-  { tag: "A. ライフ", q: "「現在の原資から毎年の受取額（または返済額）」を求める係数は？", a: "資本回収係数（逆数は年金現価係数）。" },
-  { tag: "C. 金融", q: "PBRをPERとROEで表す関係式は？", a: "PBR ＝ PER × ROE" },
-  { tag: "C. 金融", q: "シャープ・レシオの計算式は？", a: "(ポートフォリオ収益率 − 無リスク資産利子率) ÷ 標準偏差" },
-  { tag: "B. リスク", q: "地震保険の補償金額（火災保険に対する割合と上限）は？", a: "火災保険の30〜50%。上限は建物5,000万円・家財1,000万円。" },
-  { tag: "E. 不動産", q: "土地・建物の長期・短期譲渡所得を判定する基準日は？", a: "譲渡した年の「1月1日時点」で所有期間が5年超かどうか。" },
-  { tag: "F. 相続", q: "小規模宅地等の特例（特定居住用）の限度面積と減額割合は？", a: "330㎡まで80%減額（特定事業用は400㎡・80%、貸付事業用は200㎡・50%）。" }
+  { tag:"D. タックス", q:"損益通算ができる4つの所得は？", a:"不動産所得・事業所得・山林所得・譲渡所得（「富士山譲渡」の法則）" },
+  { tag:"D. タックス", q:"一時所得の1/2を掛けるタイミングは？", a:"一時所得の計算式自体にはなく、「総所得金額に合算する段階」で1/2にする。" },
+  { tag:"D. タックス", q:"年末調整で対応できない3大所得控除は？", a:"医療費控除・寄附金控除（ワンストップ特例除く）・雑損控除。" },
+  { tag:"D. タックス", q:"中小法人の交際費から除外される飲食費の上限は？", a:"1人あたり1万円以下（社内飲食費を除く）。全額損金算入OK。" },
+  { tag:"D. タックス", q:"法人税・法人住民税・法人事業税のうち損金算入できるのは？", a:"法人事業税のみ損金算入OK（法人税・法人住民税の本税は不算入）。" },
+  { tag:"D. タックス", q:"消費税の簡易課税制度を選べる基準期間の売上高上限は？", a:"5,000万円以下（原則2年間は継続適用）。" },
+  { tag:"A. ライフ", q:"iDeCo第1号（自営業等）の限度額（2026年12月〜）は？", a:"月額7.5万円（国民年金基金等と合算／旧6.8万）。" },
+  { tag:"A. ライフ", q:"iDeCo第2号（企業年金なし会社員）の限度額（2026年12月〜）は？", a:"月額6.2万円（企業年金あり・公務員は他制度掛金相当額と合算で6.2万）。" },
+  { tag:"A. ライフ", q:"「現在の原資から毎年の受取額（返済額）」を求める係数は？", a:"資本回収係数（逆数は年金現価係数）。" },
+  { tag:"A. ライフ", q:"公的年金の繰上げ・繰下げの1ヶ月あたりの増減率は？", a:"繰上げ：−0.4%/月、繰下げ：＋0.7%/月。" },
+  { tag:"B. リスク", q:"地震保険の補償金額（割合と上限）は？", a:"火災保険の30〜50%。上限は建物5,000万円・家財1,000万円。" },
+  { tag:"B. リスク", q:"契約者＝夫、被保険者＝妻、受取人＝夫の死亡保険金の税金は？", a:"一時所得（所得税・住民税）。" },
+  { tag:"C. 金融", q:"PBRをPERとROEで表す関係式は？", a:"PBR ＝ PER × ROE" },
+  { tag:"C. 金融", q:"シャープ・レシオの計算式は？", a:"(ポートフォリオ収益率 − 無リスク資産利子率) ÷ 標準偏差" },
+  { tag:"E. 不動産", q:"土地・建物の長期／短期譲渡所得を判定する基準日は？", a:"譲渡した年の「1月1日時点」で5年超かどうか。" },
+  { tag:"E. 不動産", q:"小規模住宅用地（200㎡以下）の固定資産税の課税標準は？", a:"評価額の1/6（200㎡超は1/3）。" },
+  { tag:"F. 相続", q:"相続税の基礎控除額の計算式は？", a:"3,000万円 ＋ 600万円 × 法定相続人の数" },
+  { tag:"F. 相続", q:"小規模宅地等の特例（特定居住用）の限度面積と減額割合は？", a:"330㎡まで80%減額（特定事業用400㎡・80%、貸付事業用200㎡・50%）。" }
 ];
 
 const CHEATS = [
-  { t: "D. タックス（最新改正・重要境界線）", items: ["所得税の計算順：10種所得→損益通算→所得控除15種→税額控除＋復興特別所得税2.1%", "準確定申告：相続開始を知った日の翌日から4ヶ月以内", "青色申告特別控除：2026年分は65万/55万/10万（2027年分より75万新設・55万廃止予定）", "交際費（中小）：1人1万円以下の飲食費は除外。年800万円枠か飲食費50%か選択"] },
-  { t: "A. ライフ（2026年12月iDeCo改正・6係数）", items: ["iDeCo：自営業7.5万 / 会社員6.2万 / 公務員等他制度合算6.2万 / 専業主婦(夫)2.3万", "6つの係数逆数ペア：終価⇔現価 / 年金終価⇔減債基金 / 年金現価⇔資本回収", "公的年金：繰上げ−0.4%/月、繰下げ＋0.7%/月"] },
-  { t: "C. 金融（計算公式）", items: ["最終利回り＝{表面利率＋(100−買付)÷残存}÷買付×100", "PER＝株価÷EPS / PBR＝株価÷BPS / ROE＝純利益÷自己資本×100", "相関係数：−1.0で分散効果最大、＋1.0で分散効果なし"] },
-  { t: "B・E・F（横断暗記）", items: ["生命保険：契約者＝被保険者なら相続税（500万×法定相続人非課税）", "居住用3,000万円特別控除：所有期間不問", "相続税基礎控除：3,000万円＋600万円×法定相続人の数"] }
+  { t:"D. タックス（最新改正・重要境界線）", items:["所得税：10種所得→損益通算→所得控除15種→税額控除＋復興特別所得税2.1%", "準確定申告：知った日の翌日から4ヶ月以内", "青色申告特別控除：2026年分は65万/55万/10万（2027年分〜75万新設・55万廃止予定）", "交際費（中小）：1人1万円以下の飲食費は除外。年800万枠か飲食費50%"] },
+  { t:"A. ライフ（2026年12月iDeCo改正・6係数）", items:["iDeCo：第1号7.5万／第2号(企業年金なし)6.2万／(あり・公務員)合算6.2万／第3号2.3万", "逆数ペア：終価⇔現価／年金終価⇔減債基金／年金現価⇔資本回収", "公的年金：繰上げ−0.4%/月、繰下げ＋0.7%/月"] },
+  { t:"B. リスク（保険・税金）", items:["ソルベンシー・マージン比率200%以上が健全性の目安", "死亡保険金：契約者=被保険者→相続税／契約者=受取人→一時所得／3者別→贈与税", "地震保険：火災の30〜50%（建物5,000万／家財1,000万）"] },
+  { t:"C. 金融（NISA・公式）", items:["NISA：つみたて120万＋成長240万、生涯1,800万（成長1,200万）", "最終利回り＝{表面利率＋(100−買付)÷残存}÷買付×100", "PBR＝PER×ROE／相関係数−1.0で分散効果最大"] },
+  { t:"E. 不動産（法令・税金）", items:["路線価は公示価格の約80%、固定資産税評価額は約70%", "接道義務：幅員4m以上の道路に2m以上接する", "3,000万控除：所有期間不問／10年超軽減税率14.21%と併用可"] },
+  { t:"F. 相続・事業承継", items:["基礎控除：3,000万＋600万×法定相続人の数（放棄者も含む）", "相続税申告期限：知った日の翌日から10ヶ月以内", "小規模宅地：特定居住330㎡(80%)・特定事業400㎡(80%)・貸付事業200㎡(50%)"] }
 ];
 
-// === State ===
-const STORAGE_KEY = "fp2_study_feed_v2_checks";
-function safeGet(k) {
-  try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch(e) { return {}; }
-}
-function safeSet(k, v) {
-  try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {}
-}
+// === Safe Storage ===
+const STORAGE_KEY = "fp2_study_feed_v5_checks";
+function safeGet(k){ try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch(e){ return {}; } }
+function safeSet(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
 let checkedMap = safeGet(STORAGE_KEY);
-let likesMap = safeGet("fp2_likes_v2");
-let savesMap = safeGet("fp2_saves_v2");
-let currentFilter = "ALL";
+let likesMap = safeGet("fp2_v5_likes");
+let savesMap = safeGet("fp2_v5_saves");
+let currentField = "ALL";
+let currentType = "ALL";
 let cardIdx = 0;
 
 function calcTotalProgress() {
@@ -862,105 +870,83 @@ function calcTotalProgress() {
 
 function renderFeed() {
   const container = document.getElementById("feedContainer");
-  container.innerHTML = "";
   const filtered = POSTS.filter(p => {
-    if (currentFilter === "ALL") return true;
-    if (currentFilter === "EX") return p.blocks.some(b => b.type === "ex");
-    return p.field === currentFilter;
+    if (currentField !== "ALL" && p.field !== currentField) return false;
+    if (currentType === "SAVED") return !!savesMap[p.id];
+    if (currentType !== "ALL" && p.type !== currentType) return false;
+    return true;
   });
-  filtered.forEach(p => {
-    const card = document.createElement("article");
-    card.className = "post-card";
-    card.id = `post-${p.field}`;
-
-    const blocksHtml = p.blocks.map((b, bi) => {
-      if (b.type === "ex") {
-        return `<div class="logic-block b-ex">
-          <div class="logic-label">${b.label}</div>
-          <div>${b.q}</div>
-          <button class="ans-toggle" onclick="toggleAns('${p.id}_${bi}')">解答・解説を見る</button>
-          <div class="ans-box" id="ans_${p.id}_${bi}">${b.a}</div>
-        </div>`;
-      }
-      return `<div class="logic-block b-${b.type}">
-        <div class="logic-label">${b.label}</div>
-        <div>${b.html}</div>
-      </div>`;
-    }).join("");
-
-    let checklistHtml = "";
-    if (p.hasChecklist && FIELD_CHECKLISTS[p.field]) {
-      const fdata = FIELD_CHECKLISTS[p.field];
-      const itemsHtml = fdata.items.map(([label, cnt], idx) => {
-        const key = `${p.field}_${idx}`;
-        const isDone = !!checkedMap[key];
-        return `<label class="chk-item ${isDone ? 'done' : ''}" id="lbl_${key}">
-          <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${key}')">
-          <span class="chk-title">${label}</span>
-          <span class="chk-cnt">${cnt}問</span>
-        </label>`;
-      }).join("");
-      const sumQ = fdata.items.reduce((s, x) => s + x[1], 0);
-      checklistHtml = `
-        <div class="checklist-header" onclick="toggleChecklist('chk_${p.id}')">
-          <span>✅ 小分類チェックリスト（${fdata.items.length}項目 / ${sumQ}問）</span>
-          <span>開閉 ▾</span>
-        </div>
-        <div class="checklist-body" id="chk_${p.id}">${itemsHtml}</div>
-      `;
-    }
-
+  document.getElementById("feedCountText").textContent = `表示中：${filtered.length}件（全${POSTS.length}投稿）`;
+  if (!filtered.length) {
+    container.innerHTML = `<div class="post-card" style="padding:24px;text-align:center;color:#64748b;font-size:13px;">該当する投稿がありません。<br>上のフィルターを切り替えてください。</div>`;
+    return;
+  }
+  container.innerHTML = filtered.map(p => {
+    const fm = FIELD_META[p.field];
+    const tm = TYPE_META[p.type];
     const isLiked = !!likesMap[p.id];
     const isSaved = !!savesMap[p.id];
-    card.innerHTML = `
+    const bodyHtml = p.type === "ex"
+      ? `<div class="logic-box ${tm.boxClass}">
+          <div>${p.q}</div>
+          <button class="ans-toggle" onclick="toggleAns('${p.id}')">解答・解説を見る</button>
+          <div class="ans-box" id="ans_${p.id}">${p.a}</div>
+        </div>`
+      : `<div class="logic-box ${tm.boxClass}">${p.body}</div>`;
+
+    return `<article class="post-card" id="post-${p.id}">
       <div class="post-header">
-        <div class="avatar" style="background:${p.color}">${p.avatar}</div>
+        <div class="avatar" style="background:${fm.color}">${p.field}</div>
         <div class="post-meta">
-          <div class="post-author">${p.author} <span class="badge-week">${p.badge}</span></div>
-          <div class="post-handle">${p.handle}</div>
+          <div class="post-author">
+            <span>${fm.name}</span>
+            <span class="type-pill ${tm.pillClass}">${tm.icon} ${tm.label}</span>
+          </div>
+          <div class="post-handle">小分類 ${p.ref} ・ #${p.id}</div>
         </div>
       </div>
-      <div class="post-intro">${p.intro}</div>
-      <div class="thread-wrap">${blocksHtml}</div>
-      ${checklistHtml}
+      <div class="post-body-wrap">
+        <div class="post-title">${p.title}</div>
+        ${bodyHtml}
+      </div>
       <div class="post-actions">
         <button class="act-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${p.id}', this)">${isLiked ? '❤️' : '🤍'} 理解した</button>
         <button class="act-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${p.id}', this)">${isSaved ? '🔖' : '📑'} 保存</button>
       </div>
-    `;
-    container.appendChild(card);
-  });
+    </article>`;
+  }).join("");
 }
 
-function toggleAns(id) {
-  document.getElementById(`ans_${id}`).classList.toggle("open");
-}
-function toggleChecklist(id) {
-  document.getElementById(id).classList.toggle("open");
-}
-function toggleCheck(key) {
-  checkedMap[key] = !checkedMap[key];
-  safeSet(STORAGE_KEY, checkedMap);
-  document.getElementById(`lbl_${key}`).classList.toggle("done", checkedMap[key]);
-  calcTotalProgress();
-}
+function toggleAns(id) { document.getElementById(`ans_${id}`).classList.toggle("open"); }
 function toggleLike(id, btn) {
   likesMap[id] = !likesMap[id];
-  safeSet("fp2_likes_v2", likesMap);
+  safeSet("fp2_v5_likes", likesMap);
   btn.classList.toggle("liked", likesMap[id]);
   btn.innerHTML = `${likesMap[id] ? '❤️' : '🤍'} 理解した`;
 }
 function toggleSave(id, btn) {
   savesMap[id] = !savesMap[id];
-  safeSet("fp2_saves_v2", savesMap);
+  safeSet("fp2_v5_saves", savesMap);
   btn.classList.toggle("saved", savesMap[id]);
   btn.innerHTML = `${savesMap[id] ? '🔖' : '📑'} 保存`;
+  if (currentType === "SAVED") renderFeed();
 }
 
 function renderMap() {
   const c = document.getElementById("fieldFlowsContainer");
-  c.innerHTML = FIELD_FLOWS.map(f => `
-    <div class="flow-card">
+  c.innerHTML = FIELD_FLOWS.map(f => {
+    const fdata = FIELD_CHECKLISTS[f.code];
+    const sumQ = fdata.items.reduce((s, x) => s + x[1], 0);
+    const itemsHtml = fdata.items.map(([label, cnt], idx) => {
+      const key = `${f.code}_${idx}`;
+      const isDone = !!checkedMap[key];
+      return `<label class="chk-item ${isDone ? 'done' : ''}" id="lbl_${key}">
+        <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${key}')">
+        <span class="chk-title">${label}</span>
+        <span class="chk-cnt">${cnt}問</span>
+      </label>`;
+    }).join("");
+    return `<div class="flow-card">
       <div class="flow-head">
         <span style="color:${f.color}">${f.title}</span>
         <button class="jump-btn" onclick="jumpToField('${f.code}')">フィードへ →</button>
@@ -972,14 +958,27 @@ function renderMap() {
         <div class="flow-arrow">▶</div>
         <div class="flow-step">${f.steps[2]}</div>
       </div>
-    </div>
-  `).join("");
+      <button class="chk-toggle" onclick="document.getElementById('chklist_${f.code}').classList.toggle('open')">
+        <span>✅ 小分類チェックリスト（${fdata.items.length}項目 / ${sumQ}問）</span><span>開閉 ▾</span>
+      </button>
+      <div class="chk-list" id="chklist_${f.code}">${itemsHtml}</div>
+    </div>`;
+  }).join("");
+}
+
+function toggleCheck(key) {
+  checkedMap[key] = !checkedMap[key];
+  safeSet(STORAGE_KEY, checkedMap);
+  document.getElementById(`lbl_${key}`).classList.toggle("done", checkedMap[key]);
+  calcTotalProgress();
 }
 
 function jumpToField(code) {
   switchTab("feed");
-  currentFilter = code;
-  document.querySelectorAll(".chip").forEach(ch => ch.classList.toggle("active", ch.dataset.filter === code));
+  currentField = code;
+  currentType = "ALL";
+  document.querySelectorAll("#fieldChips .chip").forEach(ch => ch.classList.toggle("active", ch.dataset.field === code));
+  document.querySelectorAll("#typeChips .chip").forEach(ch => ch.classList.toggle("active", ch.dataset.type === "ALL"));
   renderFeed();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1004,8 +1003,7 @@ function shuffleCards() {
 }
 
 function renderCheats() {
-  const c = document.getElementById("cheatContainer");
-  c.innerHTML = CHEATS.map((ch, i) => `
+  document.getElementById("cheatContainer").innerHTML = CHEATS.map((ch, i) => `
     <div class="cheat-acc">
       <div class="cheat-head" onclick="this.nextElementSibling.classList.toggle('open')">
         <span>${ch.t}</span><span>▾</span>
@@ -1021,24 +1019,29 @@ function switchTab(tab) {
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
   document.getElementById(`tab-${tab}`).classList.add("active");
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  document.getElementById("filterChips").style.display = tab === "feed" ? "flex" : "none";
+  document.getElementById("filterArea").style.display = tab === "feed" ? "block" : "none";
 }
 
-// Events
-document.querySelectorAll(".nav-btn").forEach(btn => {
-  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-});
-document.querySelectorAll(".chip").forEach(chip => {
-  chip.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-    chip.classList.add("active");
-    currentFilter = chip.dataset.filter;
-    renderFeed();
-  });
-});
-
-// Init
 function initApp() {
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+  document.querySelectorAll("#fieldChips .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#fieldChips .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentField = chip.dataset.field;
+      renderFeed();
+    });
+  });
+  document.querySelectorAll("#typeChips .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#typeChips .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentType = chip.dataset.type;
+      renderFeed();
+    });
+  });
   renderFeed();
   renderMap();
   renderCard();

@@ -524,6 +524,7 @@
     justify-content: center;
     align-items: center;
     text-align: center;
+    overflow-y: auto;
     box-shadow: 0 4px 16px rgba(15,23,42,0.06);
   }
   .fc-back {
@@ -739,8 +740,6 @@
     color: #92400e;
     border-color: #f59e0b;
   }
-  .nav-btn { padding: 9px 2px 8px; font-size: 10px; }
-
   /* Bottom Nav */
   .bottom-nav {
     position: fixed;
@@ -1587,6 +1586,7 @@ const GLOSSARY = [
 ];
 
 // Verify all refs exist in POSTS
+const postIds = new Set(POSTS.map(p => p.id));
 const _missing = GLOSSARY.flatMap(g => g.refs).filter(r => !postIds.has(r));
 if (_missing.length) console.warn("Missing post refs:", _missing);
 

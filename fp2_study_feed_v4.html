@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FP2級 スタディフィード | 定義・定理・注意・例題で学ぶ全6分野</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --def: #0284c7;
+    --def-bg: #f0f9ff;
+    --thm: #4f46e5;
+    --thm-bg: #eef2ff;
+    --rat: #059669;
+    --rat-bg: #ecfdf5;
+    --warn: #d97706;
+    --warn-bg: #fffbeb;
+    --ex: #9333ea;
+    --ex-bg: #faf5ff;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: #e2e8f0;
+    color: var(--text);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+  }
+  .app-shell {
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 0 30px rgba(15,23,42,0.12);
+  }
+  /* Header */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px 10px;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .progress-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #6366f1);
+    transition: width 0.3s ease;
+  }
+  /* Filter Chips */
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 14px 4px;
+    scrollbar-width: none;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chip.active {
+    background: var(--text);
+    color: #fff;
+    border-color: var(--text);
+  }
+  /* Main Content */
+  .main-content {
+    flex: 1;
+    padding: 8px 12px 90px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Post Card (SNS Thread Style) */
+  .post-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  .post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px 10px;
+  }
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #fff;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+  .post-meta { flex: 1; min-width: 0; }
+  .post-author {
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .post-handle {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .post-sub {
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .badge-week {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .post-intro {
+    padding: 0 14px 10px;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+  /* Logical Thread Blocks */
+  .thread-wrap {
+    position: relative;
+    padding: 4px 14px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .logic-block {
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.8px;
+    line-height: 1.55;
+    border-left: 4px solid transparent;
+  }
+  .logic-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .b-def { background: var(--def-bg); border-left-color: var(--def); }
+  .b-def .logic-label { color: var(--def); }
+  .b-thm { background: var(--thm-bg); border-left-color: var(--thm); }
+  .b-thm .logic-label { color: var(--thm); }
+  .b-rat { background: var(--rat-bg); border-left-color: var(--rat); }
+  .b-rat .logic-label { color: var(--rat); }
+  .b-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+  .b-warn .logic-label { color: var(--warn); }
+  .b-ex { background: var(--ex-bg); border-left-color: var(--ex); }
+  .b-ex .logic-label { color: var(--ex); }
+
+  .logic-block ul {
+    padding-left: 16px;
+    margin-top: 3px;
+  }
+  .logic-block li { margin-bottom: 3px; }
+  .ans-toggle {
+    margin-top: 6px;
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ex);
+    background: #fff;
+    border: 1px solid #d8b4fe;
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .ans-box {
+    display: none;
+    margin-top: 6px;
+    padding: 8px 10px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px dashed #c084fc;
+    font-size: 12.2px;
+  }
+  .ans-box.open { display: block; }
+
+  /* Checklist inside Post */
+  .checklist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .checklist-body {
+    display: none;
+    padding: 6px 14px 12px;
+    background: #f8fafc;
+    border-top: 1px dashed var(--border);
+  }
+  .checklist-body.open { display: block; }
+  .chk-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 4px;
+    font-size: 12.5px;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+  }
+  .chk-item:last-child { border-bottom: none; }
+  .chk-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    flex-shrink: 0;
+  }
+  .chk-item.done .chk-title {
+    text-decoration: line-through;
+    color: #94a3b8;
+  }
+  .chk-title { flex: 1; }
+  .chk-cnt {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    background: #e2e8f0;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  /* Post Actions (SNS bar) */
+  .post-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+  .act-btn {
+    background: none;
+    border: none;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .act-btn.liked { color: #e11d48; }
+  .act-btn.saved { color: #2563eb; }
+
+  /* Map Tab */
+  .section-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin: 12px 4px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hub-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .hub-center {
+    background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .hub-center h3 { font-size: 15px; margin-bottom: 2px; }
+  .hub-center p { font-size: 11.5px; opacity: 0.92; }
+  .hub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .hub-node {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .hub-node:active { transform: scale(0.97); }
+  .hub-node strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+  .hub-node span { font-size: 11px; color: var(--muted); }
+  .flow-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .flow-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .flow-steps {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .flow-step {
+    flex: 1;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 7px 6px;
+    font-size: 10.8px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .flow-arrow {
+    display: flex;
+    align-items: center;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .jump-btn {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: none;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* Cards Tab */
+  .flashcard-wrap {
+    perspective: 1000px;
+    margin: 8px 0 12px;
+  }
+  .flashcard {
+    width: 100%;
+    min-height: 210px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(15,23,42,0.06);
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #eff6ff, #eef2ff);
+    border-color: #bfdbfe;
+  }
+  .fc-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .fc-q { font-size: 15px; font-weight: 800; line-height: 1.5; }
+  .fc-a { font-size: 13.5px; font-weight: 700; line-height: 1.6; color: #1e293b; }
+  .fc-hint { font-size: 11px; color: var(--muted); margin-top: 12px; }
+  .fc-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .fc-btn {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 9px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .fc-btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .cheat-acc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .cheat-head {
+    padding: 11px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+  .cheat-body {
+    display: none;
+    padding: 0 14px 12px;
+    font-size: 12.3px;
+    color: #334155;
+    border-top: 1px solid var(--border);
+  }
+  .cheat-body.open { display: block; padding-top: 8px; }
+  .cheat-body li { margin-bottom: 4px; margin-left: 16px; }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 60;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .nav-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 9px 0 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .nav-btn .ico { font-size: 18px; }
+  .nav-btn.active { color: var(--primary); }
+  .law-banner {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 10px;
+    margin: 6px 0 10px;
+    border: 1px solid #fde68a;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-header">
+    <div class="header-row">
+      <div class="brand">
+        <span>FP2級 スタディフィード</span>
+        <span class="brand-badge">論理講義版</span>
+      </div>
+      <div class="progress-pill" id="progressPill">0 / 2,340問</div>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <!-- Feed Filter Chips -->
+  <div class="chip-row" id="filterChips">
+    <button class="chip active" data-filter="ALL">すべて</button>
+    <button class="chip" data-filter="D">D. タックス</button>
+    <button class="chip" data-filter="A">A. ライフ</button>
+    <button class="chip" data-filter="B">B. リスク</button>
+    <button class="chip" data-filter="C">C. 金融</button>
+    <button class="chip" data-filter="E">E. 不動産</button>
+    <button class="chip" data-filter="F">F. 相続</button>
+    <button class="chip" data-filter="EX">★ 例題のみ</button>
+  </div>
+
+  <main class="main-content">
+    <!-- TAB 1: FEED -->
+    <section class="tab-panel active" id="tab-feed">
+      <div class="law-banner">
+        ✅ 2026年12月最新法令準拠：iDeCo限度額改正・交際費1万円以下除外・青色申告控除注記 反映済
+      </div>
+      <div id="feedContainer"></div>
+    </section>
+
+    <!-- TAB 2: MAP -->
+    <section class="tab-panel" id="tab-map">
+      <div class="section-title">🗺️ 全6分野の俯瞰図（D.タックスが全領域のハブ）</div>
+      <div class="hub-box">
+        <div class="hub-center">
+          <h3>D. タックスプランニング（第1週メイン）</h3>
+          <p>10種類の所得 → 損益通算 → 所得控除15種 → 税額控除・申告</p>
+        </div>
+        <div class="hub-grid">
+          <div class="hub-node" onclick="jumpToField('A')"><strong>A. ライフ・資金計画</strong><span>年金・iDeCo・6つの係数</span></div>
+          <div class="hub-node" onclick="jumpToField('B')"><strong>B. リスク管理</strong><span>生保・損保・一時所得/雑所得</span></div>
+          <div class="hub-node" onclick="jumpToField('C')"><strong>C. 金融資産運用</strong><span>債券/株式計算・配当/譲渡課税</span></div>
+          <div class="hub-node" onclick="jumpToField('E')"><strong>E. 不動産</strong><span>取引・法令制限・譲渡所得</span></div>
+          <div class="hub-node" onclick="jumpToField('F')" style="grid-column: span 2;"><strong>F. 相続・事業承継</strong><span>贈与/相続税・財産評価・小規模宅地等の特例</span></div>
+        </div>
+      </div>
+
+      <div class="section-title">📐 各分野ごとの構造フロー（定義→ルール→適用）</div>
+      <div id="fieldFlowsContainer"></div>
+    </section>
+
+    <!-- TAB 3: CARDS -->
+    <section class="tab-panel" id="tab-cards">
+      <div class="section-title">⚡ 定義・定理・計算フラッシュカード（全14問）</div>
+      <div class="flashcard-wrap">
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <div class="fc-face fc-front">
+            <span class="fc-tag" id="fcTag">D. タックス</span>
+            <div class="fc-q" id="fcQ"></div>
+            <div class="fc-hint">タップして解答を表示</div>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-tag">解答・ポイント</span>
+            <div class="fc-a" id="fcA"></div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="fc-btn" onclick="prevCard()">← 前へ</button>
+        <button class="fc-btn" onclick="shuffleCards()">🔀 シャッフル</button>
+        <button class="fc-btn primary" onclick="nextCard()">次へ →</button>
+      </div>
+
+      <div class="section-title">📌 分野別・最新法令チートシート</div>
+      <div id="cheatContainer"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="feed"><span class="ico">📱</span><span>論理フィード</span></button>
+    <button class="nav-btn" data-tab="map"><span class="ico">🗺️</span><span>全体マップ</span></button>
+    <button class="nav-btn" data-tab="cards"><span class="ico">⚡</span><span>暗記カード</span></button>
+  </nav>
+</div>
+
+<script>
+// === 全6分野 小分類データ（FP2級ドットコム準拠） ===
+const FIELD_CHECKLISTS = {
+  A: {
+    name: "A. ライフプランニングと資金計画",
+    color: "#0284c7",
+    items: [
+      ["1. FPと倫理", 3], ["2. FPと関連法規", 36], ["3. ライフプランニングの考え方・手法", 34],
+      ["4. 社会保険", 76], ["5. 公的年金", 96], ["6. 企業年金・個人年金等", 48],
+      ["7. 年金と税金", 7], ["8. ライフプラン策定上の資金計画", 48], ["9. ローンとカード", 10],
+      ["10. 中小法人の資金計画", 32]
+    ]
+  },
+  B: {
+    name: "B. リスク管理",
+    color: "#059669",
+    items: [
+      ["1. リスクマネジメント", 0], ["2. 保険制度全般", 21], ["3. 生命保険", 168],
+      ["4. 損害保険", 114], ["5. 第三分野の保険", 38], ["6. リスク管理と保険", 49]
+    ]
+  },
+  C: {
+    name: "C. 金融資産運用",
+    color: "#7c3aed",
+    items: [
+      ["1. マーケット環境の理解", 30], ["2. 預貯金・金融類似商品", 27], ["3. 投資信託", 43],
+      ["4. 債券投資", 52], ["5. 株式投資", 60], ["6. 外貨建て商品", 20],
+      ["7. 保険商品", 0], ["8. 金融派生商品", 21], ["9. ポートフォリオ運用", 43],
+      ["10. 金融商品と税金", 38], ["11. セーフティネット", 24], ["12. 関連法規", 25],
+      ["13. 金融資産運用の最新動向", 7]
+    ]
+  },
+  D: {
+    name: "D. タックスプランニング",
+    color: "#2563eb",
+    items: [
+      ["1. わが国の税制", 6], ["2. 所得税の仕組み", 32], ["3. 各種所得の内容", 49],
+      ["4. 損益通算", 39], ["5. 所得控除", 38], ["6. 税額控除", 39],
+      ["7. 所得税の申告と納付", 31], ["8. 個人住民税", 1], ["9. 個人事業税", 1],
+      ["10. 法人税", 64], ["11. 法人住民税", 0], ["12. 法人事業税", 0],
+      ["13. 消費税", 42], ["14. 会社・役員間及び会社間の税務", 26], ["15. 決算書と法人税申告書", 22]
+    ]
+  },
+  E: {
+    name: "E. 不動産",
+    color: "#ea580c",
+    items: [
+      ["1. 不動産の見方", 53], ["2. 不動産の取引", 105], ["3. 不動産に関する法令上の規制", 99],
+      ["4. 不動産の取得・保有に係る税金", 39], ["5. 不動産の譲渡に係る税金", 45], ["6. 不動産の賃貸", 2],
+      ["7. 不動産の有効活用", 24], ["8. 不動産の証券化", 23]
+    ]
+  },
+  F: {
+    name: "F. 相続・事業承継",
+    color: "#db2777",
+    items: [
+      ["1. 贈与と法律", 39], ["2. 贈与と税金", 73], ["3. 相続と法律", 81],
+      ["4. 相続と税金", 66], ["5. 相続財産の評価（不動産以外）", 21], ["6. 相続財産の評価（不動産）", 43],
+      ["7. 不動産の相続対策", 30], ["8. 相続と保険の活用", 4], ["9. 事業承継対策", 21],
+      ["10. 事業と経営", 7], ["11. 相続・事業承継の最新動向", 5]
+    ]
+  }
+};
+
+// === 論理講義スタイル投稿データ（定義 → 定理 → 趣旨・系 → 注意 → 例題） ===
+const POSTS = [
+  {
+    id: "D1", field: "D", badge: "第1週・第1章", avatar: "D", color: "#2563eb",
+    author: "所得税の体系（STEP1〜4）", handle: "@tax_income · D-1〜7",
+    intro: "全分野のハブとなる個人の所得税。まずは「分類・課税方式の定義」から「4ステップの演算ルール」へ順を追って理解しよう。",
+    blocks: [
+      { type: "def", label: "📘 定義 1.1｜税金の分類と課税方式", html: "<ul><li><strong>直接税 / 間接税：</strong>担税者と納税義務者が一致（所得税・法人税・相続税・住民税など） vs 一致しない（消費税・酒税・印紙税）。</li><li><strong>申告納税 / 賦課課税：</strong>自分で計算し申告（所得税・法人税・相続税・贈与税・消費税） vs 自治体が通知（個人住民税・固定資産税・不動産取得税）。</li><li><strong>非課税所得：</strong>通勤手当（月15万まで）、遺族/障害年金、雇用保険給付、傷病手当金、損害保険金、NISA口座内の配当・譲渡益など。</li></ul>" },
+      { type: "thm", label: "📐 定理 1.2｜所得税額算定の基本4ステップ", html: "<ul><li><strong>① 所得金額の計算（D-3）：</strong>10種類の所得ごとに「収入−必要経費（法定控除）」を算出。</li><li><strong>② 課税標準の計算（D-4）：</strong>損益通算・繰越控除。</li><li><strong>③ 課税所得金額（D-5）：</strong>全15種の所得控除を差し引く。</li><li><strong>④ 納付税額（D-6・7）：</strong>税率（5〜45%超過累進等）を乗じ、税額控除を引いて復興特別所得税（×2.1%）を加算。</li></ul>" },
+      { type: "rat", label: "💡 趣旨・導出｜なぜ10種類に分類するのか？", html: "同じ100万円でも、労働の対価（給与）・土地売却益（譲渡）・老後の退職金（退職）では<strong>担税力や発生の臨時性</strong>が異なるため、性質ごとに計算ルールを変える仕組みになっている。" },
+      { type: "warn", label: "⚠️ 注意｜所得計算の3大ひっかけ境界線", html: "<ul><li><strong>退職所得の1/2除外：</strong>勤続5年以下の役員は1/2なし。役員以外の短期退職手当等も控除後300万円超の部分は1/2なし。</li><li><strong>一時所得の1/2タイミング：</strong>計算式自体にはなく、<strong>総所得金額へ合算する段階</strong>で1/2にする。</li><li><strong>総合譲渡の所有期間：</strong>土地建物（譲渡年1月1日基準）と異なり、ゴルフ会員権等は<strong>譲渡日時点</strong>で5年超か判定。</li></ul>" }
+    ],
+    hasChecklist: true
+  },
+  {
+    id: "D2", field: "D", badge: "第1週・第1章", avatar: "D", color: "#1d4ed8",
+    author: "損益通算と例題演習", handle: "@tax_loss · D-4",
+    intro: "赤字（損失）が出たときの相殺ルール「富士山譲渡の法則」と、試験で頻出の計算例題をチェック！",
+    blocks: [
+      { type: "def", label: "📘 定義 1.6｜損益通算", html: "1暦年内に複数の所得がある場合に、特定の所得に生じた損失（赤字）を、他の所得の黒字から一定順序で控除すること。" },
+      { type: "thm", label: "📐 定理 1.7｜損益通算の対象（富士山譲渡の法則）", html: "通算できる赤字は<strong>不動産所得・事業所得・山林所得・譲渡所得</strong>の4種類のみ（雑・一時・配当の赤字は通算不可）。" },
+      { type: "warn", label: "⚠️ 注意｜例外（通算できない赤字）", html: "<ul><li>不動産所得の<strong>土地等取得の負債利子</strong>（※建物分は可）</li><li>土地・建物の譲渡損失（一定特例除く）</li><li>生活に通常必要でない資産（別荘・ゴルフ会員権・30万円超の貴金属等）の譲渡損失</li></ul>" },
+      { type: "ex", label: "✏️ 例題 1.8｜総所得金額の計算", q: "会社員Aさんの所得が「給与 600万」「不動産 ▲90万（うち土地取得利子 40万）」「一時 40万（特別控除後）」「雑 ▲20万」のとき、総所得金額は？", a: "雑所得の赤字（▲20万）は通算不可。不動産所得の通算可能赤字は 90−40＝<strong>50万</strong>。一時所得の総所得算入額は 40×1/2＝<strong>20万</strong>。よって (600−50)＋20＝<strong>570万円</strong>。" }
+    ]
+  },
+  {
+    id: "D3", field: "D", badge: "第1週・第1〜2章", avatar: "D", color: "#2563eb",
+    author: "所得控除・青色申告・法人税・消費税", handle: "@tax_corp · D-5〜15",
+    intro: "人的・物的控除から青色申告、法人税（交際費・租税公課）、消費税のインボイス・簡易課税まで横断整理。",
+    blocks: [
+      { type: "def", label: "📘 定義 1.12｜青色申告制度", html: "不動産・事業・山林所得者が、原則その年の<strong>3月15日まで</strong>（新規開業は開業日から2ヶ月以内）に承認申請して帳簿を備える制度。" },
+      { type: "thm", label: "📐 定理 1.13 & 2.3｜主要ルール（最新法令対応）", html: "<ul><li><strong>青色申告特別控除：</strong>2026年分は65万（複式＋e-Tax等）・55万（書面）・10万（※2027年分から75万新設・55万廃止の改正予定）。</li><li><strong>交際費（中小法人）：</strong>1人<strong>1万円以下</strong>の飲食費（社内除く）は除外され全額損金算入。年800万円または飲食費50%を選択可。</li><li><strong>租税公課：</strong>法人税・法人住民税の本税は損金<strong>不算入</strong>／法人事業税・固定資産税・印紙税は損金<strong>算入可</strong>。</li></ul>" },
+      { type: "warn", label: "⚠️ 注意｜消費税の課税事業者と簡易課税", html: "基準期間（前々年/前々期）の課税売上高<strong>1,000万円超</strong>で課税事業者（インボイス登録者は1,000万円以下でも課税）。簡易課税は<strong>5,000万円以下</strong>で選択可（原則2年継続）。" }
+    ]
+  },
+  {
+    id: "A1", field: "A", badge: "第1週・第3章実技", avatar: "A", color: "#0284c7",
+    author: "6つの係数とライフ・年金", handle: "@life_plan · A-3〜6",
+    intro: "実技試験（資産設計提案業務）で必ず問われる「6つの係数」の双対関係と、2026年12月施行の最新iDeCo上限をチェック！",
+    blocks: [
+      { type: "def", label: "📘 定義 3.1｜複利運用の6つの係数", html: "<ul><li><strong>一括ペア：</strong>終価（今→将来）⇔ 現価（将来→今）</li><li><strong>積立ペア：</strong>年金終価（毎年積立→将来）⇔ 減債基金（将来→毎年積立）</li><li><strong>取崩ペア：</strong>年金現価（毎年受取→今必要な原資）⇔ 資本回収（今→毎年受取/ローン返済）</li></ul>" },
+      { type: "rat", label: "💡 趣旨・導出｜3組の逆数（双対）関係", html: "各ペアは互いに逆数（例：終価 × 現価 ＝ 1）。「何を求めていて、一括か毎年か」を整理すれば迷わない。" },
+      { type: "warn", label: "⚠️ 最新法令（2026年12月施行）｜iDeCo拠出限度額", html: "<ul><li>第1号（自営業等）：国民年金基金等と合算 <strong>月7.5万円</strong>（旧6.8万）</li><li>第2号（企業年金なし会社員）：<strong>月6.2万円</strong>（旧2.3万）</li><li>第2号（企業年金あり・公務員）：他制度掛金相当額と合算 <strong>月6.2万円</strong></li><li>第3号（専業主婦/夫）：<strong>月2.3万円</strong>（変更なし）</li></ul>" },
+      { type: "ex", label: "✏️ 例題 3.2｜2段階係数計算", q: "45歳のBさんが65歳から20年間、毎年100万ずつ取り崩すため、45〜65歳の20年間毎年積み立てる（年利2.0%）。毎年の積立額は？（年金現価16.3514／減債基金0.0412）", a: "①65歳時点の必要原資＝100万×16.3514＝<strong>1,635.14万円</strong>。<br>②毎年の積立額＝1,635.14万×0.0412＝<strong>約67万3,678円</strong>。" }
+    ],
+    hasChecklist: true
+  },
+  {
+    id: "C1", field: "C", badge: "第1週・第3章実技", avatar: "C", color: "#7c3aed",
+    author: "債券利回り・株式・ポートフォリオ", handle: "@finance_calc · C-4,5,9",
+    intro: "暗記で差がつく債券の4利回りと株式指標（PER・PBR・ROE）、シャープ・レシオの計算式を定義から押さえる。",
+    blocks: [
+      { type: "thm", label: "📐 定理 3.3｜債券の4つの利回り（単利）", html: "分母は常に<strong>最初に支払った価格（発行または買付価格）</strong>。分子は「表面利率＋1年あたりの差損益」。<ul><li>最終利回り＝{表面利率＋(100−買付価格)÷残存期間}÷買付価格×100</li></ul>" },
+      { type: "thm", label: "📐 定理 3.4｜株式・ポートフォリオ指標", html: "<ul><li><strong>PER：</strong>株価÷EPS（低いほど割安）</li><li><strong>PBR：</strong>株価÷BPS（1倍未満は解散価値割れ。<strong>PBR＝PER×ROE</strong>）</li><li><strong>相関係数：</strong>−1.0で分散効果最大、＋1.0で効果なし。</li><li><strong>シャープ・レシオ：</strong>(収益率−無リスク利子率)÷標準偏差（大きいほど優秀）</li></ul>" },
+      { type: "ex", label: "✏️ 例題 3.5｜最終利回りとシャープ・レシオ", q: "①表面利率1.0%、残存5年、買付98.00円の最終利回りは？ ②無リスク1.0%のとき、A(収益6%/σ10%)とB(収益8%/σ16%)で優秀なのは？", a: "① {1.0＋(100−98)÷5}÷98×100 ＝ 1.4÷98×100 ≒ <strong>1.43%</strong>。<br>② A＝(6−1)÷10＝<strong>0.50</strong> ／ B＝(8−1)÷16＝<strong>0.4375</strong> → <strong>ファンドA</strong>が優秀。" }
+    ],
+    hasChecklist: true
+  },
+  {
+    id: "B1", field: "B", badge: "全体構造", avatar: "B", color: "#059669",
+    author: "リスク管理（生命・損害・第三分野）", handle: "@risk_ins · B-1〜6",
+    intro: "保険の「契約形態と税金（D分野連携）」および地震保険の補償限度額が試験の王道。",
+    blocks: [
+      { type: "def", label: "📘 定義｜契約者・被保険者・受取人による課税関係", html: "死亡保険金の税金は<strong>契約者（保険料負担者）・被保険者・受取人</strong>の3者の組み合わせで決まる。" },
+      { type: "thm", label: "📐 定理｜死亡保険金・地震保険の重要ルール", html: "<ul><li>契約者＝被保険者（夫）、受取人＝妻 → <strong>相続税</strong>（500万×法定相続人の非課税枠）</li><li>契約者＝夫、被保険者＝妻、受取人＝夫 → <strong>一時所得</strong></li><li>契約者＝夫、被保険者＝妻、受取人＝子 → <strong>贈与税</strong></li><li><strong>地震保険：</strong>火災保険の<strong>30〜50%</strong>、上限は建物5,000万／家財1,000万円。</li></ul>" }
+    ],
+    hasChecklist: true
+  },
+  {
+    id: "E1", field: "E", badge: "全体構造", avatar: "E", color: "#ea580c",
+    author: "不動産（取引・法令・税金）", handle: "@real_estate · E-1〜8",
+    intro: "建蔽率・容積率などの法令上の制限と、不動産の譲渡所得（長期・短期）の判定基準を整理。",
+    blocks: [
+      { type: "def", label: "📘 定義｜長期・短期譲渡所得の判定日", html: "株式やゴルフ会員権と異なり、土地・建物の所有期間は<strong>「譲渡した年の1月1日時点」で5年超か</strong>で判定する。" },
+      { type: "thm", label: "📐 定理｜居住用財産の3,000万円特別控除・軽減税率", html: "<ul><li><strong>3,000万円特別控除：</strong>所有期間を問わず適用可（配偶者・直系血族等への譲渡は不可）。</li><li><strong>10年超の軽減税率：</strong>6,000万円以下の部分は<strong>14.21%</strong>（所得税10.21%＋住民税4%）。</li></ul>" }
+    ],
+    hasChecklist: true
+  },
+  {
+    id: "F1", field: "F", badge: "全体構造", avatar: "F", color: "#db2777",
+    author: "相続・事業承継", handle: "@inheritance · F-1〜11",
+    intro: "基礎控除・法定相続分・小規模宅地等の特例をセットで押さえ、確実に得点源にしよう。",
+    blocks: [
+      { type: "def", label: "📘 定義｜相続税の基礎控除額", html: "<strong>3,000万円 ＋ 600万円 × 法定相続人の数</strong>（相続放棄した人がいても、放棄がなかったものとして人数に含める）。" },
+      { type: "thm", label: "📐 定理｜小規模宅地等の特例（減額割合・限度面積）", html: "<ul><li><strong>特定居住用宅地等：</strong><strong>330㎡</strong>まで<strong>80%減額</strong></li><li><strong>特定事業用宅地等：</strong><strong>400㎡</strong>まで<strong>80%減額</strong></li><li><strong>貸付事業用宅地等：</strong><strong>200㎡</strong>まで<strong>50%減額</strong></li></ul>" }
+    ],
+    hasChecklist: true
+  }
+];
+
+const FIELD_FLOWS = [
+  { code: "D", title: "D. タックスプランニング", color: "#2563eb", steps: ["10種類の所得<br>(定義・計算)", "損益通算・<br>所得控除15種", "税額控除・申告<br>法人/消費税"] },
+  { code: "A", title: "A. ライフプランニング", color: "#0284c7", steps: ["社会保険・<br>公的年金", "iDeCo(2026改正)<br>企業年金", "6つの係数<br>(実技計算)"] },
+  { code: "B", title: "B. リスク管理", color: "#059669", steps: ["保険制度・<br>ソルベンシー", "生命/損害/<br>第三分野", "受取時課税<br>(D分野連携)"] },
+  { code: "C", title: "C. 金融資産運用", color: "#7c3aed", steps: ["マーケット・<br>NISA/預貯金", "債券4利回り・<br>PER/PBR/ROE", "ポートフォリオ・<br>税制20.315%"] },
+  { code: "E", title: "E. 不動産", color: "#ea580c", steps: ["不動産の見方・<br>取引(宅建法)", "法令制限<br>(建蔽率/容積率)", "譲渡所得・<br>特例3,000万"] },
+  { code: "F", title: "F. 相続・事業承継", color: "#db2777", steps: ["贈与税・<br>民法/相続分", "財産評価<br>(路線価等)", "小規模宅地・<br>事業承継"] }
+];
+
+const FLASHCARDS = [
+  { tag: "D. タックス", q: "損益通算ができる4つの所得は？", a: "不動産所得・事業所得・山林所得・譲渡所得（「富士山譲渡」の法則）" },
+  { tag: "D. タックス", q: "一時所得の1/2を掛けるタイミングは？", a: "一時所得の計算式自体にはなく、「総所得金額に算入（合算）する段階」で1/2にする。" },
+  { tag: "D. タックス", q: "中小法人の交際費で除外される飲食費の上限は？", a: "1人あたり1万円以下（社内飲食費を除く）。全額損金算入OK。" },
+  { tag: "D. タックス", q: "青色申告特別控除（2026年分）の金額区分は？", a: "65万円（複式＋e-Tax等）・55万円（書面）・10万円。※2027年分から75万新設・55万廃止の改正予定。" },
+  { tag: "D. タックス", q: "法人税・法人住民税・法人事業税のうち損金算入できるのは？", a: "法人事業税のみ損金算入OK（法人税・法人住民税の本税は損金不算入）。" },
+  { tag: "D. タックス", q: "消費税の簡易課税制度を選択できる基準期間の売上高上限は？", a: "5,000万円以下（原則2年間は継続適用が必要）。" },
+  { tag: "A. ライフ", q: "iDeCoの第1号（自営業等）の拠出限度額（2026年12月〜）は？", a: "月額7.5万円（国民年金基金等と合算／旧6.8万円）。" },
+  { tag: "A. ライフ", q: "iDeCoの第2号（企業年金なし会社員）の限度額（2026年12月〜）は？", a: "月額6.2万円（企業年金あり・公務員は他制度掛金相当額と合算で月6.2万円）。" },
+  { tag: "A. ライフ", q: "「現在の原資から毎年の受取額（または返済額）」を求める係数は？", a: "資本回収係数（逆数は年金現価係数）。" },
+  { tag: "C. 金融", q: "PBRをPERとROEで表す関係式は？", a: "PBR ＝ PER × ROE" },
+  { tag: "C. 金融", q: "シャープ・レシオの計算式は？", a: "(ポートフォリオ収益率 − 無リスク資産利子率) ÷ 標準偏差" },
+  { tag: "B. リスク", q: "地震保険の補償金額（火災保険に対する割合と上限）は？", a: "火災保険の30〜50%。上限は建物5,000万円・家財1,000万円。" },
+  { tag: "E. 不動産", q: "土地・建物の長期・短期譲渡所得を判定する基準日は？", a: "譲渡した年の「1月1日時点」で所有期間が5年超かどうか。" },
+  { tag: "F. 相続", q: "小規模宅地等の特例（特定居住用）の限度面積と減額割合は？", a: "330㎡まで80%減額（特定事業用は400㎡・80%、貸付事業用は200㎡・50%）。" }
+];
+
+const CHEATS = [
+  { t: "D. タックス（最新改正・重要境界線）", items: ["所得税の計算順：10種所得→損益通算→所得控除15種→税額控除＋復興特別所得税2.1%", "準確定申告：相続開始を知った日の翌日から4ヶ月以内", "青色申告特別控除：2026年分は65万/55万/10万（2027年分より75万新設・55万廃止予定）", "交際費（中小）：1人1万円以下の飲食費は除外。年800万円枠か飲食費50%か選択"] },
+  { t: "A. ライフ（2026年12月iDeCo改正・6係数）", items: ["iDeCo：自営業7.5万 / 会社員6.2万 / 公務員等他制度合算6.2万 / 専業主婦(夫)2.3万", "6つの係数逆数ペア：終価⇔現価 / 年金終価⇔減債基金 / 年金現価⇔資本回収", "公的年金：繰上げ−0.4%/月、繰下げ＋0.7%/月"] },
+  { t: "C. 金融（計算公式）", items: ["最終利回り＝{表面利率＋(100−買付)÷残存}÷買付×100", "PER＝株価÷EPS / PBR＝株価÷BPS / ROE＝純利益÷自己資本×100", "相関係数：−1.0で分散効果最大、＋1.0で分散効果なし"] },
+  { t: "B・E・F（横断暗記）", items: ["生命保険：契約者＝被保険者なら相続税（500万×法定相続人非課税）", "居住用3,000万円特別控除：所有期間不問", "相続税基礎控除：3,000万円＋600万円×法定相続人の数"] }
+];
+
+// === State ===
+const STORAGE_KEY = "fp2_study_feed_v2_checks";
+function safeGet(k) {
+  try { return JSON.parse(localStorage.getItem(k) || "{}"); } catch(e) { return {}; }
+}
+function safeSet(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {}
+}
+let checkedMap = safeGet(STORAGE_KEY);
+let likesMap = safeGet("fp2_likes_v2");
+let savesMap = safeGet("fp2_saves_v2");
+let currentFilter = "ALL";
+let cardIdx = 0;
+
+function calcTotalProgress() {
+  let done = 0, total = 0;
+  Object.entries(FIELD_CHECKLISTS).forEach(([code, data]) => {
+    data.items.forEach(([label, cnt], idx) => {
+      total += cnt;
+      if (checkedMap[`${code}_${idx}`]) done += cnt;
+    });
+  });
+  document.getElementById("progressPill").textContent = `${done.toLocaleString()} / ${total.toLocaleString()}問`;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+}
+
+function renderFeed() {
+  const container = document.getElementById("feedContainer");
+  container.innerHTML = "";
+  const filtered = POSTS.filter(p => {
+    if (currentFilter === "ALL") return true;
+    if (currentFilter === "EX") return p.blocks.some(b => b.type === "ex");
+    return p.field === currentFilter;
+  });
+  filtered.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "post-card";
+    card.id = `post-${p.field}`;
+
+    const blocksHtml = p.blocks.map((b, bi) => {
+      if (b.type === "ex") {
+        return `<div class="logic-block b-ex">
+          <div class="logic-label">${b.label}</div>
+          <div>${b.q}</div>
+          <button class="ans-toggle" onclick="toggleAns('${p.id}_${bi}')">解答・解説を見る</button>
+          <div class="ans-box" id="ans_${p.id}_${bi}">${b.a}</div>
+        </div>`;
+      }
+      return `<div class="logic-block b-${b.type}">
+        <div class="logic-label">${b.label}</div>
+        <div>${b.html}</div>
+      </div>`;
+    }).join("");
+
+    let checklistHtml = "";
+    if (p.hasChecklist && FIELD_CHECKLISTS[p.field]) {
+      const fdata = FIELD_CHECKLISTS[p.field];
+      const itemsHtml = fdata.items.map(([label, cnt], idx) => {
+        const key = `${p.field}_${idx}`;
+        const isDone = !!checkedMap[key];
+        return `<label class="chk-item ${isDone ? 'done' : ''}" id="lbl_${key}">
+          <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheck('${key}')">
+          <span class="chk-title">${label}</span>
+          <span class="chk-cnt">${cnt}問</span>
+        </label>`;
+      }).join("");
+      const sumQ = fdata.items.reduce((s, x) => s + x[1], 0);
+      checklistHtml = `
+        <div class="checklist-header" onclick="toggleChecklist('chk_${p.id}')">
+          <span>✅ 小分類チェックリスト（${fdata.items.length}項目 / ${sumQ}問）</span>
+          <span>開閉 ▾</span>
+        </div>
+        <div class="checklist-body" id="chk_${p.id}">${itemsHtml}</div>
+      `;
+    }
+
+    const isLiked = !!likesMap[p.id];
+    const isSaved = !!savesMap[p.id];
+    card.innerHTML = `
+      <div class="post-header">
+        <div class="avatar" style="background:${p.color}">${p.avatar}</div>
+        <div class="post-meta">
+          <div class="post-author">${p.author} <span class="badge-week">${p.badge}</span></div>
+          <div class="post-handle">${p.handle}</div>
+        </div>
+      </div>
+      <div class="post-intro">${p.intro}</div>
+      <div class="thread-wrap">${blocksHtml}</div>
+      ${checklistHtml}
+      <div class="post-actions">
+        <button class="act-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${p.id}', this)">${isLiked ? '❤️' : '🤍'} 理解した</button>
+        <button class="act-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${p.id}', this)">${isSaved ? '🔖' : '📑'} 保存</button>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleAns(id) {
+  document.getElementById(`ans_${id}`).classList.toggle("open");
+}
+function toggleChecklist(id) {
+  document.getElementById(id).classList.toggle("open");
+}
+function toggleCheck(key) {
+  checkedMap[key] = !checkedMap[key];
+  safeSet(STORAGE_KEY, checkedMap);
+  document.getElementById(`lbl_${key}`).classList.toggle("done", checkedMap[key]);
+  calcTotalProgress();
+}
+function toggleLike(id, btn) {
+  likesMap[id] = !likesMap[id];
+  safeSet("fp2_likes_v2", likesMap);
+  btn.classList.toggle("liked", likesMap[id]);
+  btn.innerHTML = `${likesMap[id] ? '❤️' : '🤍'} 理解した`;
+}
+function toggleSave(id, btn) {
+  savesMap[id] = !savesMap[id];
+  safeSet("fp2_saves_v2", savesMap);
+  btn.classList.toggle("saved", savesMap[id]);
+  btn.innerHTML = `${savesMap[id] ? '🔖' : '📑'} 保存`;
+}
+
+function renderMap() {
+  const c = document.getElementById("fieldFlowsContainer");
+  c.innerHTML = FIELD_FLOWS.map(f => `
+    <div class="flow-card">
+      <div class="flow-head">
+        <span style="color:${f.color}">${f.title}</span>
+        <button class="jump-btn" onclick="jumpToField('${f.code}')">フィードへ →</button>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step">${f.steps[0]}</div>
+        <div class="flow-arrow">▶</div>
+        <div class="flow-step">${f.steps[1]}</div>
+        <div class="flow-arrow">▶</div>
+        <div class="flow-step">${f.steps[2]}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function jumpToField(code) {
+  switchTab("feed");
+  currentFilter = code;
+  document.querySelectorAll(".chip").forEach(ch => ch.classList.toggle("active", ch.dataset.filter === code));
+  renderFeed();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderCard() {
+  const fc = document.getElementById("flashcard");
+  fc.classList.remove("flipped");
+  const item = FLASHCARDS[cardIdx];
+  document.getElementById("fcTag").textContent = `${item.tag} (${cardIdx + 1}/${FLASHCARDS.length})`;
+  document.getElementById("fcQ").textContent = item.q;
+  document.getElementById("fcA").textContent = item.a;
+}
+function flipCard() { document.getElementById("flashcard").classList.toggle("flipped"); }
+function nextCard() { cardIdx = (cardIdx + 1) % FLASHCARDS.length; renderCard(); }
+function prevCard() { cardIdx = (cardIdx - 1 + FLASHCARDS.length) % FLASHCARDS.length; renderCard(); }
+function shuffleCards() {
+  for (let i = FLASHCARDS.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [FLASHCARDS[i], FLASHCARDS[j]] = [FLASHCARDS[j], FLASHCARDS[i]];
+  }
+  cardIdx = 0; renderCard();
+}
+
+function renderCheats() {
+  const c = document.getElementById("cheatContainer");
+  c.innerHTML = CHEATS.map((ch, i) => `
+    <div class="cheat-acc">
+      <div class="cheat-head" onclick="this.nextElementSibling.classList.toggle('open')">
+        <span>${ch.t}</span><span>▾</span>
+      </div>
+      <div class="cheat-body ${i === 0 ? 'open' : ''}">
+        <ul>${ch.items.map(x => `<li>${x}</li>`).join("")}</ul>
+      </div>
+    </div>
+  `).join("");
+}
+
+function switchTab(tab) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById(`tab-${tab}`).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.getElementById("filterChips").style.display = tab === "feed" ? "flex" : "none";
+}
+
+// Events
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+});
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    currentFilter = chip.dataset.filter;
+    renderFeed();
+  });
+});
+
+// Init
+function initApp() {
+  renderFeed();
+  renderMap();
+  renderCard();
+  renderCheats();
+  calcTotalProgress();
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>

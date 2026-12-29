@@ -580,6 +580,167 @@
   .cheat-body.open { display: block; padding-top: 8px; }
   .cheat-body li { margin-bottom: 4px; margin-left: 16px; }
 
+
+  /* Glossary Tab */
+  .gl-toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .gl-search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .gl-search-input {
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 13px;
+    background: #f8fafc;
+    color: var(--text);
+    outline: none;
+  }
+  .gl-search-input:focus {
+    border-color: var(--primary);
+    background: #fff;
+  }
+  .gl-blur-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 0 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .gl-blur-btn.active {
+    background: #0f172a;
+    color: #fff;
+    border-color: #0f172a;
+  }
+  .gl-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 0 4px 8px;
+  }
+  .gl-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+  }
+  .gl-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .gl-term {
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .gl-reading {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .gl-badges {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .gl-field-tag {
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .gl-cat-tag {
+    font-size: 10px;
+    font-weight: 700;
+    color: #475569;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .gl-secret {
+    transition: filter 0.2s ease, opacity 0.2s ease;
+    cursor: pointer;
+  }
+  .gl-secret.blurred {
+    filter: blur(6px);
+    user-select: none;
+    opacity: 0.72;
+  }
+  .gl-def {
+    font-size: 12.8px;
+    line-height: 1.6;
+    color: #1e293b;
+    margin-bottom: 6px;
+  }
+  .gl-num {
+    font-size: 11.8px;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 5px 9px;
+    margin-bottom: 6px;
+  }
+  .gl-trap {
+    font-size: 11.6px;
+    color: #92400e;
+    background: #fffbeb;
+    border-left: 3px solid #d97706;
+    padding: 5px 9px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .gl-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 6px;
+    border-top: 1px solid #f1f5f9;
+  }
+  .gl-fuzzy-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .gl-fuzzy-btn.active {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+  }
+  .nav-btn { padding: 9px 2px 8px; font-size: 10px; }
+
   /* Bottom Nav */
   .bottom-nav {
     position: fixed;
@@ -678,6 +839,37 @@
       <div id="fieldFlowsContainer"></div>
     </section>
 
+    <!-- TAB: GLOSSARY -->
+    <section class="tab-panel" id="tab-glossary">
+      <div class="section-title">📖 重要用語集（全42語・フィード連動）</div>
+      <div class="gl-toolbar">
+        <div class="gl-search-row">
+          <input type="search" class="gl-search-input" id="glSearch" placeholder="用語・よみ・数値・ひっかけで検索…" oninput="renderGlossary()">
+          <button class="gl-blur-btn" id="glBlurBtn" onclick="toggleGlossaryBlurAll()">🙈 定義隠し</button>
+        </div>
+        <div class="chip-row" id="glFieldChips">
+          <button class="chip active" data-glfield="ALL">全分野</button>
+          <button class="chip" data-glfield="D">D. タックス</button>
+          <button class="chip" data-glfield="A">A. ライフ</button>
+          <button class="chip" data-glfield="B">B. リスク</button>
+          <button class="chip" data-glfield="C">C. 金融</button>
+          <button class="chip" data-glfield="E">E. 不動産</button>
+          <button class="chip" data-glfield="F">F. 相続</button>
+        </div>
+        <div class="chip-row" id="glModeChips">
+          <button class="chip type-chip active" data-glmode="ALL">すべて</button>
+          <button class="chip type-chip" data-glmode="FUZZY">⚠️ あやふや</button>
+          <button class="chip type-chip" data-glmode="CALC">📐 計算・指標</button>
+          <button class="chip type-chip" data-glmode="LAW">⚖️ 制度・特例</button>
+        </div>
+      </div>
+      <div class="gl-meta-bar">
+        <span id="glCountText">表示中：0語</span>
+        <span id="glMasteryText">定着率：0%</span>
+      </div>
+      <div id="glossaryContainer"></div>
+    </section>
+
     <!-- TAB 3: CARDS -->
     <section class="tab-panel" id="tab-cards">
       <div class="section-title">⚡ 合格必須フラッシュカード（全24問）</div>
@@ -708,6 +900,7 @@
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="feed"><span class="ico">📱</span><span>論理フィード</span></button>
     <button class="nav-btn" data-tab="map"><span class="ico">🗺️</span><span>俯瞰・進捗</span></button>
+    <button class="nav-btn" data-tab="glossary"><span class="ico">📖</span><span>用語集</span></button>
     <button class="nav-btn" data-tab="cards"><span class="ico">⚡</span><span>暗記カード</span></button>
   </nav>
 </div>
@@ -1258,6 +1451,223 @@ function switchTab(tab) {
   document.getElementById("filterArea").style.display = tab === "feed" ? "block" : "none";
 }
 
+
+const GLOSSARY = [
+  { id:"GL-D01", term:"担税力", reading:"たんぜいりょく", field:"D", mode:"LAW", cat:"税制原理",
+    def:"税金を負担する経済的な力。所得の種類や臨時性に応じて税率・控除を変える根拠。",
+    num:"給与・退職・譲渡等で区分", trap:"同じ100万円でも一時所得は合算時に1/2になる。", refs:["D-01","D-03","D-04"] },
+  { id:"GL-D02", term:"損益通算", reading:"そんえきつうさん", field:"D", mode:"CALC", cat:"計算・通算",
+    def:"1暦年内の特定所得の赤字を、他の所得の黒字から一定の順序で差し引く制度。",
+    num:"対象4所得：不動産・事業・山林・譲渡", trap:"雑・一時・配当の赤字は通算不可。", refs:["D-06","D-07","D-08"] },
+  { id:"GL-D03", term:"土地等取得の負債利子", reading:"とちとうしゅとくのふさいりし", field:"D", mode:"CALC", cat:"例外・通算",
+    def:"不動産所得の赤字のうち、土地を取得するための借入金利子相当分。",
+    num:"建物分の負債利子は通算可", trap:"土地分は損益通算の対象外（租税回避防止）。", refs:["D-08","D-09","D-10"] },
+  { id:"GL-D04", term:"準確定申告", reading:"じゅんかくていしんこく", field:"D", mode:"LAW", cat:"申告・納付",
+    def:"年の中途で死亡した人の所得税を、相続人が代わって申告・納付する手続き。",
+    num:"期限：相続開始を知った日の翌日から4ヶ月以内", trap:"相続税の10ヶ月以内と混同しない。", refs:["D-12"] },
+  { id:"GL-D05", term:"交際費（1万円基準）", reading:"こうさいひ", field:"D", mode:"LAW", cat:"法人税",
+    def:"中小法人の交際費等のうち、社外との飲食費で1人あたり一定額以下のもの。",
+    num:"1人1万円以下は除外（社内飲食は除く）", trap:"年800万円枠か飲食費50%かを選択。", refs:["D-14"] },
+  { id:"GL-D06", term:"租税公課（損金算入）", reading:"そぜいこうか", field:"D", mode:"LAW", cat:"法人税",
+    def:"法人税申告書における税金・公課の損金処理区分。",
+    num:"事業税・固定資産税・印紙税＝算入可", trap:"法人税・法人住民税の本税は損金不算入。", refs:["D-14"] },
+  { id:"GL-D07", term:"簡易課税制度", reading:"かんいかぜいせいど", field:"D", mode:"LAW", cat:"消費税",
+    def:"仕入税額控除を実際の課税仕入れではなく、みなし仕入率で計算する特例。",
+    num:"基準期間5,000万円以下／原則2年継続", trap:"事前届出が必要。", refs:["D-15"] },
+
+  { id:"GL-A01", term:"可処分所得", reading:"かしょぶんしょとく", field:"A", mode:"CALC", cat:"家計表",
+    def:"収入から所得税・住民税・社会保険料を差し引いた、自由に使える手取り収入。",
+    num:"CF表の収入欄は原則これで記入", trap:"額面給与や総所得金額ではない。", refs:["A-02"] },
+  { id:"GL-A02", term:"6つの係数（双対ペア）", reading:"ろくつのけいすう", field:"A", mode:"CALC", cat:"資金計画",
+    def:"複利計算の6係数。一括・積立・取崩の3組がそれぞれ逆数関係にある。",
+    num:"終価⇔現価／年金終価⇔減債基金／年金現価⇔資本回収", trap:"2段階計算（年金現価→減債基金等）に注意。", refs:["A-03","A-04","A-05"] },
+  { id:"GL-A03", term:"傷病手当金", reading:"しょうびょうてあてきん", field:"A", mode:"LAW", cat:"社会保険",
+    def:"業務外の病気やケガで労務不能となり給与を受けられないときの健康保険給付。",
+    num:"連続3日待機の後4日目から／通算1年6ヶ月／約2/3", trap:"任意継続被保険者には原則支給されない。", refs:["A-06","A-07","A-08"] },
+  { id:"GL-A04", term:"任意継続被保険者", reading:"にんいけいぞくひほけんしゃ", field:"A", mode:"LAW", cat:"社会保険",
+    def:"退職後も一定の要件で元の健康保険に継続加入できる制度。",
+    num:"退職後20日以内に申請／最長2年間", trap:"保険料は全額自己負担（事業主負担なし）。", refs:["A-07","A-08"] },
+  { id:"GL-A05", term:"繰上げ・繰下げ受給", reading:"くりあげくりさげじゅきゅう", field:"A", mode:"CALC", cat:"公的年金",
+    def:"老齢年金の受給開始時期を65歳より前倒し、または後ろ倒しする制度。",
+    num:"繰上げ −0.4%/月／繰下げ ＋0.7%/月（最大75歳）", trap:"繰上げ請求すると寡婦年金・付加年金等は失権。", refs:["A-09","A-10"] },
+  { id:"GL-A06", term:"iDeCo拠出限度額", reading:"いでこ", field:"A", mode:"LAW", cat:"私的年金",
+    def:"個人型確定拠出年金の掛金上限（2026年12月施行基準）。",
+    num:"第1号7.5万／第2号6.2万／第3号2.3万", trap:"第2号（企業年金あり・公務員）は他制度と合算。", refs:["A-11"] },
+  { id:"GL-A07", term:"元金均等返済", reading:"がんきんきんとうへんさい", field:"A", mode:"CALC", cat:"ローン",
+    def:"毎回の返済額のうち元金部分が一定となる住宅ローン返済方式。",
+    num:"総返済額は元利均等より少ない", trap:"当初の返済負担は元利均等より重い。", refs:["A-12"] },
+
+  { id:"GL-B01", term:"大数の法則", reading:"たいすうのほうそく", field:"B", mode:"CALC", cat:"保険原理",
+    def:"試行回数を増やすほど、事象の相対頻度が理論確率に収束する統計法則。",
+    num:"保険料率算定の土台", trap:"収支相当の原則（集める額＝払う額）と役割を区別。", refs:["B-01"] },
+  { id:"GL-B02", term:"逆選択", reading:"ぎゃくせんたく", field:"B", mode:"LAW", cat:"保険原理",
+    def:"情報の非対称性により、リスクの高い人ほど保険に加入しやすくなる現象。",
+    num:"告知義務・診査で防止", trap:"モラルハザード（加入後の行動変化）と混同しない。", refs:["B-02"] },
+  { id:"GL-B03", term:"ソルベンシー・マージン比率", reading:"そるべんしーまーじんひりつ", field:"B", mode:"CALC", cat:"健全性",
+    def:"通常の予測を超えるリスクに対する保険会社の支払余力指標。",
+    num:"200%以上が健全性の目安", trap:"低下時は早期是正措置の対象となる。", refs:["B-03"] },
+  { id:"GL-B04", term:"契約者保護機構", reading:"けいやくしゃほごきこう", field:"B", mode:"LAW", cat:"セーフティネット",
+    def:"保険会社破綻時に契約を救済する制度。生保は責任準備金の90%が原則。",
+    num:"損保の自賠責・地震は100%補償", trap:"高予定利率契約は補償割合が引き下げられる場合あり。", refs:["B-04"] },
+  { id:"GL-B05", term:"実損払の原則", reading:"じっそんばらいのげんそく", field:"B", mode:"LAW", cat:"損害保険",
+    def:"実際の損害額を超えて保険金を支払わない原則（利得禁止の原則）。",
+    num:"保険価額が上限", trap:"定額払の生命保険とは仕組みが異なる。", refs:["B-08"] },
+  { id:"GL-B06", term:"地震保険", reading:"じしんほけん", field:"B", mode:"LAW", cat:"損害保険",
+    def:"地震・噴火・津波による損害を補償する保険。火災保険とセット加入。",
+    num:"火災の30〜50%／建物5,000万・家財1,000万", trap:"割引制度（最大50%）は重複適用不可。", refs:["B-09","B-10"] },
+  { id:"GL-B07", term:"死亡保険金の課税判定", reading:"しぼうほけんきん", field:"B", mode:"LAW", cat:"保険税務",
+    def:"契約者・被保険者・受取人の3者の関係で相続税・一時所得・贈与税に分かれる。",
+    num:"契約＝被保険者→相続税（500万×法定相続人枠）", trap:"契約＝受取人→一時所得、3者別→贈与税。", refs:["B-06","B-07","B-11"] },
+
+  { id:"GL-C01", term:"実質GDP", reading:"じっしつじーでぃーぴー", field:"C", mode:"CALC", cat:"経済指標",
+    def:"物価変動の影響を取り除いた国内総生産。景気の実態・成長率を測る。",
+    num:"名目GDP ÷ デフレーター", trap:"景気動向指数は先行・一致・遅行の3系列。", refs:["C-01"] },
+  { id:"GL-C02", term:"金利と債券価格の逆相関", reading:"さいけんかかく", field:"C", mode:"CALC", cat:"債券",
+    def:"市場金利が上昇すると、既発債の相対的魅力が下がり価格が下落する関係。",
+    num:"残存期間が長いほど価格変動大", trap:"発行体の信用力低下（格下げ）でも価格は下落。", refs:["C-02"] },
+  { id:"GL-C03", term:"NISA（非課税保有限度額）", reading:"にーさ", field:"C", mode:"LAW", cat:"税制優遇",
+    def:"つみたて投資枠と成長投資枠を併用できる恒久化された非課税口座。",
+    num:"年間360万（つみたて120万＋成長240万）／生涯1,800万", trap:"売却すると翌年以降、簿価ベースで枠が復活。", refs:["C-04","C-12"] },
+  { id:"GL-C04", term:"最終利回り", reading:"さいしゅうりまわり", field:"C", mode:"CALC", cat:"債券",
+    def:"既発債を買い付け、償還まで保有した場合の年平均利回り（単利）。",
+    num:"分母＝買付価格／分子＝表面利率＋(100−買付)÷残存", trap:"応募者利回りは「発行価格」、所有期間は「売却価格」。", refs:["C-05","C-06","C-11"] },
+  { id:"GL-C05", term:"PBR ＝ PER × ROE", reading:"ぴーびーあーる", field:"C", mode:"CALC", cat:"株式指標",
+    def:"株価純資産倍率（PBR）は、PERとROEの積に分解できる恒等関係。",
+    num:"PBR＝株価/BPS、PER＝株価/EPS、ROE＝純利益/自己資本", trap:"1倍割れは解散価値未満の評価を示す。", refs:["C-07","C-08"] },
+  { id:"GL-C06", term:"相関係数", reading:"そうかんけいすう", field:"C", mode:"CALC", cat:"ポートフォリオ",
+    def:"2資産の値動きの連動性を示す指標（−1.0〜＋1.0）。",
+    num:"−1.0に近いほど分散投資効果が大きい", trap:"0でも完全連動（＋1.0）よりは分散効果がある。", refs:["C-09"] },
+  { id:"GL-C07", term:"シャープ・レシオ", reading:"しゃーぷれしお", field:"C", mode:"CALC", cat:"ポートフォリオ",
+    def:"取ったリスク（標準偏差）1単位あたりの超過リターンを測る指標。",
+    num:"(収益率 − 無リスク利子率) ÷ 標準偏差", trap:"数値が大きいほど効率的な運用。", refs:["C-10","C-11"] },
+
+  { id:"GL-E01", term:"甲区・乙区", reading:"こうく・おつく", field:"E", mode:"LAW", cat:"登記簿",
+    def:"登記簿の権利部の区分。甲区は所有権、乙区は所有権以外の権利を記載。",
+    num:"表題部＝物理的現況", trap:"抵当権・賃借権・地上権は乙区。", refs:["E-01"] },
+  { id:"GL-E02", term:"一物四価", reading:"いちぶつよんか", field:"E", mode:"CALC", cat:"不動産評価",
+    def:"同一不動産に公示価格・基準地価・相続税路線価・固定資産税評価額があること。",
+    num:"路線価≒公示の80%／固定資産税評価額≒70%", trap:"基準地価は7/1時点、他3つは1/1時点。", refs:["E-02","E-03"] },
+  { id:"GL-E03", term:"建蔽率・容積率", reading:"けんぺいりつ・ようせきりつ", field:"E", mode:"CALC", cat:"法令制限",
+    def:"建蔽率は建築面積÷敷地面積、容積率は延べ面積÷敷地面積の上限。",
+    num:"前面道路幅員×法定乗数（住居系4/10等）も確認", trap:"指定容積率と道路制限のうち厳しい方を適用。", refs:["E-05","E-10"] },
+  { id:"GL-E04", term:"接道義務・セットバック", reading:"せつどうぎむ", field:"E", mode:"LAW", cat:"法令制限",
+    def:"原則、幅員4m以上の道路に2m以上接する義務。4m未満は中心線から2m後退。",
+    num:"セットバック部分は敷地面積に不算入", trap:"建蔽率・容積率の算定母数から外れる。", refs:["E-06"] },
+  { id:"GL-E05", term:"長期／短期譲渡（不動産）", reading:"ちょうきじょうと", field:"E", mode:"CALC", cat:"譲渡所得",
+    def:"土地・建物の所有期間区分。譲渡した年の1月1日時点で5年超か判定。",
+    num:"長期20.315%／短期39.63%", trap:"総合譲渡（ゴルフ会員権等）は譲渡日時点で判定。", refs:["E-07","D-05"] },
+  { id:"GL-E06", term:"3,000万円特別控除", reading:"さんぜんまんえんとくべつこうじょ", field:"E", mode:"LAW", cat:"譲渡特例",
+    def:"マイホーム売却時の譲渡所得控除。所有期間を問わず適用可能。",
+    num:"10年超所有の軽減税率（14.21%）と併用可", trap:"配偶者・直系血族等への譲渡は対象外。", refs:["E-08"] },
+  { id:"GL-E07", term:"小規模住宅用地", reading:"しょうきぼじゅうたくようち", field:"E", mode:"CALC", cat:"保有税",
+    def:"住宅用地のうち200㎡以下の部分。固定資産税の課税標準が大幅軽減。",
+    num:"200㎡以下 1/6／200㎡超 1/3", trap:"非住宅用地に転用すると軽減が外れる。", refs:["E-09"] },
+
+  { id:"GL-F01", term:"相続時精算課税", reading:"そうぞくじせいさんかぜい", field:"F", mode:"LAW", cat:"贈与税",
+    def:"贈与時に基礎控除・特別控除を適用し、相続時に贈与財産を合算精算する制度。",
+    num:"年110万基礎控除＋累計2,500万特別控除", trap:"一度選択すると暦年課税へは戻せない。", refs:["F-01"] },
+  { id:"GL-F02", term:"生前贈与加算（7年）", reading:"せいぜんぞうよかさん", field:"F", mode:"LAW", cat:"相続税",
+    def:"相続開始前7年以内の暦年課税贈与を相続財産に持ち戻すルール。",
+    num:"延長3年分は総額100万円まで控除", trap:"基礎控除110万円以下の贈与も対象になり得る。", refs:["F-02"] },
+  { id:"GL-F03", term:"代襲相続", reading:"だいしゅうそうぞく", field:"F", mode:"LAW", cat:"民法",
+    def:"相続人となるはずの子や兄弟姉妹が先に死亡等したとき、その子が代わりに相続。",
+    num:"直系卑属は無限／兄弟姉妹は甥姪まで1代", trap:"相続放棄した人の子は代襲相続しない。", refs:["F-03"] },
+  { id:"GL-F04", term:"遺留分", reading:"いりゅうぶん", field:"F", mode:"LAW", cat:"民法",
+    def:"遺言でも奪えない法定相続人の最低限の取り分。",
+    num:"直系尊属のみ1/3／それ以外1/2", trap:"兄弟姉妹には遺留分が認められない。", refs:["F-04"] },
+  { id:"GL-F05", term:"相続税の基礎控除", reading:"きそこうじょ", field:"F", mode:"CALC", cat:"相続税",
+    def:"相続税がかかるかどうかの基準額。申告期限は10ヶ月以内。",
+    num:"3,000万円 ＋ 600万円 × 法定相続人の数", trap:"実子ありの普通養子は1人まで算入可。", refs:["F-05","F-10"] },
+  { id:"GL-F06", term:"小規模宅地等の特例", reading:"しょうきぼたくちとうのとくれい", field:"F", mode:"LAW", cat:"評価特例",
+    def:"被相続人の居住用・事業用宅地の評価額を最大80%減額する特例。",
+    num:"居住330㎡(80%)・事業400㎡(80%)・貸付200㎡(50%)", trap:"期限内申告等の要件を満たす必要あり。", refs:["F-06","F-07"] },
+  { id:"GL-F07", term:"貸家建付地", reading:"かしやたてつけち", field:"F", mode:"CALC", cat:"財産評価",
+    def:"貸家が建っている宅地の相続税評価額。",
+    num:"自用地評価額×(1−借地権割合×借家権30%×賃貸割合)", trap:"借家権割合は全国一律30%。", refs:["F-09"] }
+];
+
+// Verify all refs exist in POSTS
+const _missing = GLOSSARY.flatMap(g => g.refs).filter(r => !postIds.has(r));
+if (_missing.length) console.warn("Missing post refs:", _missing);
+
+let glField = "ALL";
+let glMode = "ALL";
+let glBlurAll = false;
+let glRevealed = {};
+let glFuzzy = safeGet("fp2_v6_gl_fuzzy");
+
+function toggleGlossaryBlurAll() {
+  glBlurAll = !glBlurAll;
+  if (!glBlurAll) glRevealed = {};
+  const btn = document.getElementById("glBlurBtn");
+  btn.classList.toggle("active", glBlurAll);
+  btn.textContent = glBlurAll ? "👁️ 全表示" : "🙈 定義隠し";
+  renderGlossary();
+}
+
+function toggleGlossaryReveal(id) {
+  glRevealed[id] = !glRevealed[id];
+  renderGlossary();
+}
+
+function toggleGlossaryFuzzy(id) {
+  glFuzzy[id] = !glFuzzy[id];
+  safeSet("fp2_v6_gl_fuzzy", glFuzzy);
+  renderGlossary();
+}
+
+function renderGlossary() {
+  const q = (document.getElementById("glSearch")?.value || "").trim().toLowerCase();
+  const list = GLOSSARY.filter(g => {
+    if (glField !== "ALL" && g.field !== glField) return false;
+    if (glMode === "FUZZY" && !glFuzzy[g.id]) return false;
+    if (glMode === "CALC" && g.mode !== "CALC") return false;
+    if (glMode === "LAW" && g.mode !== "LAW") return false;
+    if (q) {
+      const hay = `${g.term} ${g.reading} ${g.def} ${g.num} ${g.trap} ${g.refs.join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const fuzzyCount = Object.values(glFuzzy).filter(Boolean).length;
+  const masteredPct = Math.round(((GLOSSARY.length - fuzzyCount) / GLOSSARY.length) * 100);
+  document.getElementById("glCountText").textContent = `表示中：${list.length}語（全${GLOSSARY.length}語）`;
+  document.getElementById("glMasteryText").textContent = `定着率：${masteredPct}%（要復習${fuzzyCount}）`;
+
+  const container = document.getElementById("glossaryContainer");
+  if (!list.length) {
+    container.innerHTML = `<div class="gl-card" style="text-align:center;color:#64748b;font-size:12.5px;">一致する用語がありません。検索語やフィルタを変更してください。</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(g => {
+    const fm = FIELD_META[g.field];
+    const isBlurred = glBlurAll && !glRevealed[g.id];
+    const isFuzzy = !!glFuzzy[g.id];
+    const refChips = g.refs.map(r => `<button class="post-ref-chip" onclick="jumpToPost('${r}')"><span class="id-tag">${r}</span>フィード</button>`).join("");
+    return `<article class="gl-card" id="gl-${g.id}">
+      <div class="gl-head">
+        <div>
+          <div class="gl-term">${g.term}</div>
+          <div class="gl-reading">${g.reading}</div>
+        </div>
+        <div class="gl-badges">
+          <span class="gl-field-tag" style="background:${fm.color}">${g.field}</span>
+          <span class="gl-cat-tag">${g.cat}</span>
+        </div>
+      </div>
+      <div class="gl-def gl-secret ${isBlurred ? 'blurred' : ''}" onclick="toggleGlossaryReveal('${g.id}')" title="タップで表示切替">${g.def}</div>
+      <div class="gl-num gl-secret ${isBlurred ? 'blurred' : ''}" onclick="toggleGlossaryReveal('${g.id}')">🔢 ${g.num}</div>
+      <div class="gl-trap gl-secret ${isBlurred ? 'blurred' : ''}" onclick="toggleGlossaryReveal('${g.id}')">⚠️ ${g.trap}</div>
+      <div class="gl-footer">
+        <div class="post-ref-row">${refChips}</div>
+        <button class="gl-fuzzy-btn ${isFuzzy ? 'active' : ''}" onclick="toggleGlossaryFuzzy('${g.id}')">${isFuzzy ? '⚠️ あやふや中' : 'あやふや登録'}</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
 function initApp() {
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -1278,8 +1688,25 @@ function initApp() {
       renderFeed();
     });
   });
+  document.querySelectorAll("#glFieldChips .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#glFieldChips .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      glField = chip.dataset.glfield;
+      renderGlossary();
+    });
+  });
+  document.querySelectorAll("#glModeChips .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#glModeChips .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      glMode = chip.dataset.glmode;
+      renderGlossary();
+    });
+  });
   renderFeed();
   renderMap();
+  renderGlossary();
   renderCard();
   renderCheats();
   calcTotalProgress();

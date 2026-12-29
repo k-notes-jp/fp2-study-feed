@@ -388,6 +388,81 @@
     border-radius: 999px;
     cursor: pointer;
   }
+
+  .overview-svg-wrap {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+  }
+  .overview-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .map-nodes-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .map-stage {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid #2563eb;
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .map-stage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+  .map-stage-sub {
+    font-size: 10.8px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .post-ref-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .post-ref-chip {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .post-ref-chip:active {
+    transform: scale(0.96);
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .post-ref-chip span.id-tag {
+    color: var(--primary);
+    margin-right: 3px;
+  }
+  .post-card.flash-highlight {
+    animation: flashCard 1.4s ease;
+  }
+  @keyframes flashCard {
+    0% { box-shadow: 0 0 0 4px rgba(37,99,235,0.45); transform: scale(1.01); }
+    100% { box-shadow: 0 2px 8px rgba(15,23,42,0.04); transform: scale(1); }
+  }
+
   .chk-toggle {
     width: 100%;
     text-align: left;
@@ -873,12 +948,64 @@ const POSTS = [
 ];
 
 const FIELD_FLOWS = [
-  { code:"D", title:"D. タックスプランニング", color:"#2563eb", steps:["10種類の所得<br>(定義・計算)", "損益通算・<br>所得控除15種", "税額控除・申告<br>法人/消費税"] },
-  { code:"A", title:"A. ライフプランニング", color:"#0284c7", steps:["CF表・6係数<br>(双対・逆数)", "社会保険・<br>公的年金", "iDeCo(2026改正)<br>住宅ローン"] },
-  { code:"B", title:"B. リスク管理", color:"#059669", steps:["大数の法則・<br>告知義務", "生保3型・<br>地震保険", "受取時課税<br>(D分野連携)"] },
-  { code:"C", title:"C. 金融資産運用", color:"#7c3aed", steps:["GDP/金利・<br>NISA/投信", "債券4利回り・<br>PBR=PER×ROE", "シャープ・レシオ<br>税制20.315%"] },
-  { code:"E", title:"E. 不動産", color:"#ea580c", steps:["登記簿・一物四価<br>宅建業法", "建蔽率/容積率<br>接道義務", "譲渡所得・<br>3,000万控除"] },
-  { code:"F", title:"F. 相続・事業承継", color:"#db2777", steps:["贈与2方式・<br>法定相続分", "基礎控除・<br>配偶者軽減", "小規模宅地・<br>財産評価"] }
+  {
+    code: "D", title: "D. タックスプランニング（税務の全体ハブ）", color: "#2563eb",
+    svg: `<svg viewBox="0 0 420 96" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="92" height="52" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="50" y="29" font-size="9.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">① 10種の所得</text><text x="50" y="42" font-size="8.2" fill="#475569" text-anchor="middle">収入−経費</text><text x="50" y="54" font-size="7.8" fill="#2563eb" font-weight="700" text-anchor="middle">D-01〜05</text><text x="103" y="40" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="92" height="52" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="160" y="29" font-size="9.5" font-weight="800" fill="#312e81" text-anchor="middle">② 損益通算</text><text x="160" y="42" font-size="8.2" fill="#475569" text-anchor="middle">4所得＋例外</text><text x="160" y="54" font-size="7.8" fill="#4f46e5" font-weight="700" text-anchor="middle">D-06〜10</text><text x="213" y="40" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="92" height="52" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="270" y="29" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">③ 控除・申告</text><text x="270" y="42" font-size="8.2" fill="#475569" text-anchor="middle">15種・税額控除</text><text x="270" y="54" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">D-11〜13</text><text x="323" y="40" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="52" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="375" y="29" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">④ 法人・消費</text><text x="375" y="42" font-size="8.2" fill="#475569" text-anchor="middle">交際費・簡易</text><text x="375" y="54" font-size="7.8" fill="#d97706" font-weight="700" text-anchor="middle">D-14〜15</text><rect x="4" y="70" width="412" height="20" rx="5" fill="#f1f5f9"/><text x="210" y="83" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">他分野との接続：年金(A)・保険金(B)・金融20.315%(C)・譲渡特例(E)がここへ合流</text></svg>`,
+    stages: [
+      { label: "Stage 1｜税の基本と10種の所得", sub: "直接/間接税・課税方式・担税力による分類と境界線", refs: ["D-01","D-02","D-03","D-04","D-05"] },
+      { label: "Stage 2｜損益通算と総所得金額", sub: "富士山譲渡の4所得・土地負債利子の例外・計算演習", refs: ["D-06","D-07","D-08","D-09","D-10"] },
+      { label: "Stage 3｜所得控除・税額控除・申告", sub: "基礎/配偶者/扶養/医療・ローン控除・青色・年末調整不可", refs: ["D-11","D-12","D-13"] },
+      { label: "Stage 4｜住民税・法人税・消費税", sub: "交際費1万円以下除外・租税公課・インボイス・簡易課税", refs: ["D-14","D-15"] }
+    ]
+  },
+  {
+    code: "A", title: "A. ライフプランニングと資金計画", color: "#0284c7",
+    svg: `<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="94" height="50" rx="8" fill="#f0f9ff" stroke="#0284c7"/><text x="51" y="28" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">① 倫理・家計表</text><text x="51" y="41" font-size="8.2" fill="#475569" text-anchor="middle">法規・CF/BS</text><text x="51" y="53" font-size="7.8" fill="#0284c7" font-weight="700" text-anchor="middle">A-01〜02</text><text x="104" y="38" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="94" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="161" y="28" font-size="9.5" font-weight="800" fill="#312e81" text-anchor="middle">② 6つの係数</text><text x="161" y="41" font-size="8.2" fill="#475569" text-anchor="middle">3組の逆数ペア</text><text x="161" y="53" font-size="7.8" fill="#4f46e5" font-weight="700" text-anchor="middle">A-03〜05</text><text x="214" y="38" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="94" height="50" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="271" y="28" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">③ 社会保険・年金</text><text x="271" y="41" font-size="8.2" fill="#475569" text-anchor="middle">傷病/任意/2階建</text><text x="271" y="53" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">A-06〜10</text><text x="324" y="38" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="50" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="375" y="28" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">④ 老後・住宅</text><text x="375" y="41" font-size="8.2" fill="#475569" text-anchor="middle">iDeCo/ローン</text><text x="375" y="53" font-size="7.8" fill="#d97706" font-weight="700" text-anchor="middle">A-11〜12</text><rect x="4" y="68" width="412" height="18" rx="5" fill="#f1f5f9"/><text x="210" y="80" font-size="8.4" font-weight="700" fill="#334155" text-anchor="middle">実技の山場：A-05（2段階係数）＋ A-11（iDeCo新限度額）＋ D-12（住宅ローン控除）</text></svg>`,
+    stages: [
+      { label: "Stage 1｜FPの倫理・関連法規と家計表", sub: "士業の独占業務・可処分所得で書くCF表・時価評価BS", refs: ["A-01","A-02"] },
+      { label: "Stage 2｜6つの係数（双対ペア・逆数）", sub: "一括／積立／取崩の3組ペアと実技の2段階計算", refs: ["A-03","A-04","A-05"] },
+      { label: "Stage 3｜社会保険と公的年金", sub: "5制度・傷病/任意継続・1〜3号・繰上げ/繰下げ", refs: ["A-06","A-07","A-08","A-09","A-10"] },
+      { label: "Stage 4｜iDeCo・住宅ローン", sub: "掛金限度額・元利均等/元金均等・フラット35", refs: ["A-11","A-12"] }
+    ]
+  },
+  {
+    code: "B", title: "B. リスク管理（保険の原理と課税）", color: "#059669",
+    svg: `<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="94" height="50" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="51" y="28" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">① 保険の原理</text><text x="51" y="41" font-size="8.2" fill="#475569" text-anchor="middle">大数・収支・告知</text><text x="51" y="53" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">B-01〜02</text><text x="104" y="38" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="94" height="50" rx="8" fill="#f0f9ff" stroke="#0284c7"/><text x="161" y="28" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">② 制度・保護</text><text x="161" y="41" font-size="8.2" fill="#475569" text-anchor="middle">SM比率・クーリング</text><text x="161" y="53" font-size="7.8" fill="#0284c7" font-weight="700" text-anchor="middle">B-03〜04</text><text x="214" y="38" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="94" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="271" y="28" font-size="9.5" font-weight="800" fill="#312e81" text-anchor="middle">③ 生保・損保</text><text x="271" y="41" font-size="8.2" fill="#475569" text-anchor="middle">3型・地震・自賠責</text><text x="271" y="53" font-size="7.8" fill="#4f46e5" font-weight="700" text-anchor="middle">B-05,08〜10</text><text x="324" y="38" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="50" rx="8" fill="#fdf2f8" stroke="#db2777"/><text x="375" y="28" font-size="9.5" font-weight="800" fill="#9d174d" text-anchor="middle">④ 受取時課税</text><text x="375" y="41" font-size="8.2" fill="#475569" text-anchor="middle">相続/一時/贈与</text><text x="375" y="53" font-size="7.8" fill="#db2777" font-weight="700" text-anchor="middle">B-06〜07,11</text><rect x="4" y="68" width="412" height="18" rx="5" fill="#f1f5f9"/><text x="210" y="80" font-size="8.4" font-weight="700" fill="#334155" text-anchor="middle">D・F分野との接続：死亡保険金非課税枠（500万×法定相続人）はB-11とF-05で共通</text></svg>`,
+    stages: [
+      { label: "Stage 1｜保険の原理と安全網", sub: "大数の法則・逆選択防止・SM比率200%・契約者保護機構", refs: ["B-01","B-02","B-03","B-04"] },
+      { label: "Stage 2｜生命保険の基本と受取時課税", sub: "定期/終身/養老・3者の関係で決まる相続/一時/贈与税", refs: ["B-05","B-06","B-07","B-11"] },
+      { label: "Stage 3｜損害保険・地震保険・自賠責", sub: "実損払の原則・地震30〜50%・自賠責上限・賠償責任", refs: ["B-08","B-09","B-10"] }
+    ]
+  },
+  {
+    code: "C", title: "C. 金融資産運用（相場・計算・分散）", color: "#7c3aed",
+    svg: `<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="94" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed"/><text x="51" y="28" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">① 相場・投信</text><text x="51" y="41" font-size="8.2" fill="#475569" text-anchor="middle">GDP・金利・NISA</text><text x="51" y="53" font-size="7.8" fill="#7c3aed" font-weight="700" text-anchor="middle">C-01〜04</text><text x="104" y="38" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="94" height="50" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="161" y="28" font-size="9.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">② 債券・株式</text><text x="161" y="41" font-size="8.2" fill="#475569" text-anchor="middle">4利回り・PBR導出</text><text x="161" y="53" font-size="7.8" fill="#2563eb" font-weight="700" text-anchor="middle">C-05〜08</text><text x="214" y="38" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="94" height="50" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="271" y="28" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">③ リスク・評価</text><text x="271" y="41" font-size="8.2" fill="#475569" text-anchor="middle">σ・相関・シャープ</text><text x="271" y="53" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">C-09〜11</text><text x="324" y="38" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="50" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="375" y="28" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">④ 税・保護</text><text x="375" y="41" font-size="8.2" fill="#475569" text-anchor="middle">20.315%・1000万</text><text x="375" y="53" font-size="7.8" fill="#d97706" font-weight="700" text-anchor="middle">C-12</text><rect x="4" y="68" width="412" height="18" rx="5" fill="#f1f5f9"/><text x="210" y="80" font-size="8.4" font-weight="700" fill="#334155" text-anchor="middle">計算の核：債券利回り(C-06)／PBR=PER×ROE(C-08)／シャープ・レシオ(C-10)</text></svg>`,
+    stages: [
+      { label: "Stage 1｜マーケット・投信・NISA", sub: "GDP・金利と債券価格・投信3コスト・NISA1,800万", refs: ["C-01","C-02","C-03","C-04"] },
+      { label: "Stage 2｜債券利回りと株式投資指標", sub: "分母=買付価格の導出・EPS/BPS/PER/PBR/ROE", refs: ["C-05","C-06","C-07","C-08"] },
+      { label: "Stage 3｜ポートフォリオ理論・計算演習", sub: "標準偏差σ・相関係数−1.0・シャープ・レシオ", refs: ["C-09","C-10","C-11"] },
+      { label: "Stage 4｜金融商品の税金と保護制度", sub: "税率20.315%・預金保険制度・投資者保護基金", refs: ["C-12"] }
+    ]
+  },
+  {
+    code: "E", title: "E. 不動産（評価・規制・売却特例）", color: "#ea580c",
+    svg: `<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="94" height="50" rx="8" fill="#ffedd5" stroke="#ea580c"/><text x="51" y="28" font-size="9.5" font-weight="800" fill="#9a3412" text-anchor="middle">① 登記・価格</text><text x="51" y="41" font-size="8.2" fill="#475569" text-anchor="middle">甲区/乙区・四価</text><text x="51" y="53" font-size="7.8" fill="#ea580c" font-weight="700" text-anchor="middle">E-01〜03</text><text x="104" y="38" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="94" height="50" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="161" y="28" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">② 取引・法令</text><text x="161" y="41" font-size="8.2" fill="#475569" text-anchor="middle">宅建・建蔽/容積</text><text x="161" y="53" font-size="7.8" fill="#d97706" font-weight="700" text-anchor="middle">E-04〜06,10</text><text x="214" y="38" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="94" height="50" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="271" y="28" font-size="9.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">③ 譲渡所得・特例</text><text x="271" y="41" font-size="8.2" fill="#475569" text-anchor="middle">1/1基準・3000万</text><text x="271" y="53" font-size="7.8" fill="#2563eb" font-weight="700" text-anchor="middle">E-07〜08</text><text x="324" y="38" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="50" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="375" y="28" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">④ 保有・賃貸</text><text x="375" y="41" font-size="8.2" fill="#475569" text-anchor="middle">1/6軽減・借地借家</text><text x="375" y="53" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">E-09</text><rect x="4" y="68" width="412" height="18" rx="5" fill="#f1f5f9"/><text x="210" y="80" font-size="8.4" font-weight="700" fill="#334155" text-anchor="middle">ひっかけ注意：土地建物の長期/短期判定は「譲渡年1/1時点」(E-07) ↔ 総合譲渡は譲渡日時点(D-05)</text></svg>`,
+    stages: [
+      { label: "Stage 1｜登記簿と一物四価", sub: "表題部/甲区/乙区・公示100%/路線価80%/固定70%", refs: ["E-01","E-02","E-03"] },
+      { label: "Stage 2｜取引ルールと建築基準法", sub: "手付/仲介・建蔽率/容積率・接道義務・前面道路制限", refs: ["E-04","E-05","E-06","E-10"] },
+      { label: "Stage 3｜不動産の譲渡・保有税・借地借家", sub: "3,000万控除・10年超14.21%・住宅用地1/6・定期借家", refs: ["E-07","E-08","E-09"] }
+    ]
+  },
+  {
+    code: "F", title: "F. 相続・事業承継（民法・税額・評価）", color: "#db2777",
+    svg: `<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="94" height="50" rx="8" fill="#fdf2f8" stroke="#db2777"/><text x="51" y="28" font-size="9.5" font-weight="800" fill="#9d174d" text-anchor="middle">① 贈与と法律</text><text x="51" y="41" font-size="8.2" fill="#475569" text-anchor="middle">暦年・精算・7年</text><text x="51" y="53" font-size="7.8" fill="#db2777" font-weight="700" text-anchor="middle">F-01〜02</text><text x="104" y="38" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="94" height="50" rx="8" fill="#fce7f3" stroke="#db2777"/><text x="161" y="28" font-size="9.5" font-weight="800" fill="#9d174d" text-anchor="middle">② 相続人・相続分</text><text x="161" y="41" font-size="8.2" fill="#475569" text-anchor="middle">代襲・遺留分</text><text x="161" y="53" font-size="7.8" fill="#be185d" font-weight="700" text-anchor="middle">F-03〜04</text><text x="214" y="38" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="94" height="50" rx="8" fill="#fff1f2" stroke="#e11d48"/><text x="271" y="28" font-size="9.5" font-weight="800" fill="#9f1239" text-anchor="middle">③ 基礎控除・特例</text><text x="271" y="41" font-size="8.2" fill="#475569" text-anchor="middle">10ヶ月・小規模宅地</text><text x="271" y="53" font-size="7.8" fill="#e11d48" font-weight="700" text-anchor="middle">F-05〜08,10</text><text x="324" y="38" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed"/><text x="375" y="28" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">④ 財産評価</text><text x="375" y="41" font-size="8.2" fill="#475569" text-anchor="middle">貸家・非上場株</text><text x="375" y="53" font-size="7.8" fill="#7c3aed" font-weight="700" text-anchor="middle">F-09</text><rect x="4" y="68" width="412" height="18" rx="5" fill="#f1f5f9"/><text x="210" y="80" font-size="8.4" font-weight="700" fill="#334155" text-anchor="middle">各チップをタップすると、該当するフィード投稿へ直接ジャンプして復習できます</text></svg>`,
+    stages: [
+      { label: "Stage 1｜贈与と生前贈与加算", sub: "暦年110万・相続時精算課税・死亡前7年持ち戻し", refs: ["F-01","F-02"] },
+      { label: "Stage 2｜法定相続人・相続分・遺留分", sub: "順位・代襲相続（放棄は代襲なし）・兄弟姉妹に遺留分なし", refs: ["F-03","F-04"] },
+      { label: "Stage 3｜基礎控除・配偶者軽減・小規模宅地", sub: "3,000万＋600万×人・養子上限・80%/50%減額特例", refs: ["F-05","F-06","F-07","F-08","F-10"] },
+      { label: "Stage 4｜財産評価・事業承継", sub: "貸家建付地・非上場株式（類似業種/純資産/配当還元）", refs: ["F-09"] }
+    ]
+  }
 ];
 
 const FLASHCARDS = [
@@ -1011,9 +1138,27 @@ function toggleSave(id, btn) {
 
 function renderMap() {
   const c = document.getElementById("fieldFlowsContainer");
+  const postMap = Object.fromEntries(POSTS.map(p => [p.id, p]));
   c.innerHTML = FIELD_FLOWS.map(f => {
     const fdata = FIELD_CHECKLISTS[f.code];
     const sumQ = fdata.items.reduce((s, x) => s + x[1], 0);
+    const stagesHtml = f.stages.map(st => {
+      const chipsHtml = st.refs.map(id => {
+        const p = postMap[id];
+        if (!p) return "";
+        const shortTitle = p.title.length > 14 ? p.title.slice(0, 14) + "…" : p.title;
+        return `<button class="post-ref-chip" onclick="jumpToPost('${id}')" title="${p.title}"><span class="id-tag">${id}</span>${shortTitle}</button>`;
+      }).join("");
+      return `<div class="map-stage" style="border-left-color:${f.color}">
+        <div class="map-stage-head" style="color:${f.color}">
+          <span>${st.label}</span>
+          <span style="font-size:10px;color:#64748b;">${st.refs.length}投稿</span>
+        </div>
+        <div class="map-stage-sub">${st.sub}</div>
+        <div class="post-ref-row">${chipsHtml}</div>
+      </div>`;
+    }).join("");
+
     const itemsHtml = fdata.items.map(([label, cnt], idx) => {
       const key = `${f.code}_${idx}`;
       const isDone = !!checkedMap[key];
@@ -1026,21 +1171,35 @@ function renderMap() {
     return `<div class="flow-card">
       <div class="flow-head">
         <span style="color:${f.color}">${f.title}</span>
-        <button class="jump-btn" onclick="jumpToField('${f.code}')">フィードへ →</button>
+        <button class="jump-btn" onclick="jumpToField('${f.code}')">分野ごと見る →</button>
       </div>
-      <div class="flow-steps">
-        <div class="flow-step">${f.steps[0]}</div>
-        <div class="flow-arrow">▶</div>
-        <div class="flow-step">${f.steps[1]}</div>
-        <div class="flow-arrow">▶</div>
-        <div class="flow-step">${f.steps[2]}</div>
-      </div>
+      <div class="overview-svg-wrap">${f.svg}</div>
+      <div class="map-nodes-wrap">${stagesHtml}</div>
       <button class="chk-toggle" onclick="document.getElementById('chklist_${f.code}').classList.toggle('open')">
         <span>✅ 小分類チェックリスト（${fdata.items.length}項目 / ${sumQ}問）</span><span>開閉 ▾</span>
       </button>
       <div class="chk-list" id="chklist_${f.code}">${itemsHtml}</div>
     </div>`;
   }).join("");
+}
+
+function jumpToPost(postId) {
+  const field = postId.split("-")[0];
+  switchTab("feed");
+  currentField = field;
+  currentType = "ALL";
+  document.querySelectorAll("#fieldChips .chip").forEach(ch => ch.classList.toggle("active", ch.dataset.field === field));
+  document.querySelectorAll("#typeChips .chip").forEach(ch => ch.classList.toggle("active", ch.dataset.type === "ALL"));
+  renderFeed();
+  setTimeout(() => {
+    const el = document.getElementById(`post-${postId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.remove("flash-highlight");
+      void el.offsetWidth;
+      el.classList.add("flash-highlight");
+    }
+  }, 60);
 }
 
 function toggleCheck(key) {

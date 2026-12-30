@@ -298,6 +298,92 @@
   .act-btn.liked { color: #e11d48; }
   .act-btn.saved { color: #2563eb; }
 
+
+  /* Post Comments */
+  .comment-section {
+    display: none;
+    border-top: 1px solid var(--border);
+    background: #f8fafc;
+    padding: 10px 12px 12px;
+  }
+  .comment-section.open { display: block; }
+  .comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .comment-empty {
+    font-size: 11.5px;
+    color: var(--muted);
+    padding: 4px 2px;
+  }
+  .comment-item {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 12.2px;
+    line-height: 1.5;
+  }
+  .comment-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3px;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .comment-del-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .comment-del-btn:hover { color: #e11d48; }
+  .comment-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+  }
+  .comment-form {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+  }
+  .comment-input {
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-size: 12.5px;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+    resize: none;
+    min-height: 36px;
+    max-height: 96px;
+    line-height: 1.4;
+    outline: none;
+  }
+  .comment-input:focus { border-color: var(--primary); }
+  .comment-submit {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0 12px;
+    height: 36px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .act-btn.commented { color: var(--primary); }
+
   /* Map & Checklist Tab */
   .section-title {
     font-size: 14px;
@@ -769,6 +855,99 @@
   }
   .nav-btn .ico { font-size: 18px; }
   .nav-btn.active { color: var(--primary); }
+
+  .cond-btn {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #92400e;
+    background: #fef3c7;
+    border: 1px solid #f59e0b;
+    padding: 4px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .cond-btn:active { transform: scale(0.97); }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 120;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 82vh;
+    background: #ffffff;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 50px rgba(15,23,42,0.28);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-head {
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: #fff;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .modal-title { font-size: 14px; font-weight: 800; line-height: 1.4; }
+  .modal-sub { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+  .modal-close {
+    background: rgba(255,255,255,0.18);
+    border: none;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .modal-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+  .cond-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 11.8px;
+  }
+  .cond-table th, .cond-table td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .cond-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 800;
+  }
+  .cond-note {
+    background: #fffbeb;
+    border-left: 3px solid #d97706;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 11.8px;
+    color: #92400e;
+  }
 </style>
 </head>
 <body>
@@ -904,6 +1083,20 @@
   </nav>
 </div>
 
+
+  <div class="modal-backdrop" id="condModal" onclick="if(event.target===this)closeCondModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="condModalTitle">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="condModalTitle">条件・数値の詳細</div>
+          <div class="modal-sub" id="condModalSub"></div>
+        </div>
+        <button class="modal-close" onclick="closeCondModal()" aria-label="閉じる">✕</button>
+      </div>
+      <div class="modal-body" id="condModalBody"></div>
+    </div>
+  </div>
+
 <script>
 const FIELD_META = {
   A: { name: "A. ライフ", color: "#0284c7" },
@@ -980,222 +1173,377 @@ const FIELD_CHECKLISTS = {
 
 // === 全70投稿：全6分野で「定義 → 定理・ルール → 趣旨・導出 → 注意 → 例題」を徹底充実 ===
 const POSTS = [
-  // ---------- D. タックスプランニング（15投稿） ----------
-  { id:"D-01", field:"D", type:"def", ref:"D-1・2", title:"直接税／間接税・申告納税／賦課課税・非課税所得",
-    body:"<ul><li><strong>直接税：</strong>担税者と納税義務者が一致（所得税・法人税・相続税・贈与税・住民税など）。</li><li><strong>間接税：</strong>一致しない（消費税・酒税・印紙税など）。</li><li><strong>申告納税方式：</strong>自分で計算して申告（所得税・法人税・相続税・贈与税・消費税）。</li><li><strong>賦課課税方式：</strong>国や自治体が通知（個人住民税・個人事業税・固定資産税・不動産取得税）。</li><li><strong>主な非課税所得：</strong>通勤手当（月15万まで）、遺族・障害年金、雇用保険給付、傷病手当金、損害保険金、宝くじ当選金、NISA内の配当・譲渡益。</li></ul>" },
-  { id:"D-02", field:"D", type:"thm", ref:"D-2", title:"所得税額算定の基本4ステップ",
-    body:"<ul><li><strong>① 所得金額（D-3）：</strong>10種類の所得区分ごとに「収入 − 必要経費（法定控除）」を計算。</li><li><strong>② 課税標準（D-4）：</strong>損益通算・繰越控除を適用。</li><li><strong>③ 課税所得金額（D-5）：</strong>全15種類の所得控除を差し引く。</li><li><strong>④ 納付税額（D-6・7）：</strong>税率（5〜45%の7段階超過累進税率等）を乗じ、税額控除を差し引き、復興特別所得税（×2.1%）を加算。</li></ul>" , diagram:"<svg viewBox=\"0 0 420 68\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"14\" width=\"90\" height=\"40\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"49\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\" text-anchor=\"middle\">① 10種所得</text><text x=\"49\" y=\"45\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">収入−経費</text><text x=\"103\" y=\"38\" font-size=\"14\" fill=\"#64748b\">→</text><rect x=\"116\" y=\"14\" width=\"90\" height=\"40\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#4f46e5\"/><text x=\"161\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">② 課税標準</text><text x=\"161\" y=\"45\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">損益通算</text><text x=\"215\" y=\"38\" font-size=\"14\" fill=\"#64748b\">→</text><rect x=\"228\" y=\"14\" width=\"90\" height=\"40\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\"/><text x=\"273\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">③ 課税所得</text><text x=\"273\" y=\"45\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">控除15種</text><text x=\"327\" y=\"38\" font-size=\"14\" fill=\"#64748b\">→</text><rect x=\"340\" y=\"14\" width=\"76\" height=\"40\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\"/><text x=\"378\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#92400e\" text-anchor=\"middle\">④ 納付税額</text><text x=\"378\" y=\"45\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">税額控除/復興</text></svg>" },
-  { id:"D-03", field:"D", type:"rat", ref:"D-3", title:"なぜ所得を10種類に分類するのか？",
-    body:"同じ100万円でも、労働の対価（給与）・土地売却益（譲渡）・老後の退職金（退職）では<strong>担税力（税金を負担する力）や発生の臨時性</strong>が異なるため、性質ごとに控除額や税率の計算ルールを変える仕組みになっている。" },
-  { id:"D-04", field:"D", type:"thm", ref:"D-3", title:"10種類の所得と計算式・課税方式",
-    body:"<ul><li><strong>利子：</strong>収入（経費なし）／源泉分離20.315%</li><li><strong>配当：</strong>収入−負債利子／総合（上場株は申告分離・不要も可）</li><li><strong>不動産・事業：</strong>総収入−必要経費／総合</li><li><strong>給与：</strong>収入−給与所得控除／総合（年末調整）</li><li><strong>退職：</strong>(収入−退職所得控除)×1/2／申告分離</li><li><strong>山林：</strong>収入−経費−特別控除(最高50万)／申告分離(5分5乗)</li><li><strong>譲渡：</strong>収入−(取得費+譲渡費用)−特別控除／土地株は申告分離、ゴルフ会員権等は総合</li><li><strong>一時：</strong>収入−支出−特別控除(最高50万)／総合（<strong>合算時に1/2</strong>）</li><li><strong>雑：</strong>公的年金等＋その他／総合（FX等は申告分離20.315%）</li></ul>" },
-  { id:"D-05", field:"D", type:"warn", ref:"D-3", title:"所得計算の3大ひっかけ境界線",
-    body:"<ul><li><strong>退職所得の1/2除外：</strong>勤続5年以下の役員は1/2なし。役員以外の短期退職手当等も、控除後<strong>300万円超</strong>の部分に1/2なし。</li><li><strong>一時所得の1/2タイミング：</strong>計算式自体にはなく、<strong>総所得金額へ合算する段階</strong>で1/2にする。</li><li><strong>総合譲渡の所有期間：</strong>土地建物（譲渡年1月1日基準）と異なり、ゴルフ会員権・金地金等は<strong>譲渡日時点</strong>で5年超か判定。</li></ul>" },
-  { id:"D-06", field:"D", type:"def", ref:"D-4", title:"損益通算（定義）",
-    body:"1暦年（1/1〜12/31）内に複数の所得がある場合、特定の所得区分で生じた損失（赤字）を、他の所得区分の黒字から一定の順序で控除すること。" },
-  { id:"D-07", field:"D", type:"thm", ref:"D-4", title:"損益通算の対象4所得（富士山譲渡の法則）",
-    body:"他の所得と通算できる赤字は <strong>不動産所得・事業所得・山林所得・譲渡所得</strong> の4種類のみ。雑・一時・配当所得等の赤字は通算できない。" , diagram:"<svg viewBox=\"0 0 420 74\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"12\" width=\"92\" height=\"46\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><text x=\"54\" y=\"32\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">不動産・事業</text><text x=\"54\" y=\"47\" font-size=\"9.5\" fill=\"#1e3a8a\" text-anchor=\"middle\">赤字→通算OK</text><rect x=\"112\" y=\"12\" width=\"92\" height=\"46\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><text x=\"158\" y=\"32\" font-size=\"10.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"middle\">山林・譲渡</text><text x=\"158\" y=\"47\" font-size=\"9.5\" fill=\"#1e3a8a\" text-anchor=\"middle\">赤字→通算OK</text><rect x=\"224\" y=\"12\" width=\"188\" height=\"46\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-dasharray=\"4 2\"/><text x=\"318\" y=\"32\" font-size=\"10.5\" font-weight=\"700\" fill=\"#991b1b\" text-anchor=\"middle\">給与・雑・一時・配当</text><text x=\"318\" y=\"47\" font-size=\"9.5\" fill=\"#7f1d1d\" text-anchor=\"middle\">赤字→原則通算NG（切り捨て）</text></svg>" },
-  { id:"D-08", field:"D", type:"warn", ref:"D-4", title:"通算できない4つの例外赤字",
-    body:"<ul><li>不動産所得のうち<strong>土地等取得のための負債利子</strong>（※建物分は通算可）</li><li>土地・建物の譲渡損失（一定の居住用財産の買換え特例等を除く）</li><li>上場株式等の譲渡損失（申告分離の配当・特定公社債利子との通算を除く）</li><li>生活に通常必要でない資産（別荘・ゴルフ会員権・1個30万円超の貴金属等）の譲渡損失</li></ul>" },
-  { id:"D-09", field:"D", type:"rat", ref:"D-4", title:"なぜ「土地取得の負債利子」だけ損益通算できないのか？",
-    body:"借金で土地を買って不動産所得を赤字にすれば、給与所得と相殺して節税できる一方、土地の値上がり益（将来の譲渡所得）は低い分離課税で済んでしまうため、<strong>租税回避（バブル期の節税スキーム）を防ぐ趣旨</strong>で除外されている。" },
+// ---------- D. タックスプランニング（1項目＝1投稿・インボイス・青色申告・役員/会社間税務を拡充） ----------
+  { id:"D-01", field:"D", type:"def", ref:"D-1", title:"直接税と間接税の定義",
+    body:"<strong>直接税</strong>は担税者と納税義務者が一致する税（所得税・法人税・相続税・贈与税・住民税）。<strong>間接税</strong>は一致しない税（消費税・酒税・印紙税）。" },
+  { id:"D-02", field:"D", type:"def", ref:"D-2", title:"申告納税方式と賦課課税方式",
+    body:"<strong>申告納税方式</strong>は自分で税額を計算して申告する方式（所得税・法人税・相続税・贈与税・消費税）。<strong>賦課課税方式</strong>は国や自治体が税額を通知する方式（個人住民税・個人事業税・固定資産税・不動産取得税）。" },
+  { id:"D-03", field:"D", type:"thm", ref:"D-2", title:"所得税額算定の基本4ステップ",
+    body:"① 10種類の所得区分ごとに所得金額を計算 → ② 損益通算・繰越控除で課税標準を算出 → ③ 所得控除15種を差し引き課税所得金額を算出 → ④ 税率を乗じ税額控除を差し引き、復興特別所得税（×2.1%）を加算。",
+    diagram:"<svg viewBox=\"0 0 420 68\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"4\" y=\"14\" width=\"90\" height=\"40\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"49\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#1e3a8a\" text-anchor=\"middle\">① 10種所得</text><text x=\"49\" y=\"45\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">収入−経費</text><text x=\"103\" y=\"38\" font-size=\"14\" fill=\"#64748b\">→</text><rect x=\"116\" y=\"14\" width=\"90\" height=\"40\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#4f46e5\"/><text x=\"161\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#312e81\" text-anchor=\"middle\">② 課税標準</text><text x=\"161\" y=\"45\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">損益通算</text><text x=\"215\" y=\"38\" font-size=\"14\" fill=\"#64748b\">→</text><rect x=\"228\" y=\"14\" width=\"90\" height=\"40\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\"/><text x=\"273\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">③ 課税所得</text><text x=\"273\" y=\"45\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">控除15種</text><text x=\"327\" y=\"38\" font-size=\"14\" fill=\"#64748b\">→</text><rect x=\"340\" y=\"14\" width=\"76\" height=\"40\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\"/><text x=\"378\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#92400e\" text-anchor=\"middle\">④ 納付税額</text><text x=\"378\" y=\"45\" font-size=\"9\" fill=\"#475569\" text-anchor=\"middle\">税額控除/復興</text></svg>" },
+  { id:"D-04", field:"D", type:"rat", ref:"D-3", title:"なぜ所得を10種類に分類するのか？",
+    body:"給与・譲渡・退職などでは<strong>担税力や発生の臨時性</strong>が異なるため、性質ごとに控除額や課税方式を変える仕組みになっている。" },
+  { id:"D-05", field:"D", type:"thm", ref:"D-3", title:"退職所得の計算式と退職所得控除",
+    body:"原則 <strong>(収入 − 退職所得控除) × 1/2</strong>。勤続20年以下は40万円×年数（最低80万）、20年超は800万円＋70万円×(年数−20)。",
+    cond:{ title:"退職所得控除・1/2特例の条件分岐", sub:"勤続年数・役員区分による変化", rows:[["勤続20年以下","40万円×勤続年数（最低80万円）"],["勤続20年超","800万円＋70万円×(勤続年数−20)"],["勤続5年以下の役員等","1/2の適用なし（控除後金額にそのまま課税)"],["役員以外の短期退職手当等","控除後300万円超の部分は1/2なし"]], note:"勤続年数の1年未満は切り上げ。" } },
+  { id:"D-06", field:"D", type:"warn", ref:"D-3", title:"一時所得の1/2を掛けるタイミング",
+    body:"一時所得の計算式自体には1/2はなく、<strong>総所得金額に合算する段階</strong>で1/2を乗じる。" },
+  { id:"D-07", field:"D", type:"def", ref:"D-4", title:"損益通算の定義",
+    body:"1暦年内の特定所得の赤字を、他の所得の黒字から一定の順序で差し引く制度。" },
+  { id:"D-08", field:"D", type:"thm", ref:"D-4", title:"損益通算できる4所得（富士山譲渡）",
+    body:"<strong>不動産所得・事業所得・山林所得・譲渡所得</strong>の4種類のみ。雑・一時・配当の赤字は通算できない。" },
+  { id:"D-09", field:"D", type:"warn", ref:"D-4", title:"不動産所得の「土地取得の負債利子」の除外",
+    body:"不動産所得の赤字のうち、<strong>土地等を取得するための負債利子</strong>は損益通算から除外される（建物分の利子は通算可）。" },
   { id:"D-10", field:"D", type:"ex", ref:"D-4", title:"総所得金額の計算演習",
-    q:"会社員Aさんの所得が「給与 600万」「不動産 ▲90万（うち土地取得の負債利子 40万）」「一時 40万（特別控除後）」「雑 ▲20万」であるとき、総所得金額は？",
-    a:"雑所得の赤字（▲20万）は通算不可。不動産所得の通算可能赤字は 90−40＝<strong>50万円</strong>。一時所得の総所得算入額は 40×1/2＝<strong>20万円</strong>。<br>よって (600−50)＋20＝<strong>570万円</strong>。" },
-  { id:"D-11", field:"D", type:"thm", ref:"D-5", title:"頻出の所得控除（全15種のうち重要数字）",
-    body:"<ul><li><strong>基礎控除：</strong>合計所得2,400万以下は48万円（2,500万超は0円）。</li><li><strong>配偶者控除：</strong>本人所得900万以下で38万円（老人48万）。配偶者所得48万以下（給与103万以下）。</li><li><strong>配偶者特別控除：</strong>配偶者所得48万超〜95万以下（給与150万以下）まで満額38万円、133万以下まで段階減額。</li><li><strong>扶養控除：</strong>一般(16歳以上)38万／特定(19〜22歳)63万／老人(70歳以上)同居58万・別居48万。16歳未満は0円。</li><li><strong>医療費控除：</strong>(支払−補填)−10万円（上限200万）。</li><li><strong>生命保険料控除(新)：</strong>一般・介護医療・個人年金の各上限4万円（合計12万円）。<strong>地震保険料控除：</strong>上限5万円。</li><li><strong>ひとり親控除：</strong>35万円（男女共通・所得500万以下）。</li></ul>" },
-  { id:"D-12", field:"D", type:"thm", ref:"D-6・7", title:"住宅ローン控除・青色申告・準確定申告",
-    body:"<ul><li><strong>住宅ローン控除：</strong>年末残高×<strong>0.7%</strong>（床面積50㎡以上〔所得1,000万以下は40㎡可〕・返済10年以上・所得2,000万以下・6ヶ月以内入居）。</li><li><strong>青色申告特別控除：</strong>2026年分は<strong>65万</strong>(複式＋e-Tax等)・<strong>55万</strong>(書面)・<strong>10万</strong>（※2027年分から75万新設・55万廃止の改正予定）。</li><li><strong>準確定申告：</strong>相続の開始を知った日の翌日から<strong>4ヶ月以内</strong>。</li></ul>" },
-  { id:"D-13", field:"D", type:"warn", ref:"D-7", title:"年末調整でできない3大控除",
-    body:"<strong>医療費控除・寄附金控除（ワンストップ特例除く）・雑損控除</strong>の3つは年末調整では受けられず確定申告が必要。住宅ローン控除の適用<strong>1年目</strong>も確定申告が必要。" },
-  { id:"D-14", field:"D", type:"thm", ref:"D-8〜12", title:"個人住民税・法人税・交際費・租税公課",
-    body:"<ul><li><strong>個人住民税：</strong>前年所得に課税（賦課課税）。所得割一律<strong>10%</strong>。</li><li><strong>個人事業税：</strong>事業主控除は一律<strong>年290万円</strong>。</li><li><strong>法人税率：</strong>原則23.2%（中小法人の年800万以下は軽減税率15%）。申告期限は期末翌日から<strong>2ヶ月以内</strong>。</li><li><strong>交際費（中小法人）：</strong>1人<strong>1万円以下</strong>の飲食費（社内除く）は除外され全額損金算入。年800万円枠か飲食費50%か選択。</li><li><strong>租税公課：</strong>法人税・法人住民税の本税は損金<strong>不算入</strong>／法人事業税・固定資産税・印紙税は損金<strong>算入可</strong>。</li></ul>" },
-  { id:"D-15", field:"D", type:"def", ref:"D-13", title:"消費税・インボイス・簡易課税",
-    body:"<ul><li><strong>納税義務：</strong>基準期間（前々年・前々事業年度）の課税売上高<strong>1,000万円超</strong>で課税事業者。ただしインボイス登録者は1,000万円以下でも課税。</li><li><strong>簡易課税：</strong>基準期間の課税売上高<strong>5,000万円以下</strong>で事前届出により選択可（原則<strong>2年間継続</strong>）。</li><li><strong>主な非課税取引：</strong>土地の譲渡・貸付、住宅の貸付（1ヶ月未満除く）、有価証券譲渡、預貯金利子、社会保険医療。</li></ul>" },
+    q:"給与600万、不動産▲90万（うち土地取得利子40万）、一時40万（特別控除後）、雑▲20万のとき、総所得金額は？",
+    a:"雑赤字は通算不可。不動産の通算可能赤字は50万、一時所得は合算時1/2で20万。よって(600−50)＋20＝<strong>570万円</strong>。" },
+  { id:"D-11", field:"D", type:"thm", ref:"D-5", title:"基礎控除の要件と金額",
+    body:"合計所得金額2,400万円以下は<strong>48万円</strong>。2,400万円超〜2,500万円以下は段階減額、2,500万円超は0円。",
+    cond:{ title:"基礎控除（合計所得金額別）", sub:"所得税ベース", rows:[["2,400万円以下","48万円"],["2,400万円超〜2,450万円以下","32万円"],["2,450万円超〜2,500万円以下","16万円"],["2,500万円超","0円"]], note:"住民税は合計所得2,400万円以下で43万円。" } },
+  { id:"D-12", field:"D", type:"thm", ref:"D-5", title:"配偶者控除・配偶者特別控除の境界",
+    body:"納税者本人の合計所得1,000万円以下が前提。配偶者の合計所得48万円以下は配偶者控除、超〜133万円以下は配偶者特別控除。",
+    cond:{ title:"配偶者控除・特別控除の早見", sub:"本人合計所得900万円以下の基準", rows:[["配偶者所得48万円以下","配偶者控除 38万円（老人48万円）"],["48万円超〜95万円以下","配偶者特別控除 38万円"],["95万円超〜133万円以下","36万円〜3万円へ段階減額"],["133万円超","0円"]], note:"本人合計所得が900万円超〜1,000万円以下は段階的に減額。" } },
+  { id:"D-13", field:"D", type:"thm", ref:"D-5", title:"扶養控除の区分と控除額",
+    body:"16歳以上の親族が対象（16歳未満は0円）。一般38万円、特定（19〜22歳）63万円、老人（70歳以上）は同居58万円・別居48万円。",
+    cond:{ title:"扶養控除の区分別金額", sub:"各年12月31日時点の年齢で判定", rows:[["一般扶養親族（16歳以上）","38万円"],["特定扶養親族（19〜22歳）","63万円"],["老人扶養親族（同居老親等）","58万円"],["老人扶養親族（その他）","48万円"]], note:"16歳未満は児童手当等の制度対象のため扶養控除なし。" } },
+  { id:"D-14", field:"D", type:"thm", ref:"D-5", title:"医療費控除とセルフメディケーション税制",
+    body:"医療費控除は（支払医療費−保険金等）−10万円（上限200万円）。スイッチOTC薬の特例とは<strong>選択適用</strong>。",
+    cond:{ title:"医療費控除 vs セルフメディケーション税制", sub:"併用不可・どちらか一方を選択", rows:[["通常の医療費控除","(支払−補填)−10万円（総所得200万未満は5%）、上限200万"],["セルフメディケーション税制","(OTC薬−1.2万円)、上限8.8万円"]], note:"セルフメディケーション税制は健康診査・予防接種等の一定の取組が必要。" } },
+  { id:"D-15", field:"D", type:"warn", ref:"D-7", title:"年末調整でできない3大控除",
+    body:"<strong>医療費控除・寄附金控除（ワンストップ特例除く）・雑損控除</strong>は年末調整では受けられず確定申告が必要。" },
+  { id:"D-16", field:"D", type:"thm", ref:"D-6", title:"住宅ローン控除（住宅借入金等特別控除）",
+    body:"年末残高×<strong>0.7%</strong>。返済10年以上、床面積50㎡以上（所得1,000万以下は40㎡可）、合計所得2,000万円以下。1年目は確定申告必須。",
+    cond:{ title:"住宅ローン控除の条件・期間目安", sub:"省エネ性能・新築/中古で変動", rows:[["控除率・年数","年末残高×0.7%（認定住宅等の新築は最長13年、中古等は10年等)"],["所得要件","合計所得金額2,000万円以下"],["床面積要件","50㎡以上（1,000万円以下は40㎡以上）"],["申告方法","1年目は確定申告／2年目以降は年末調整可"]], note:"借入限度額は住宅区分・子育て世帯等の要件で細分化されるため問題文の前提を確認。" } },
+  { id:"D-17", field:"D", type:"thm", ref:"D-7", title:"青色申告の承認申請期限と対象所得",
+    body:"<strong>不動産所得・事業所得・山林所得</strong>を生ずべき業務を行う個人が対象。原則その年の<strong>3月15日まで</strong>（新規開業は開業から2ヶ月以内）。" },
+  { id:"D-18", field:"D", type:"thm", ref:"D-7", title:"青色申告特別控除（65万・55万・10万）",
+    body:"複式簿記＋期限内申告＋e-Tax（または電子帳簿保存）で<strong>65万円</strong>。e-Tax等を欠く複式簿記は<strong>55万円</strong>、簡易簿記等は<strong>10万円</strong>。",
+    cond:{ title:"青色申告特別控除の要件別金額", sub:"期限内申告が前提", rows:[["65万円","複式簿記＋B/S・P/L添付＋期限内申告＋e-Tax（または電子帳簿保存)"],["55万円","複式簿記＋B/S・P/L添付＋期限内申告（e-Tax等なし)"],["10万円","簡易簿記等（不動産所得が事業的規模未満の場合の上限も原則これ)"]], note:"不動産所得で55万・65万を受けるには事業的規模（5棟10室基準）が必要。" } },
+  { id:"D-19", field:"D", type:"thm", ref:"D-7", title:"青色事業専従者給与と純損失の繰越控除",
+    body:"事前届出で親族給与を損金/必要経費算入可。純損失は翌年以後<strong>3年間</strong>繰り越し可能（前年も青色なら繰戻還付も可）。" },
+  { id:"D-20", field:"D", type:"def", ref:"D-7", title:"準確定申告の期限と手続き",
+    body:"年の中途で死亡した人の所得税を相続人が申告・納付する手続き。期限は相続開始を知った日の翌日から<strong>4ヶ月以内</strong>。" },
+  { id:"D-21", field:"D", type:"thm", ref:"D-8", title:"個人住民税の基本ルール",
+    body:"前年所得に課税する賦課課税方式。所得割は原則一律<strong>10%</strong>（道府県民税4%＋市町村民税6%）＋均等割。" },
+  { id:"D-22", field:"D", type:"thm", ref:"D-9", title:"個人事業税の事業主控除",
+    body:"法定業種を営む個人事業主に対し、年間<strong>290万円</strong>の事業主控除を差し引いた所得に税率（3〜5%）を課税。" },
+  { id:"D-23", field:"D", type:"thm", ref:"D-10", title:"法人税率と申告期限",
+    body:"原則23.2%（中小法人の年800万円以下は軽減税率15%）。申告期限は事業年度終了日の翌日から<strong>2ヶ月以内</strong>。",
+    cond:{ title:"法人税率・中小特例の区分", sub:"資本金・所得金額による変化", rows:[["中小法人（800万円以下）","軽減税率15%（特例適用時）"],["800万円超の部分","原則23.2%"],["申告・納付期限","期末翌日から2ヶ月以内"]], note:"地方法人税・法人住民税・法人事業税が別途かかる。" } },
+  { id:"D-24", field:"D", type:"thm", ref:"D-10", title:"交際費等の損金算入ルール",
+    body:"原則損金不算入。<strong>1人1万円以下</strong>の飲食費（社内除く）は除外。中小法人は年800万円枠か飲食費50%を選択。",
+    cond:{ title:"交際費等の損金算入基準", sub:"法人規模・飲食費単価による分岐", rows:[["1人1万円以下の飲食費","交際費から除外され全額損金算入（社内飲食除く)"],["中小法人（資本金1億円以下）","年800万円まで損金算入 または 接待飲食費の50%損金算入"]], note:"接待飲食費の50%損金算入は全法人で選択可能。" } },
+  { id:"D-25", field:"D", type:"thm", ref:"D-10", title:"租税公課の損金算入・不算入",
+    body:"法人事業税・固定資産税・印紙税は<strong>損金算入可</strong>。法人税・法人住民税の本税・罰金・延滞税は<strong>損金不算入</strong>。" },
+  { id:"D-26", field:"D", type:"thm", ref:"D-13", title:"消費税の納税義務と免税点",
+    body:"基準期間（前々年・前々事業年度）の課税売上高<strong>1,000万円超</strong>で課税事業者。インボイス登録者は売上規模に関わらず課税。" },
+  { id:"D-27", field:"D", type:"def", ref:"D-13", title:"インボイス制度（適格請求書）の登録と記載事項",
+    body:"買手が仕入税額控除を受けるために必要な請求書等。登録番号・取引年月日・税率ごとの合計額と消費税額等の記載が必要。" },
+  { id:"D-28", field:"D", type:"thm", ref:"D-13", title:"インボイス制度の経過措置（免税事業者からの仕入）",
+    body:"免税事業者等からの課税仕入れでも、一定期間は仕入税額相当額の一定割合を控除できる経過措置が設けられている。",
+    cond:{ title:"免税事業者からの仕入経過措置", sub:"期間ごとの控除割合の目安", rows:[["2023年10月〜2026年9月","80%控除"],["2026年10月〜2029年9月","50%控除"],["2029年10月〜","原則控除不可（経過措置終了)"]], note:"2割特例・少額特例（1万円未満）の適用要件・期限は問題文の年次を確認。" } },
+  { id:"D-29", field:"D", type:"thm", ref:"D-13", title:"簡易課税制度の要件とみなし仕入率",
+    body:"基準期間の課税売上高<strong>5,000万円以下</strong>で事前届出により選択可（原則2年間継続）。業種別のみなし仕入率で計算。" },
+  { id:"D-30", field:"D", type:"thm", ref:"D-14", title:"役員給与の損金算入3類型",
+    body:"損金算入できる役員給与は<strong>①定期同額給与、②事前確定届出給与、③業績連動給与</strong>の3類型に限られる。" },
+  { id:"D-31", field:"D", type:"thm", ref:"D-14", title:"みなし配当と会社間の受取配当金益金不算入",
+    body:"自己株式の取得や合併等で交付される金銭等のうち資本金等の額を超える部分は<strong>みなし配当</strong>。受取配当金は区分に応じて益金不算入。" },
+  { id:"D-32", field:"D", type:"thm", ref:"D-14", title:"グループ法人税制（100%グループ内の取引）",
+    body:"完全支配関係にある法人間の資産譲渡損益は繰り延べ、寄附金は全額損金不算入・全額受贈益不算入、受取配当は全額益金不算入。" },
+  { id:"D-33", field:"D", type:"def", ref:"D-15", title:"貸借対照表（B/S）と損益計算書（P/L）の役割",
+    body:"<strong>B/S</strong>は期末時点の財政状態（資産＝負債＋純資産）、<strong>P/L</strong>は一定期間の経営成績（収益−費用＝利益）を表す。" },
+  { id:"D-34", field:"D", type:"thm", ref:"D-15", title:"主要財務指標（自己資本比率・ROA・ROE・流動比率）",
+    body:"<strong>自己資本比率</strong>＝自己資本÷総資本、<strong>ROA</strong>＝利益÷総資産、<strong>ROE</strong>＝純利益÷自己資本、<strong>流動比率</strong>＝流動資産÷流動負債。" },
+  { id:"D-35", field:"D", type:"thm", ref:"D-15", title:"申告調整（加算・減算）と税効果会計",
+    body:"会計上の当期純利益に益金算入・損金不算入を加算し、損金算入・益金不算入を減算して課税所得を導く。" },
 
-  // ---------- A. ライフプランニングと資金計画（12投稿） ----------
-  { id:"A-01", field:"A", type:"def", ref:"A-1・2", title:"FPの職業倫理と関連法規（やってはいけないこと）",
-    body:"<ul><li><strong>弁護士法：</strong>個別の法律判断・遺産分割協議書の作成・紛争代理は不可。</li><li><strong>税理士法：</strong>具体的な税額計算・税務書類の作成・税務相談は不可（一般的な税制解説や仮定事例の計算は可）。</li><li><strong>金融商品取引法：</strong>無登録で投資助言・個別銘柄の推奨は不可。</li><li><strong>社会保険労務士法：</strong>年金の請求代行等は不可。</li></ul>" },
-  { id:"A-02", field:"A", type:"def", ref:"A-3", title:"キャッシュフロー表と個人バランスシート（定義）",
-    body:"<ul><li><strong>キャッシュフロー表：</strong>将来の収支と貯蓄残高の推移を時系列で見える化する表。収入は税金・社会保険料を引いた<strong>「可処分所得」</strong>で記入する。</li><li><strong>個人バランスシート：</strong>ある時点の「資産」「負債」「純資産（＝資産−負債）」を示す一覧表。資産・負債は原則<strong>時価</strong>で評価する。</li></ul>" },
-  { id:"A-03", field:"A", type:"def", ref:"A-3", title:"複利運用の6つの係数（3組の双対ペア）",
-    body:"<ul><li><strong>一括ペア：</strong>終価係数（今→将来）⇔ 現価係数（将来→今）</li><li><strong>積立ペア：</strong>年金終価係数（毎年積立→将来）⇔ 減債基金係数（将来→毎年積立）</li><li><strong>取崩ペア：</strong>年金現価係数（毎年受取→今必要な原資）⇔ 資本回収係数（今→毎年受取・ローン返済）</li></ul>" , diagram:"<svg viewBox=\"0 0 420 82\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"10\" width=\"124\" height=\"60\" rx=\"8\" fill=\"#f0f9ff\" stroke=\"#0284c7\"/><text x=\"70\" y=\"28\" font-size=\"10\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">一括ペア</text><text x=\"70\" y=\"45\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">終価係数 (今→将来)</text><text x=\"70\" y=\"60\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">↕ 現価係数 (将来→今)</text><rect x=\"148\" y=\"10\" width=\"124\" height=\"60\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#4f46e5\"/><text x=\"210\" y=\"28\" font-size=\"10\" font-weight=\"700\" fill=\"#3730a3\" text-anchor=\"middle\">積立ペア</text><text x=\"210\" y=\"45\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">年金終価 (積立→将来)</text><text x=\"210\" y=\"60\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">↕ 減債基金 (将来→積立)</text><rect x=\"288\" y=\"10\" width=\"124\" height=\"60\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\"/><text x=\"350\" y=\"28\" font-size=\"10\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">取崩ペア</text><text x=\"350\" y=\"45\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">年金現価 (受取→原資)</text><text x=\"350\" y=\"60\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">↕ 資本回収 (原資→受取)</text></svg>" },
-  { id:"A-04", field:"A", type:"rat", ref:"A-3", title:"なぜ6つの係数は「3組の逆数」なのか？",
-    body:"各ペアは互いに逆数（例：終価＝$(1+r)^n$、現価＝$1/(1+r)^n$ なので積は1）。「今か将来か」「一括か毎年か」の矢印の向きだけ見極めれば、6つすべて暗記しなくても自然に判定できる。" },
-  { id:"A-05", field:"A", type:"ex", ref:"A-3", title:"実技頻出：2段階係数計算（老後資金）",
-    q:"45歳のBさんが65歳から20年間、毎年100万円ずつ取り崩す老後資金を準備するため、45〜65歳の20年間、毎年一定額を積み立てる（年利2.0%複利）。毎年の積立額は？（20年・2.0%：年金現価16.3514／減債基金0.0412）",
-    a:"① 65歳時点で必要な原資 ＝ 100万 × 16.3514（年金現価）＝ <strong>1,635.14万円</strong>。<br>② 毎年の必要積立額 ＝ 1,635.14万 × 0.0412（減債基金）＝ <strong>約67万3,678円</strong>。" },
-  { id:"A-06", field:"A", type:"def", ref:"A-4", title:"社会保険の5制度（定義）",
-    body:"相互扶助の仕組みとして国等が運営する公的保険。<strong>①医療保険（健康保険・国保・後期高齢者）、②介護保険（40歳以上加入）、③年金保険、④雇用保険、⑤労災保険</strong>の5つ。④⑤をまとめて「労働保険」と呼ぶ。" },
-  { id:"A-07", field:"A", type:"rat", ref:"A-4", title:"なぜ健康保険に「高額療養費制度」と「任意継続」があるのか？",
-    body:"大きな病気で家計が破綻するのを防ぐため、1ヶ月の自己負担額に上限を設けるのが高額療養費。また退職直後の無保険期間を防ぎ、これまでと同じ健保の給付を最長2年間維持できる安全網が任意継続（退職後<strong>20日以内</strong>に申請）。" },
-  { id:"A-08", field:"A", type:"thm", ref:"A-4", title:"社会保険（傷病・出産・任意継続・雇用保険）",
-    body:"<ul><li><strong>傷病手当金：</strong>業務外で連続3日間休んだ後、4日目から支給。通算<strong>1年6ヶ月</strong>、支給額は標準報酬日額の<strong>約2/3</strong>。</li><li><strong>出産手当金：</strong>産前<strong>42日</strong>（多胎98日）〜産後<strong>56日</strong>。</li><li><strong>任意継続被保険者：</strong>退職後<strong>20日以内</strong>に申請、最長<strong>2年間</strong>（保険料は全額自己負担・上限あり）。</li><li><strong>雇用保険の基本手当：</strong>自己都合等は通算12ヶ月以上の加入が必要。会社都合（特定受給資格者）は6ヶ月以上。</li></ul>" },
-  { id:"A-09", field:"A", type:"def", ref:"A-5", title:"公的年金の2階建て構造（第1〜3号被保険者）",
-    body:"<ul><li><strong>1階（国民年金・老齢基礎年金）：</strong>20〜60歳の全国民が加入。<strong>第1号</strong>（自営業・学生等）、<strong>第2号</strong>（会社員・公務員）、<strong>第3号</strong>（第2号に扶養される20〜60歳の配偶者）。</li><li><strong>2階（厚生年金）：</strong>第2号被保険者のみ加入。報酬に比例して受給額が増える。</li></ul>" , diagram:"<svg viewBox=\"0 0 420 78\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"8\" width=\"230\" height=\"28\" rx=\"6\" fill=\"#4f46e5\"/><text x=\"135\" y=\"26\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">2階：厚生年金（第2号被保険者のみ）</text><rect x=\"20\" y=\"42\" width=\"380\" height=\"28\" rx=\"6\" fill=\"#0284c7\"/><text x=\"210\" y=\"60\" font-size=\"11\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">1階：国民年金（第1号・第2号・第3号 全国民）</text></svg>" },
-  { id:"A-10", field:"A", type:"thm", ref:"A-5", title:"公的年金（繰上げ・繰下げ・加給年金）",
-    body:"<ul><li><strong>老齢基礎年金：</strong>受給資格期間<strong>10年以上</strong>、満額は40年（480ヶ月）納付。</li><li><strong>繰上げ受給：</strong>1ヶ月あたり <strong>−0.4%</strong>（最大60歳から−24%）。</li><li><strong>繰下げ受給：</strong>1ヶ月あたり <strong>＋0.7%</strong>（最大75歳まで＋84%）。</li><li><strong>加給年金：</strong>厚生年金加入20年以上などの要件で65歳未満の配偶者等がいる間加算。</li></ul>" },
-  { id:"A-11", field:"A", type:"warn", ref:"A-6", title:"最新法令（2026年12月施行）｜iDeCoの拠出限度額",
-    body:"<ul><li><strong>第1号（自営業等）：</strong>国民年金基金等と合算で <strong>月額7.5万円</strong>（旧6.8万）</li><li><strong>第2号（企業年金なし会社員）：</strong><strong>月額6.2万円</strong>（旧2.3万）</li><li><strong>第2号（企業年金あり・公務員）：</strong>他制度掛金相当額と合算で <strong>月額6.2万円</strong></li><li><strong>第3号（専業主婦・夫）：</strong><strong>月額2.3万円</strong>（変更なし）</li></ul>" },
-  { id:"A-12", field:"A", type:"thm", ref:"A-8・9", title:"住宅ローンの返済方式とフラット35",
-    body:"<ul><li><strong>元利均等返済：</strong>毎回の返済額（元金＋利息）が一定。総返済額は元金均等より多い。</li><li><strong>元金均等返済：</strong>毎回の元金部分が一定。当初の返済額は多いが、総返済額は少ない。</li><li><strong>フラット35：</strong>全期間固定金利、保証人・繰上返済手数料不要、融資金額は100万〜8,000万円。</li></ul>" },
+  // ---------- A. ライフプランニングと資金計画（25投稿・1項目＝1投稿） ----------
+  { id:"A-01", field:"A", type:"def", ref:"A-1", title:"FPの職業倫理（顧客利益優先・守秘義務）",
+    body:"顧客の利益を最優先し、守秘義務・説明責任・インフォームド・コンセントを徹底する。" },
+  { id:"A-02", field:"A", type:"def", ref:"A-2", title:"FPと関連法規（弁護士法・税理士法・社労士法）",
+    body:"個別の法律判断は弁護士法、税務書類作成・税額計算は税理士法、年金請求代行は社労士法の独占業務。" },
+  { id:"A-03", field:"A", type:"thm", ref:"A-2", title:"金融商品取引法・保険業法の募集規制",
+    body:"適合性原則、書面交付義務、断定的判断の提供禁止、虚偽説明・重要事項不告知の禁止。" },
+  { id:"A-04", field:"A", type:"def", ref:"A-3", title:"キャッシュフロー表の収入欄（可処分所得）",
+    body:"CF表の収入欄は額面ではなく、税金・社会保険料を差し引いた<strong>可処分所得</strong>で記入する。" },
+  { id:"A-05", field:"A", type:"def", ref:"A-3", title:"個人バランスシート（純資産・負債比率）",
+    body:"資産（金融・不動産・保険積立）と負債（住宅ローン等）から純資産を把握。住宅ローン残高は<strong>時価評価</strong>しない。" },
+  { id:"A-06", field:"A", type:"def", ref:"A-3", title:"6つの係数（3組の双対ペア）",
+    body:"終価⇔現価（一括）、年金終価⇔減債基金（積立）、年金現価⇔資本回収（取崩・返済）の3組が逆数関係。",
+    diagram:"<svg viewBox=\"0 0 420 82\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"10\" width=\"124\" height=\"60\" rx=\"8\" fill=\"#f0f9ff\" stroke=\"#0284c7\"/><text x=\"70\" y=\"28\" font-size=\"10\" font-weight=\"700\" fill=\"#0369a1\" text-anchor=\"middle\">一括ペア</text><text x=\"70\" y=\"45\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">終価係数 (今→将来)</text><text x=\"70\" y=\"60\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">↕ 現価係数 (将来→今)</text><rect x=\"148\" y=\"10\" width=\"124\" height=\"60\" rx=\"8\" fill=\"#eef2ff\" stroke=\"#4f46e5\"/><text x=\"210\" y=\"28\" font-size=\"10\" font-weight=\"700\" fill=\"#3730a3\" text-anchor=\"middle\">積立ペア</text><text x=\"210\" y=\"45\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">年金終価 (積立→将来)</text><text x=\"210\" y=\"60\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">↕ 減債基金 (将来→積立)</text><rect x=\"288\" y=\"10\" width=\"124\" height=\"60\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\"/><text x=\"350\" y=\"28\" font-size=\"10\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">取崩ペア</text><text x=\"350\" y=\"45\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">年金現価 (受取→原資)</text><text x=\"350\" y=\"60\" font-size=\"9.5\" fill=\"#0f172a\" text-anchor=\"middle\">↕ 資本回収 (原資→受取)</text></svg>" },
+  { id:"A-07", field:"A", type:"ex", ref:"A-3", title:"2段階係数計算（老後資金の積立額）",
+    q:"65歳から20年間、年100万円取り崩す原資を45〜65歳の20年で積立（年2.0%）。毎年の積立額は？（年金現価16.3514／減債基金0.0412）",
+    a:"① 必要原資＝100万×16.3514＝1,635.14万 → ② 積立額＝1,635.14万×0.0412≒<strong>約67.37万円</strong>。" },
+  { id:"A-08", field:"A", type:"thm", ref:"A-4", title:"高額療養費制度（多数回該当・世帯合算）",
+    body:"同一月・同一医療機関等の窓口負担が自己負担限度額を超えた場合に支給。直近12ヶ月で3回以上該当すると<strong>多数回該当</strong>へ軽減。" },
+  { id:"A-09", field:"A", type:"thm", ref:"A-4", title:"傷病手当金の支給期間と支給額",
+    body:"業務外で連続3日待機の後、4日目から支給。通算<strong>1年6ヶ月</strong>、支給額は標準報酬日額の<strong>約2/3</strong>。" },
+  { id:"A-10", field:"A", type:"thm", ref:"A-4", title:"任意継続被保険者の申請期限と期間",
+    body:"退職後<strong>20日以内</strong>に申請、最長<strong>2年間</strong>（保険料は全額自己負担・上限あり）。" },
+  { id:"A-11", field:"A", type:"thm", ref:"A-4", title:"雇用保険の基本手当と育児休業給付金",
+    body:"基本手当は離職前2年間に被保険者期間12ヶ月以上（倒産・解雇等は6ヶ月）。育児休業給付金は原則180日まで67%、以降50%。",
+    cond:{ title:"育児休業給付金・雇用保険の目安", sub:"支給率・期間の基本", rows:[["育児休業給付金（〜180日）","休業開始時賃金日額×67%"],["育児休業給付金（181日〜）","休業開始時賃金日額×50%"],["基本手当（自己都合）","離職前2年間に通算12ヶ月以上の被保険者期間"]], note:"出生時育児休業給付金等の特例要件は問題文の前提を確認。" } },
+  { id:"A-12", field:"A", type:"def", ref:"A-4", title:"労災保険と健康保険の住み分け",
+    body:"業務災害・通勤災害は<strong>労災保険</strong>（事業主全額負担、原則自己負担なし）。業務外の傷病は健康保険。" },
+  { id:"A-13", field:"A", type:"def", ref:"A-5", title:"公的年金の2階建て構造（第1〜3号）",
+    body:"1階は国民年金（1号自営業等・2号会社員等・3号第2号の被扶養配偶者）、2階は厚生年金（第2号のみ）。" },
+  { id:"A-14", field:"A", type:"thm", ref:"A-5", title:"老齢基礎年金の受給要件と満額",
+    body:"受給資格期間は<strong>10年以上</strong>、満額は40年（480月）納付。" },
+  { id:"A-15", field:"A", type:"thm", ref:"A-5", title:"繰上げ・繰下げ受給の増減率",
+    body:"繰上げは<strong>−0.4%/月</strong>（最大60歳で−24%）、繰下げは<strong>＋0.7%/月</strong>（最大75歳で＋84%）。",
+    cond:{ title:"繰上げ・繰下げ受給の比較", sub:"1ヶ月あたりの変動率と注意点", rows:[["繰上げ受給","−0.4%/月（最大−24%）／寡婦年金・付加年金等は失権"],["繰下げ受給","＋0.7%/月（最大＋84%）／加給年金は繰下げ期間中停止"]], note:"原則として基礎・厚生を同時請求（繰下げは別々も可）。" } },
+  { id:"A-16", field:"A", type:"thm", ref:"A-5", title:"加給年金と振替加算",
+    body:"厚生年金20年以上等の要件で65歳未満の配偶者等がいる間加算。配偶者が65歳になると要件を満たせば<strong>振替加算</strong>へ移行。" },
+  { id:"A-17", field:"A", type:"thm", ref:"A-5", title:"在職老齢年金の仕組み",
+    body:"60歳以上の厚生年金受給者が働きながら受給する場合、基本月額と総報酬月額相当額の合計が支給停止基準額を超えると一部または全額が停止。" },
+  { id:"A-18", field:"A", type:"def", ref:"A-5", title:"障害年金・遺族年金の非課税性",
+    body:"障害基礎・障害厚生年金および遺族基礎・遺族厚生年金は原則<strong>非課税</strong>。遺族基礎年金は子のある配偶者または子が対象。" },
+  { id:"A-19", field:"A", type:"def", ref:"A-6", title:"国民年金基金・付加年金の併給制限",
+    body:"第1号被保険者向けの老後上乗せ制度。<strong>国民年金基金と付加年金は併用不可</strong>。" },
+  { id:"A-20", field:"A", type:"thm", ref:"A-6", title:"iDeCo拠出限度額（2026年12月基準）",
+    body:"第1号は月額7.5万円、第2号（企業年金なし・あり/公務員合算）は月額6.2万円、第3号は月額2.3万円。",
+    cond:{ title:"iDeCo拠出限度額の区分", sub:"2026年12月施行基準", rows:[["第1号被保険者","月額7.5万円（国民年金基金等と合算）"],["第2号（企業年金なし）","月額6.2万円"],["第2号（企業年金あり・公務員）","他制度掛金相当額と合算で月額6.2万円"],["第3号被保険者","月額2.3万円"]], note:"掛金は全額小規模企業共済等掛金控除の対象。" } },
+  { id:"A-21", field:"A", type:"def", ref:"A-6", title:"小規模企業共済の掛金と共済金",
+    body:"小規模企業の個人事業主・会社役員等の退職金制度。掛金は月額1,000円〜7万円で<strong>全額所得控除</strong>。" },
+  { id:"A-22", field:"A", type:"thm", ref:"A-7", title:"公的年金の税務区分（雑所得・公的年金等控除）",
+    body:"老齢基礎・老齢厚生年金は<strong>雑所得</strong>。65歳未満と65歳以上で公的年金等控除額が異なる。" },
+  { id:"A-23", field:"A", type:"thm", ref:"A-8", title:"教育資金・住宅資金の計画（財形・奨学金）",
+    body:"一般財形は目的自由、住宅財形・年金財形は要件該当で利子等非課税。奨学金は貸与型（利息付・無利子）と給付型がある。" },
+  { id:"A-24", field:"A", type:"thm", ref:"A-9", title:"元利均等返済と元金均等返済の違い",
+    body:"<strong>元利均等</strong>は毎回の返済額が一定、<strong>元金均等</strong>は総返済額が少ない（当初返済額は高い）。" },
+  { id:"A-25", field:"A", type:"thm", ref:"A-10", title:"中小法人の資金調達（日本政策金融公庫・信用保証）",
+    body:"信用保証協会の保証付き融資は返済不能時に協会が代位弁済。自己資本比率・流動比率で安全性を確認。" },
 
-  // ---------- B. リスク管理（11投稿） ----------
-  { id:"B-01", field:"B", type:"def", ref:"B-1・2", title:"大数の法則と収支相当の原則（保険の根本定義）",
-    body:"<ul><li><strong>大数の法則：</strong>少数の事例では予測不能な事故も、多数のデータを集めれば一定の発生確率に近づくという統計法則。</li><li><strong>収支相当の原則：</strong>保険会社が集める「保険料総額＋運用収益」と、支払う「保険金総額＋事業費」が等しくなるように保険料を設計する原則。</li></ul>" },
-  { id:"B-02", field:"B", type:"rat", ref:"B-2", title:"なぜ生命保険に「告知義務」があるのか？",
-    body:"健康状態が悪い人ばかりが加入すると保険金支払いが膨らみ、公平性（収支相当の原則）が崩れてしまう（これを<strong>逆選択</strong>という）。これを防ぐため、契約者に現在の健康状態や過去の病歴を正しく申告する義務を課している。" },
-  { id:"B-03", field:"B", type:"def", ref:"B-2", title:"ソルベンシー・マージン比率とクーリング・オフ",
-    body:"<ul><li><strong>ソルベンシー・マージン比率：</strong>通常の予測を超えるリスクに対する保険会社の支払余力指標。<strong>200%以上</strong>で健全性の目安。</li><li><strong>クーリング・オフ：</strong>申込日または書面受領日のいずれか遅い日を含め<strong>8日以内</strong>に書面等で撤回可能（営業所での申込や1年以内の短期契約等は対象外）。</li></ul>" },
-  { id:"B-04", field:"B", type:"def", ref:"B-2", title:"保険のセーフティネット（契約者保護機構）",
-    body:"保険会社が破綻した場合の救済制度。<strong>生命保険</strong>は破綻時点の責任準備金の<strong>90%</strong>まで（高予定利率契約除く）、<strong>損害保険</strong>は自賠責・地震保険が<strong>100%</strong>、自動車・火災等は原則80%（一定期間内は100%）まで補償。" },
-  { id:"B-05", field:"B", type:"thm", ref:"B-3", title:"生命保険の基本3型（定期・終身・養老）",
-    body:"<ul><li><strong>定期保険：</strong>一定期間の死亡保障。掛け捨て型で保険料は割安。</li><li><strong>終身保険：</strong>一生涯の死亡保障。解約返戻金があり貯蓄性あり。</li><li><strong>養老保険：</strong>死亡保険金と満期保険金が同額。</li><li><strong>生命保険料控除(新)：</strong>一般・介護医療・個人年金の各枠で所得税上限4万円（合計12万）、住民税各2.8万円（合計7万）。</li></ul>" },
-  { id:"B-06", field:"B", type:"rat", ref:"B-3", title:"なぜ「保険料を払った人」と「受取人」で税金が変わるのか？",
-    body:"死亡保険金は「亡くなった人から財産を受け継いだ（相続）」「自分で払って自分で受け取った（一時所得）」「他人からもらった（贈与）」という<strong>経済的実質</strong>に合わせて課税するため、3者（契約者・被保険者・受取人）の関係で税目が決まる。" },
-  { id:"B-07", field:"B", type:"thm", ref:"B-3・6", title:"死亡保険金の課税関係（3者の組み合わせ）",
-    body:"<ul><li>契約者＝被保険者（夫）、受取人＝妻 → <strong>相続税</strong>（500万×法定相続人の非課税枠）</li><li>契約者＝夫、被保険者＝妻、受取人＝夫 → <strong>一時所得</strong></li><li>契約者＝夫、被保険者＝妻、受取人＝子 → <strong>贈与税</strong></li></ul>" , diagram:"<svg viewBox=\"0 0 420 78\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"10\" width=\"126\" height=\"58\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\"/><text x=\"71\" y=\"29\" font-size=\"10\" font-weight=\"700\" fill=\"#065f46\" text-anchor=\"middle\">契約＝被保険者</text><text x=\"71\" y=\"52\" font-size=\"12\" font-weight=\"800\" fill=\"#047857\" text-anchor=\"middle\">→ 相続税</text><rect x=\"147\" y=\"10\" width=\"126\" height=\"58\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"210\" y=\"29\" font-size=\"10\" font-weight=\"700\" fill=\"#1e40af\" text-anchor=\"middle\">契約＝受取人</text><text x=\"210\" y=\"52\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\" text-anchor=\"middle\">→ 一時所得</text><rect x=\"286\" y=\"10\" width=\"126\" height=\"58\" rx=\"8\" fill=\"#fdf2f8\" stroke=\"#db2777\"/><text x=\"349\" y=\"29\" font-size=\"10\" font-weight=\"700\" fill=\"#9d174d\" text-anchor=\"middle\">3者すべて別人</text><text x=\"349\" y=\"52\" font-size=\"12\" font-weight=\"800\" fill=\"#be185d\" text-anchor=\"middle\">→ 贈与税</text></svg>" },
-  { id:"B-08", field:"B", type:"def", ref:"B-4", title:"損害保険の基本用語（保険価額・保険金額・実損払）",
-    body:"<ul><li><strong>保険価額：</strong>事故が発生したときに生じうる損害の最高限度額（対象物の時価や再調達価額）。</li><li><strong>保険金額：</strong>契約時に設定した支払保険金の限度額。</li><li><strong>実損払の原則：</strong>損害保険は「儲ける」ものではなく「元に戻す」もの。実際の損害額を超えて保険金は支払われない（利得禁止の原則）。</li></ul>" },
-  { id:"B-09", field:"B", type:"thm", ref:"B-4", title:"地震保険の補償割合・上限・割引",
-    body:"<ul><li>火災保険と<strong>セット加入</strong>（単独加入不可）。</li><li>補償額は火災保険の <strong>30〜50%</strong> の範囲内。上限は<strong>建物5,000万円・家財1,000万円</strong>。</li><li>割引は4種（免震建築物50%・耐震等級最大50%・建築年10%・耐震診断10%）。<strong>重複適用不可</strong>。</li></ul>" },
-  { id:"B-10", field:"B", type:"warn", ref:"B-4・5", title:"損害保険の税金と自動車保険（自賠責）",
-    body:"<ul><li><strong>自賠責保険の限度額：</strong>死亡3,000万円・傷害120万円・後遺障害最大4,000万円（被害者1名あたり）。</li><li><strong>損害保険金：</strong>身体の傷害や資産の損害に対して受け取る保険金は原則<strong>非課税</strong>。</li><li><strong>個人賠償責任保険：</strong>本人および生計を一にする家族が日常生活で他人にケガ等をさせた場合を補償（業務中は対象外）。</li></ul>" },
-  { id:"B-11", field:"B", type:"ex", ref:"B-3・6", title:"死亡保険金の課税と非課税枠の計算演習",
-    q:"夫（契約者・被保険者）の死亡により、法定相続人である妻が死亡保険金2,000万円、子が1,000万円を受け取った。法定相続人が妻と子2人（計3人）のとき、妻の相続税課税対象額はいくら？",
-    a:"① 死亡保険金の非課税枠 ＝ 500万円 × 3人 ＝ <strong>1,500万円</strong>。<br>② 妻の按分非課税額 ＝ 1,500万 × (2,000万÷3,000万) ＝ <strong>1,000万円</strong>。<br>③ 妻の課税対象額 ＝ 2,000万 − 1,000万 ＝ <strong>1,000万円</strong>。" },
+  // ---------- B. リスク管理（20投稿・1項目＝1投稿） ----------
+  { id:"B-01", field:"B", type:"def", ref:"B-2", title:"大数の法則と収支相当の原則",
+    body:"多数の事象で確率が安定するのが<strong>大数の法則</strong>、保険料総額＋運用益＝保険金総額＋事業費とするのが<strong>収支相当の原則</strong>。" },
+  { id:"B-02", field:"B", type:"rat", ref:"B-2", title:"告知義務と逆選択の防止",
+    body:"健康状態が悪い人ばかりが加入する<strong>逆選択</strong>を防ぎ、契約者間の公平性を保つために告知義務が設けられている。" },
+  { id:"B-03", field:"B", type:"thm", ref:"B-2", title:"クーリング・オフと告知義務違反の解除権",
+    body:"クーリング・オフは原則書面等交付日から8日以内。告知義務違反の解除権は原則<strong>2年</strong>（詐欺は5年・10年）。" },
+  { id:"B-04", field:"B", type:"def", ref:"B-2", title:"ソルベンシー・マージン比率（200%基準）",
+    body:"通常の予測を超えるリスクへの支払余力指標。<strong>200%以上</strong>で健全性の目安。" },
+  { id:"B-05", field:"B", type:"thm", ref:"B-2", title:"生命保険契約者保護機構の補償",
+    body:"破綻時、高予定利率契約を除き責任準備金の<strong>90%</strong>まで補償（損保の自賠責・地震は100%）。" },
+  { id:"B-06", field:"B", type:"def", ref:"B-3", title:"定期保険・終身保険・養老保険の違い",
+    body:"定期は掛け捨て・期間限定、終身は一生涯保障・解約返戻金あり、養老は生死混合で満期保険金あり。" },
+  { id:"B-07", field:"B", type:"thm", ref:"B-3", title:"収入保障保険と変額保険の特徴",
+    body:"収入保障は年金形式で保険金が減っていく設計。変額保険は特別勘定の運用実績で保険金・解約返戻金が変動。" },
+  { id:"B-08", field:"B", type:"def", ref:"B-3", title:"リビング・ニーズ特約と指定代理請求特約",
+    body:"余命6ヶ月以内と判断された場合に生前保険金を受け取れるのがリビング・ニーズ。受取人が請求できない場合の代理請求が指定代理請求。" },
+  { id:"B-09", field:"B", type:"thm", ref:"B-3", title:"配当金の種類（利差・死差・費差配当）",
+    body:"予定利率より実績が高いと利差配当、予定死亡率より低いと死差配当、予定事業費より少ないと費差配当。" },
+  { id:"B-10", field:"B", type:"thm", ref:"B-5", title:"第三分野の保険（医療・がん・所得補償）",
+    body:"がん保険は原則<strong>90日</strong>の免責期間あり。所得補償保険は病気・ケガで就業不能となったときの収入を補償。" },
+  { id:"B-11", field:"B", type:"def", ref:"B-4", title:"実損払の原則（利得禁止）",
+    body:"損害保険は実際の損害額を超えて支払わない原則。" },
+  { id:"B-12", field:"B", type:"thm", ref:"B-4", title:"火災保険の価額基準と水災・類焼",
+    body:"再調達価額（新価）基準が主流。失火責任法により類焼損害は原則出火元の賠償責任なし。" },
+  { id:"B-13", field:"B", type:"thm", ref:"B-4", title:"地震保険の補償割合と上限",
+    body:"火災保険とセット加入。補償額は<strong>30〜50%</strong>、上限は建物5,000万円・家財1,000万円。割引は重複不可。",
+    cond:{ title:"地震保険の条件・割引目安", sub:"火災保険とセット契約", rows:[["補償割合・上限","火災の30〜50%（建物5,000万／家財1,000万）"],["割引制度","免震50%・耐震等級3は50%・等級2は30%・等級1は10%・建築年10%"]], note:"割引制度の重複適用は不可。" } },
+  { id:"B-14", field:"B", type:"thm", ref:"B-4", title:"自賠責保険の限度額",
+    body:"被害者1名あたり死亡3,000万円、傷害120万円、後遺障害最大4,000万円（対物補償・搭乗者補償なし）。" },
+  { id:"B-15", field:"B", type:"thm", ref:"B-4", title:"自動車任意保険（対人・対物・人身傷害）",
+    body:"対人・対物は無制限が基本。人身傷害は過失割合に関わらず自己の損害額を補償。" },
+  { id:"B-16", field:"B", type:"thm", ref:"B-4", title:"賠償責任保険と生産物賠償責任（PL保険）",
+    body:"業務遂行や施設管理による第三者への損害賠償を補償。製造・販売物の欠陥はPL保険の対象。" },
+  { id:"B-17", field:"B", type:"thm", ref:"B-3", title:"死亡保険金の課税関係（3者の組み合わせ）",
+    body:"契約＝被保険者→<strong>相続税</strong>、契約＝受取人→<strong>一時所得</strong>、3者別人→<strong>贈与税</strong>。",
+    cond:{ title:"死亡保険金の受取時課税マトリクス", sub:"契約者・被保険者・受取人の関係", rows:[["契約者＝被保険者","相続税（500万円×法定相続人の非課税枠あり）"],["契約者＝受取人","一時所得（年金受取は雑所得）"],["3者すべて別人","贈与税（暦年110万円控除等）"]], note:"相続放棄した人は非課税枠の適用対象外（法定相続人の数には含める）。" } },
+  { id:"B-18", field:"B", type:"thm", ref:"B-3", title:"生命保険料控除（新契約・3枠上限）",
+    body:"2012年1月1日以後の新契約は一般・介護医療・個人年金の各枠上限4万円、合計上限<strong>12万円</strong>。" },
+  { id:"B-19", field:"B", type:"thm", ref:"B-6", title:"法人契約の保険（経理処理の基本）",
+    body:"養老保険（被保険者＝役員/従業員、死亡＝遺族、満期＝法人）は給与課税・資産計上等の論点に注意。" },
+  { id:"B-20", field:"B", type:"ex", ref:"B-3", title:"死亡保険金の非課税枠按分演習",
+    q:"法定相続人3人（妻・子2人）。妻2,000万、子1,000万受取時の妻の課税対象額は？",
+    a:"非課税枠1,500万を按分し、妻の非課税額は1,000万。課税対象額は<strong>1,000万円</strong>。" },
 
-  // ---------- C. 金融資産運用（12投稿） ----------
-  { id:"C-01", field:"C", type:"def", ref:"C-1", title:"GDP・景気動向指数・マネーストック（定義）",
-    body:"<ul><li><strong>名目GDP／実質GDP：</strong>物価変動を含むのが名目、除いたのが実質（実質GDPの伸び率が経済成長率）。</li><li><strong>景気動向指数：</strong>先行・一致・遅行の3系列。CI（量・大きさ）とDI（方向性）。</li><li><strong>マネーストック：</strong>金融機関から経済全体（一般法人・個人・地方公共団体）に供給されている通貨の残高。</li></ul>" },
-  { id:"C-02", field:"C", type:"rat", ref:"C-1", title:"なぜ金利が上がると「既存の債券価格」は下がるのか？",
-    body:"すでに発行されている「年利1%の債券」は、世の中の金利が「年利3%」に上がると魅力が落ちる。結果として、新しい3%の債券と同じ利回りになるまで、古い1%の債券は<strong>安く（値引きされて）取引される</strong>ため、金利と債券価格は逆方向に動く。" , diagram:"<svg viewBox=\"0 0 420 68\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"14\" y=\"14\" width=\"160\" height=\"40\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#d97706\"/><text x=\"94\" y=\"38\" font-size=\"12\" font-weight=\"800\" fill=\"#92400e\" text-anchor=\"middle\">市場金利 ↑（上昇）</text><line x1=\"186\" y1=\"34\" x2=\"232\" y2=\"34\" stroke=\"#334155\" stroke-width=\"2.5\"/><polygon points=\"232,29 242,34 232,39\" fill=\"#334155\"/><text x=\"214\" y=\"24\" font-size=\"10\" font-weight=\"700\" fill=\"#475569\" text-anchor=\"middle\">シーソー</text><rect x=\"246\" y=\"14\" width=\"160\" height=\"40\" rx=\"8\" fill=\"#ede9fe\" stroke=\"#7c3aed\"/><text x=\"326\" y=\"38\" font-size=\"12\" font-weight=\"800\" fill=\"#5b21b6\" text-anchor=\"middle\">既存債券価格 ↓（下落）</text></svg>" },
-  { id:"C-03", field:"C", type:"def", ref:"C-3", title:"投資信託の仕組みと3つのコスト（定義）",
-    body:"多くの投資家から資金を集め、運用会社（委託者）が信託銀行（受託者）に預けて運用する金融商品。コストは<strong>①購入時手数料、②運用管理費用（信託報酬）、③信託財産留保額</strong>（解約時のペナルティ相当）の3つ。" },
-  { id:"C-04", field:"C", type:"thm", ref:"C-2・3", title:"NISA（2024年〜現行）の非課税枠とルール",
-    body:"<ul><li><strong>つみたて投資枠：</strong>年間<strong>120万円</strong> ／ <strong>成長投資枠：</strong>年間<strong>240万円</strong>（併用可・計360万円/年）。</li><li><strong>非課税保有限度額：</strong>生涯<strong>1,800万円</strong>（うち成長投資枠は1,200万円まで）。売却すると翌年以降、簿価分で枠が復活。</li><li><strong>非課税期間：</strong>無期限（恒久化）。</li></ul>" },
-  { id:"C-05", field:"C", type:"rat", ref:"C-4", title:"債券利回り公式の導出（なぜ分母が買付価格なのか？）",
-    body:"利回りとは「<strong>最初に投じた元本に対して、1年あたり平均いくらのリターンが得られたか</strong>」。だから分母は常に最初に払った価格（発行・買付価格）。分子は毎年のクーポン（表面利率）に、額面100円との差額を保有年数で割った「1年あたりの値上がり/下がり益」を足したもの。" },
-  { id:"C-06", field:"C", type:"thm", ref:"C-4", title:"債券の4つの利回り公式（単利）",
-    body:"<ul><li><strong>直接利回り：</strong>表面利率 ÷ 買付価格 × 100</li><li><strong>応募者利回り：</strong>{表面利率＋(100−発行価格)÷償還年限} ÷ 発行価格 × 100</li><li><strong>最終利回り：</strong>{表面利率＋(100−買付価格)÷残存期間} ÷ 買付価格 × 100</li><li><strong>所有期間利回り：</strong>{表面利率＋(売却価格−買付価格)÷所有期間} ÷ 買付価格 × 100</li></ul>" },
-  { id:"C-07", field:"C", type:"def", ref:"C-5", title:"EPS・BPS・PER・PBR・ROE（定義と意味）",
-    body:"<ul><li><strong>EPS（1株純利益）：</strong>純利益 ÷ 発行済株式数（1株の稼ぐ力）。</li><li><strong>BPS（1株純資産）：</strong>自己資本 ÷ 発行済株式数（解散価値）。</li><li><strong>PER（株価収益率）：</strong>株価 ÷ EPS（利益の何倍で買われているか／低いほど割安）。</li><li><strong>PBR（株価純資産倍率）：</strong>株価 ÷ BPS（1倍割れは解散価値未満）。</li><li><strong>ROE（自己資本利益率）：</strong>純利益 ÷ 自己資本 × 100（資本効率）。</li></ul>" },
-  { id:"C-08", field:"C", type:"rat", ref:"C-5", title:"PBR ＝ PER × ROE の導出",
-    body:"PBR ＝ 株価÷BPS の分子・分母に EPS を挟むと、(株価÷EPS) × (EPS÷BPS) ＝ PER × ROE が自然に導かれる。つまり、市場評価（PBR）を上げるには「期待（PER）」か「稼ぐ効率（ROE）」を高める必要がある。", diagram:"<svg viewBox=\"0 0 420 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"12\" y=\"12\" width=\"108\" height=\"40\" rx=\"8\" fill=\"#f5f3ff\" stroke=\"#7c3aed\"/><text x=\"66\" y=\"36\" font-size=\"12\" font-weight=\"800\" fill=\"#5b21b6\" text-anchor=\"middle\">PBR (株価/BPS)</text><text x=\"136\" y=\"37\" font-size=\"15\" font-weight=\"800\" fill=\"#334155\" text-anchor=\"middle\">=</text><rect x=\"154\" y=\"12\" width=\"114\" height=\"40\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"211\" y=\"36\" font-size=\"12\" font-weight=\"800\" fill=\"#1d4ed8\" text-anchor=\"middle\">PER (株価/EPS)</text><text x=\"282\" y=\"37\" font-size=\"15\" font-weight=\"800\" fill=\"#334155\" text-anchor=\"middle\">×</text><rect x=\"298\" y=\"12\" width=\"110\" height=\"40\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#059669\"/><text x=\"353\" y=\"36\" font-size=\"12\" font-weight=\"800\" fill=\"#047857\" text-anchor=\"middle\">ROE (EPS/BPS)</text></svg>" },
-  { id:"C-09", field:"C", type:"def", ref:"C-9", title:"標準偏差と相関係数（リスクの統計的定義）",
-    body:"<ul><li><strong>標準偏差（σ）：</strong>リターンが平均値からどれくらい上下にブレるか（バラつき）＝金融における<strong>リスク</strong>の大きさ。</li><li><strong>相関係数：</strong>2つの資産の値動きの連動性（−1.0〜＋1.0）。<strong>−1.0に近いほど逆方向に動き、分散投資効果が最大</strong>になる。</li></ul>" },
-  { id:"C-10", field:"C", type:"thm", ref:"C-9", title:"シャープ・レシオ（リスク1単位あたりのリターン）",
-    body:"<strong>シャープ・レシオ ＝ (ポートフォリオ収益率 − 無リスク資産利子率) ÷ 標準偏差</strong>。数値が大きいほど、取ったリスクに対して効率よくリターンを稼いだ優秀な運用と判定する。" },
-  { id:"C-11", field:"C", type:"ex", ref:"C-4・9", title:"最終利回りとシャープ・レシオの計算演習",
-    q:"①表面利率1.0%、残存5年、買付価格98.00円の最終利回り（単利）は？ ②無リスク利子率1.0%で、ファンドA(収益6%/標準偏差10%)とファンドB(収益8%/標準偏差16%)のどちらが優秀か？",
-    a:"① {1.0 ＋ (100−98.00)÷5} ÷ 98.00 × 100 ＝ 1.4 ÷ 98 × 100 ≒ <strong>1.43%</strong>。<br>② A＝(6−1)÷10＝<strong>0.50</strong> ／ B＝(8−1)÷16＝<strong>0.4375</strong> → 数値が大きい<strong>ファンドA</strong>が優秀。" },
-  { id:"C-12", field:"C", type:"warn", ref:"C-10・11", title:"金融商品と税金・セーフティネット",
-    body:"<ul><li><strong>税率：</strong>上場株式等の配当・譲渡益、預貯金・債券利子は <strong>20.315%</strong>（所得税15.315%＋住民税5%）。</li><li><strong>預金保険制度：</strong>決済用預金は全額保護、一般預金は1金融機関ごとに預金者1人あたり<strong>元本1,000万円＋破綻日までの利息</strong>。</li><li><strong>投資者保護基金：</strong>証券会社分別管理資産の補償上限は1人<strong>1,000万円</strong>。</li></ul>" },
+  // ---------- C. 金融資産運用（20投稿・1項目＝1投稿） ----------
+  { id:"C-01", field:"C", type:"def", ref:"C-1", title:"名目GDPと実質GDPの違い",
+    body:"物価変動を含むのが名目GDP、除いたのが実質GDP（経済成長率の指標）。" },
+  { id:"C-02", field:"C", type:"thm", ref:"C-1", title:"景気動向指数と日銀の金融政策",
+    body:"CI（コンポジット・インデックス）は量感・大きさ。公開市場操作（買いオペ・売りオペ）や政策金利で調整。" },
+  { id:"C-03", field:"C", type:"rat", ref:"C-1", title:"金利上昇で既発債価格が下がる理由",
+    body:"新発債の利回りが上がると、低い表面利率の既発債は割引（価格下落）されて均衡する。" },
+  { id:"C-04", field:"C", type:"thm", ref:"C-2", title:"単利・複利と外貨預金の為替コスト",
+    body:"外貨預金はTTS（円→外貨）とTTB（外貨→円）の差が為替手数料。為替差益は雑所得（総合課税）。" },
+  { id:"C-05", field:"C", type:"thm", ref:"C-2", title:"NISAの非課税枠と保有限度額",
+    body:"年間360万円（つみたて120万＋成長240万）、生涯保有限度額<strong>1,800万円</strong>（成長枠1,200万まで）。" },
+  { id:"C-06", field:"C", type:"def", ref:"C-3", title:"投資信託・ETF・J-REITの違い",
+    body:"ETFは取引所上場投信、J-REITは不動産投資法人。REITは配当可能利益の90%超分配等の要件で法人税軽減。" },
+  { id:"C-07", field:"C", type:"thm", ref:"C-3", title:"ドルコスト平均法とトータルリターン",
+    body:"定額購入で高値掴みを抑える手法。トータルリターンは分配金再投資・売却益を加味した実質収益。" },
+  { id:"C-08", field:"C", type:"thm", ref:"C-4", title:"債券の最終利回り（単利）",
+    body:"{表面利率＋(100−買付価格)÷残存期間} ÷ 買付価格 × 100。分母は常に買付価格。" },
+  { id:"C-09", field:"C", type:"thm", ref:"C-4", title:"債券の4利回り（応募者・直接・最終・所有期間）",
+    body:"応募者利回りは発行価格、直接利回りは表面利率÷買付価格、所有期間利回りは売却価格を基準に計算。" },
+  { id:"C-10", field:"C", type:"def", ref:"C-5", title:"日経平均株価とTOPIXの特性",
+    body:"日経平均は225銘柄の株価平均型、TOPIXは東証プライム等の時価総額加重型。" },
+  { id:"C-11", field:"C", type:"thm", ref:"C-5", title:"PER・PBR・ROE・配当性向の計算",
+    body:"PER＝株価÷EPS、PBR＝株価÷BPS、ROE＝純利益÷自己資本、配当性向＝配当金÷純利益×100。" },
+  { id:"C-12", field:"C", type:"rat", ref:"C-5", title:"PBR ＝ PER × ROE の導出",
+    body:"(株価÷EPS)×(EPS÷BPS)＝株価÷BPS。資本効率（ROE）と評価倍率（PER）の積になる。" },
+  { id:"C-13", field:"C", type:"def", ref:"C-6", title:"為替予約と先物・オプションの基本",
+    body:"為替予約は将来の為替レートを確定する取引。コールは買う権利、プットは売る権利。" },
+  { id:"C-14", field:"C", type:"def", ref:"C-9", title:"相関係数と分散投資効果",
+    body:"−1.0〜＋1.0の範囲で、<strong>−1.0に近いほど分散投資効果が大きくなる</strong>。" },
+  { id:"C-15", field:"C", type:"thm", ref:"C-9", title:"シャープ・レシオの計算式",
+    body:"(ポートフォリオ収益率 − 無リスク資産利子率) ÷ 標準偏差。大きいほど効率的。" },
+  { id:"C-16", field:"C", type:"thm", ref:"C-10", title:"上場株式等の損益通算と配当控除",
+    body:"特定口座（源泉徴収あり）なら申告不要も選択可。上場株式等の譲渡損は配当所得等と損益通算・3年繰越可。" },
+  { id:"C-17", field:"C", type:"thm", ref:"C-11", title:"預金保険制度の保護範囲",
+    body:"決済用預金は全額保護、一般預金等は1金融機関・預金者1人あたり<strong>元本1,000万円＋利息</strong>。" },
+  { id:"C-18", field:"C", type:"thm", ref:"C-11", title:"投資者保護基金の補償対象",
+    body:"証券会社破綻時、一般顧客の分別管理対象資産のうち<strong>1,000万円まで</strong>を補償。" },
+  { id:"C-19", field:"C", type:"def", ref:"C-12", title:"金融商品販売法・金融サービス提供法",
+    body:"重要事項の説明義務違反による損害賠償責任や、顧客への勧誘方針策定・公表を定める。" },
+  { id:"C-20", field:"C", type:"ex", ref:"C-4", title:"債券の最終利回り計算演習",
+    q:"表面利率2.0%、買付価格96円、残存期間4年の債券の最終利回り（単利）は？",
+    a:"{2.0＋(100−96)÷4} ÷ 96 × 100 ＝ 3.0 ÷ 96 × 100 ≒ <strong>3.13%</strong>。" },
 
-  // ---------- E. 不動産（10投稿） ----------
-  { id:"E-01", field:"E", type:"def", ref:"E-1", title:"登記簿（表題部・権利部〔甲区・乙区〕）の定義",
-    body:"<ul><li><strong>表題部：</strong>不動産の物理的な状況（所在・地番・地目・地積・床面積）。</li><li><strong>権利部・甲区：</strong><strong>所有権</strong>に関する事項（所有者・差押え・仮登記）。</li><li><strong>権利部・乙区：</strong>所有権<strong>以外</strong>の権利（抵当権・地上権・賃借権）。</li></ul>" },
-  { id:"E-02", field:"E", type:"def", ref:"E-1", title:"一物四価（公示価格・基準地価・路線価・固定資産税評価額）",
-    body:"<ul><li><strong>公示価格（1/1時点）：</strong>一般の土地取引の指標（国土交通省）。</li><li><strong>基準地標準価格（7/1時点）：</strong>都道府県が公表し公示価格を補完。</li><li><strong>相続税路線価（1/1時点）：</strong>公示価格の<strong>約80%</strong>（国税庁）。</li><li><strong>固定資産税評価額（1/1時点）：</strong>公示価格の<strong>約70%</strong>（市町村等・3年ごと評価替え）。</li></ul>" , diagram:"<svg viewBox=\"0 0 420 74\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"20\" y=\"10\" width=\"380\" height=\"14\" rx=\"3\" fill=\"#fed7aa\"/><text x=\"210\" y=\"21\" font-size=\"9.5\" font-weight=\"700\" fill=\"#9a3412\" text-anchor=\"middle\">公示価格 100%（1/1）</text><rect x=\"20\" y=\"28\" width=\"304\" height=\"14\" rx=\"3\" fill=\"#fdba74\"/><text x=\"172\" y=\"39\" font-size=\"9.5\" font-weight=\"700\" fill=\"#7c2d12\" text-anchor=\"middle\">相続税路線価 約80%（1/1）</text><rect x=\"20\" y=\"46\" width=\"266\" height=\"14\" rx=\"3\" fill=\"#fb923c\"/><text x=\"153\" y=\"57\" font-size=\"9.5\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">固定資産税評価額 約70%（3年毎）</text></svg>" },
-  { id:"E-03", field:"E", type:"rat", ref:"E-1", title:"なぜ相続税路線価は公示価格の80%、固定資産税は70%なのか？",
-    body:"不動産は株と違い換金に時間がかかり、地域や時期による価格変動リスクがある。そのため課税価格を時価（100%）にすると過大な負担や不服申立てが増えるおそれがあり、<strong>安全余裕（安全性）を見込んで8割・7割の水準</strong>に抑えている。" },
-  { id:"E-04", field:"E", type:"thm", ref:"E-2", title:"宅建業法（手付金・仲介手数料・重要事項説明）",
-    body:"<ul><li><strong>手付金の上限：</strong>売主が宅建業者の場合、代金の<strong>20%</strong>まで。</li><li><strong>仲介手数料（売買・400万超）：</strong>速算式は <strong>(売買代金 × 3% ＋ 6万円) ＋ 消費税</strong>。</li><li><strong>重要事項説明：</strong>契約締結<strong>前</strong>に宅地建物取引士が書面交付・説明。</li></ul>" },
-  { id:"E-05", field:"E", type:"def", ref:"E-3", title:"建蔽率と容積率（定義）",
-    body:"<ul><li><strong>建蔽率：</strong>敷地面積に対する<strong>建築面積</strong>（真上から見た1階等の投影面積）の割合。風通し・日照・防災の確保が目的。</li><li><strong>容積率：</strong>敷地面積に対する<strong>延べ面積</strong>（各階の床面積の合計）の割合。道路・上下水道など都市インフラとの調和が目的。</li></ul>" , diagram:"<svg viewBox=\"0 0 420 74\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"16\" y=\"10\" width=\"184\" height=\"54\" rx=\"6\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-dasharray=\"3 2\"/><text x=\"108\" y=\"28\" font-size=\"10\" font-weight=\"700\" fill=\"#9a3412\" text-anchor=\"middle\">敷地面積（分母）</text><rect x=\"44\" y=\"34\" width=\"128\" height=\"24\" rx=\"4\" fill=\"#ea580c\"/><text x=\"108\" y=\"50\" font-size=\"9.5\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">建蔽率＝建築面積</text><rect x=\"220\" y=\"10\" width=\"184\" height=\"54\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-dasharray=\"3 2\"/><text x=\"312\" y=\"28\" font-size=\"10\" font-weight=\"700\" fill=\"#92400e\" text-anchor=\"middle\">敷地面積×階数相当</text><rect x=\"242\" y=\"34\" width=\"140\" height=\"24\" rx=\"4\" fill=\"#d97706\"/><text x=\"312\" y=\"50\" font-size=\"9.5\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">容積率＝延べ面積</text></svg>" },
-  { id:"E-06", field:"E", type:"thm", ref:"E-3", title:"建築基準法（接道義務・セットバック・建蔽率緩和）",
-    body:"<ul><li><strong>接道義務：</strong>原則、幅員<strong>4m以上</strong>の道路に<strong>2m以上</strong>接すること。</li><li><strong>セットバック：</strong>幅員4m未満の道路は、道路中心線から<strong>2m後退</strong>した線が境界線（後退部分は建蔽率・容積率の敷地面積に不算入）。</li><li><strong>建蔽率の緩和：</strong>防火地域内の耐火建築物、または特定行政庁指定の角地は各<strong>＋10%</strong>（両方満たせば＋20%）。</li></ul>" },
-  { id:"E-07", field:"E", type:"def", ref:"E-5", title:"不動産の長期・短期譲渡所得の判定基準日",
-    body:"株式やゴルフ会員権と異なり、土地・建物の所有期間は<strong>「譲渡した年の1月1日時点」で5年超かどうか</strong>で判定する（長期：税率20.315%、短期：39.63%）。" },
-  { id:"E-08", field:"E", type:"thm", ref:"E-5", title:"マイホーム売却の特例（3,000万控除・軽減税率）",
-    body:"<ul><li><strong>3,000万円特別控除：</strong>所有期間を問わず適用可（配偶者・直系血族等への譲渡は不可）。</li><li><strong>10年超所有の軽減税率：</strong>6,000万円以下の部分は <strong>14.21%</strong>（所得税10.21%＋住民税4%）。3,000万円特別控除と<strong>併用可</strong>。</li></ul>" },
-  { id:"E-09", field:"E", type:"thm", ref:"E-4・7・8", title:"固定資産税の軽減と借地借家法",
-    body:"<ul><li><strong>住宅用地の固定資産税：</strong>小規模住宅用地（<strong>200㎡以下</strong>）は課税標準が<strong>1/6</strong>、一般住宅用地（200㎡超）は<strong>1/3</strong>。</li><li><strong>普通借地権：</strong>当初存続期間<strong>30年</strong>、1回目更新20年、2回目以降10年。</li><li><strong>定期借家契約：</strong>更新なし。契約書は<strong>書面（電磁的記録可）</strong>が必要。</li></ul>" },
-  { id:"E-10", field:"E", type:"ex", ref:"E-3", title:"建蔽率・容積率と前面道路制限の計算演習",
-    q:"敷地面積200㎡、前面道路幅員4m（住居系地域）、指定建蔽率60%、指定容積率200%のとき、建築面積の上限と延べ面積の上限は？",
-    a:"① 建築面積上限 ＝ 200㎡ × 60% ＝ <strong>120㎡</strong>。<br>② 前面道路による容積率 ＝ 4m × 4/10（住居系）＝ <strong>160%</strong>。指定200%より厳しい160%を適用。<br>③ 延べ面積上限 ＝ 200㎡ × 160% ＝ <strong>320㎡</strong>。" },
+  // ---------- E. 不動産（20投稿・1項目＝1投稿） ----------
+  { id:"E-01", field:"E", type:"def", ref:"E-1", title:"登記簿の表題部・甲区・乙区",
+    body:"表題部は物理的現況、甲区は<strong>所有権</strong>、乙区は所有権以外の権利（抵当権・賃借権等）。" },
+  { id:"E-02", field:"E", type:"def", ref:"E-1", title:"一物四価の水準（公示・路線価・固定資産税）",
+    body:"相続税路線価は公示価格の<strong>約80%</strong>、固定資産税評価額は<strong>約70%</strong>。" },
+  { id:"E-03", field:"E", type:"def", ref:"E-1", title:"不動産鑑定評価の3手法",
+    body:"原価法（積算価格）、取引事例比較法（比準価格）、収益還元法（収益価格：直接還元法・DCF法）。" },
+  { id:"E-04", field:"E", type:"thm", ref:"E-2", title:"宅建業法の仲介手数料速算式（400万超）",
+    body:"(売買代金 × 3% ＋ 6万円) ＋ 消費税。" },
+  { id:"E-05", field:"E", type:"def", ref:"E-2", title:"手付金（証約・解約手付）と契約不適合責任",
+    body:"買主は手付放棄、売主は手付倍返しで契約解除可（履行着手前まで）。契約不適合責任は特約で制限可能（宅建業法除く）。" },
+  { id:"E-06", field:"E", type:"thm", ref:"E-2", title:"借地借家法（普通借地権・定期借地権）",
+    body:"普通借地権の存続期間は当初<strong>30年</strong>。一般定期借地権は50年以上（建物買取請求権・更新・築造による延長なし）。" },
+  { id:"E-07", field:"E", type:"thm", ref:"E-2", title:"普通借家と定期借家の違い",
+    body:"定期借家は更新なし（期間満了で終了）。書面等による事前説明・契約書交付が必要。" },
+  { id:"E-08", field:"E", type:"def", ref:"E-3", title:"都市計画区域・市街化区域・市街化調整区域",
+    body:"市街化区域は積極的に市街化を図る区域、市街化調整区域は原則開発を抑制する区域。" },
+  { id:"E-09", field:"E", type:"def", ref:"E-3", title:"建蔽率と容積率の定義",
+    body:"建蔽率は建築面積÷敷地面積、容積率は延べ面積÷敷地面積の上限。" },
+  { id:"E-10", field:"E", type:"thm", ref:"E-3", title:"建蔽率の緩和（角地・防火地域耐火）",
+    body:"特定行政庁指定の角地は<strong>＋10%</strong>、防火地域内の耐火建築物等は<strong>＋10%</strong>（両方該当で＋20%）。" },
+  { id:"E-11", field:"E", type:"thm", ref:"E-3", title:"接道義務とセットバック",
+    body:"原則幅員<strong>4m以上</strong>の道路に<strong>2m以上</strong>接する。4m未満は中心線から2m後退（後退部分は敷地面積不算入）。" },
+  { id:"E-12", field:"E", type:"ex", ref:"E-3", title:"前面道路制限を含む容積率計算",
+    q:"敷地面積200㎡、道路4m（住居系4/10）、指定容積率200%の延べ面積上限は？",
+    a:"4m×4/10＝160%（指定200%より厳しい方を採用）。200㎡×160%＝<strong>320㎡</strong>。" },
+  { id:"E-13", field:"E", type:"thm", ref:"E-3", title:"農地法（3条・4条・5条）と区分所有法",
+    body:"農地のまま売買は3条、自己転用は4条、転用目的売買は5条。区分所有法の規約設定は議決権・面積の3/4以上。" },
+  { id:"E-14", field:"E", type:"thm", ref:"E-4", title:"住宅用地の固定資産税特例",
+    body:"200㎡以下（小規模住宅用地）は課税標準<strong>1/6</strong>、200㎡超は<strong>1/3</strong>。" },
+  { id:"E-15", field:"E", type:"thm", ref:"E-4", title:"不動産取得税・登録免許税の基本",
+    body:"宅地・住宅の不動産取得税は課税標準特例あり。登録免許税は固定資産税評価額×税率。" },
+  { id:"E-16", field:"E", type:"def", ref:"E-5", title:"不動産譲渡所得の判定基準日",
+    body:"譲渡した年の<strong>1月1日時点</strong>で5年超かどうかで長期・短期を判定する。" },
+  { id:"E-17", field:"E", type:"thm", ref:"E-5", title:"マイホームの3,000万円特別控除",
+    body:"所有期間不問で適用可（10年超の軽減税率14.21%と併用可。親族間譲渡は不可）。" },
+  { id:"E-18", field:"E", type:"thm", ref:"E-7", title:"不動産の有効活用手法（等価交換・建設協力金）",
+    body:"等価交換は土地と建物の持分交換。建設協力金はテナントから資金を借りて建物を建設し賃料と相殺。" },
+  { id:"E-19", field:"E", type:"thm", ref:"E-7", title:"NOI利回り（純収益利回り）",
+    body:"(年間賃料収入 − 運営経費) ÷ 投資額 × 100。減価償却費は原則含めない。" },
+  { id:"E-20", field:"E", type:"def", ref:"E-8", title:"J-REITの仕組みと分配金",
+    body:"多数の投資家から集めた資金で不動産に投資・運用し、賃料収入や売却益を分配する金融商品。" },
 
-  // ---------- F. 相続・事業承継（10投稿） ----------
-  { id:"F-01", field:"F", type:"def", ref:"F-1・2", title:"贈与の成立要件と2つの課税方式（定義）",
-    body:"贈与は「あげます・もらいます」の双方の合意で成立する<strong>諾成・無償・片務契約</strong>。税金は<strong>①暦年課税</strong>（年110万の基礎控除）と、<strong>②相続時精算課税</strong>（年110万基礎控除＋累計2,500万特別控除、後で相続時に合算精算）の2方式。" },
-  { id:"F-02", field:"F", type:"rat", ref:"F-2", title:"なぜ「生前贈与加算（死亡前7年）」があるのか？",
-    body:"亡くなる直前に家族へ資産をまとめて贈与して、相続税の負担を意図的に減らす（駆け込み贈与）のを防ぐため。死亡前<strong>7年以内</strong>の暦年課税贈与は相続財産に持ち戻して課税する（基礎控除110万以下の贈与も対象）。" },
-  { id:"F-03", field:"F", type:"def", ref:"F-3", title:"法定相続人と代襲相続（定義）",
-    body:"配偶者は常に相続人。血族は<strong>①第1順位：子（亡くなっていれば孫へ代襲）、②第2順位：直系尊属（父母等）、③第3順位：兄弟姉妹（甥姪まで1代限り代襲）</strong>の順。<strong>相続放棄した人は代襲相続の原因にならない</strong>。" },
-  { id:"F-04", field:"F", type:"thm", ref:"F-3", title:"法定相続分と遺留分",
-    body:"<ul><li><strong>配偶者＋子：</strong>配偶者<strong>1/2</strong>、子<strong>1/2</strong>。</li><li><strong>配偶者＋直系尊属：</strong>配偶者<strong>2/3</strong>、直系尊属<strong>1/3</strong>。</li><li><strong>配偶者＋兄弟姉妹：</strong>配偶者<strong>3/4</strong>、兄弟姉妹<strong>1/4</strong>。</li><li><strong>遺留分：</strong>直系尊属のみが相続人の場合は<strong>1/3</strong>、それ以外は<strong>1/2</strong>（<strong>兄弟姉妹に遺留分なし</strong>）。</li></ul>" , diagram:"<svg viewBox=\"0 0 420 64\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"12\" y=\"12\" width=\"120\" height=\"40\" rx=\"8\" fill=\"#fdf2f8\" stroke=\"#db2777\"/><text x=\"72\" y=\"36\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9d174d\" text-anchor=\"middle\">配偶者 1/2 ＋ 子 1/2</text><rect x=\"148\" y=\"12\" width=\"124\" height=\"40\" rx=\"8\" fill=\"#fce7f3\" stroke=\"#db2777\"/><text x=\"210\" y=\"36\" font-size=\"10.5\" font-weight=\"700\" fill=\"#9d174d\" text-anchor=\"middle\">配偶者 2/3 ＋ 親 1/3</text><rect x=\"288\" y=\"12\" width=\"120\" height=\"40\" rx=\"8\" fill=\"#fbcfe8\" stroke=\"#db2777\"/><text x=\"348\" y=\"36\" font-size=\"10.5\" font-weight=\"700\" fill=\"#831843\" text-anchor=\"middle\">配偶者 3/4 ＋ 兄弟 1/4</text></svg>" },
-  { id:"F-05", field:"F", type:"def", ref:"F-4", title:"相続税の基礎控除額と申告期限",
-    body:"<ul><li><strong>基礎控除額：</strong><strong>3,000万円 ＋ 600万円 × 法定相続人の数</strong>（相続放棄した人がいても、放棄がなかったものとして人数に含める）。</li><li><strong>申告・納付期限：</strong>相続の開始があったことを知った日の翌日から<strong>10ヶ月以内</strong>。</li></ul>" },
-  { id:"F-06", field:"F", type:"rat", ref:"F-4", title:"なぜ相続税の「小規模宅地等の特例」は最大80%も減額されるのか？",
-    body:"自宅や事業の土地にそのまま高い相続税がかかると、納税のために家や店を売って生活・事業が成り立たなくなるおそれがある。そのため<strong>遺族の居住・事業の継続を保護する政策目的</strong>で大幅減額が認められている。" },
-  { id:"F-07", field:"F", type:"thm", ref:"F-4・6", title:"小規模宅地等の特例（減額割合と限度面積）",
-    body:"<ul><li><strong>特定居住用宅地等：</strong><strong>330㎡</strong>まで <strong>80%減額</strong></li><li><strong>特定事業用宅地等：</strong><strong>400㎡</strong>まで <strong>80%減額</strong></li><li><strong>貸付事業用宅地等：</strong><strong>200㎡</strong>まで <strong>50%減額</strong></li></ul>" , diagram:"<svg viewBox=\"0 0 420 68\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"12\" width=\"126\" height=\"44\" rx=\"8\" fill=\"#fdf2f8\" stroke=\"#db2777\"/><text x=\"73\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#9d174d\" text-anchor=\"middle\">特定居住用</text><text x=\"73\" y=\"47\" font-size=\"10.5\" font-weight=\"800\" fill=\"#be185d\" text-anchor=\"middle\">330㎡ / 80%減</text><rect x=\"147\" y=\"12\" width=\"126\" height=\"44\" rx=\"8\" fill=\"#fce7f3\" stroke=\"#db2777\"/><text x=\"210\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#9d174d\" text-anchor=\"middle\">特定事業用</text><text x=\"210\" y=\"47\" font-size=\"10.5\" font-weight=\"800\" fill=\"#be185d\" text-anchor=\"middle\">400㎡ / 80%減</text><rect x=\"284\" y=\"12\" width=\"126\" height=\"44\" rx=\"8\" fill=\"#fff1f2\" stroke=\"#e11d48\"/><text x=\"347\" y=\"31\" font-size=\"10\" font-weight=\"700\" fill=\"#9f1239\" text-anchor=\"middle\">貸付事業用</text><text x=\"347\" y=\"47\" font-size=\"10.5\" font-weight=\"800\" fill=\"#be123c\" text-anchor=\"middle\">200㎡ / 50%減</text></svg>" },
-  { id:"F-08", field:"F", type:"warn", ref:"F-4", title:"配偶者の税額軽減（相続税）",
-    body:"配偶者が取得した正味の遺産額が、<strong>「1億6,000万円」または「配偶者の法定相続分相当額」のどちらか多い金額まで</strong>は相続税がかからない。適用には<strong>期限内の申告書提出が必要</strong>（税額0円でも申告必須）。" },
-  { id:"F-09", field:"F", type:"thm", ref:"F-5・9", title:"相続財産の評価（貸家建付地・非上場株式）",
-    body:"<ul><li><strong>貸家建付地：</strong>自用地評価額 × (1 − 借地権割合 × 借家権割合〔一律30%〕 × 賃貸割合)。</li><li><strong>非上場株式：</strong>同族株主は<strong>類似業種比準方式・純資産価額方式</strong>（または併用）。それ以外の少数株主は<strong>配当還元方式</strong>。</li></ul>" },
-  { id:"F-10", field:"F", type:"ex", ref:"F-4", title:"相続税の基礎控除と養子の算入上限の計算演習",
-    q:"被相続人Aさんには配偶者、実子1人、普通養子2人がいる（全員健在・放棄なし）。相続税の基礎控除額を計算する際の「法定相続人の数」は何人？基礎控除額はいくら？",
-    a:"実子がいる場合、基礎控除に算入できる普通養子は<strong>1人まで</strong>。よって人数は 配偶者1＋実子1＋養子1＝<strong>3人</strong>。<br>基礎控除額 ＝ 3,000万 ＋ 600万×3 ＝ <strong>4,800万円</strong>。" }
+  // ---------- F. 相続・事業承継（18投稿・1項目＝1投稿） ----------
+  { id:"F-01", field:"F", type:"def", ref:"F-2", title:"暦年課税と相続時精算課税",
+    body:"暦年課税は年110万基礎控除。相続時精算課税は年110万基礎控除＋累計2,500万特別控除で相続時合算。",
+    cond:{ title:"暦年課税 vs 相続時精算課税", sub:"贈与税の選択制度", rows:[["暦年課税","基礎控除110万円／死亡前7年以内の贈与は相続財産へ加算"],["相続時精算課税","基礎控除110万円＋累計2,500万円特別控除（超過20%）"]], note:"相続時精算課税を選択すると暦年課税には戻せない。" } },
+  { id:"F-02", field:"F", type:"rat", ref:"F-2", title:"生前贈与加算（死亡前7年）の趣旨",
+    body:"駆け込み贈与による租税回避を防ぐため、死亡前<strong>7年以内</strong>の暦年課税贈与を相続財産へ持ち戻す。" },
+  { id:"F-03", field:"F", type:"thm", ref:"F-2", title:"贈与税の配偶者控除（おしどり贈与）",
+    body:"婚姻期間<strong>20年以上</strong>の配偶者から居住用不動産等の贈与で最高2,000万円控除（生涯1回）。" },
+  { id:"F-04", field:"F", type:"thm", ref:"F-2", title:"住宅取得等資金・教育資金の非課税特例",
+    body:"直系尊属からの一括贈与に関する非課税制度。適用期限・受贈者年齢・合計所得要件は問題文を確認。" },
+  { id:"F-05", field:"F", type:"def", ref:"F-3", title:"代襲相続と相続放棄の扱い",
+    body:"<strong>相続放棄した人は代襲相続の原因にならない</strong>（兄弟姉妹は甥姪まで1代限り）。" },
+  { id:"F-06", field:"F", type:"thm", ref:"F-3", title:"法定相続分と遺留分",
+    body:"配偶者＋子1/2、親1/3、兄弟1/4。遺留分は直系尊属のみ1/3・他1/2（<strong>兄弟姉妹に遺留分なし</strong>）。" },
+  { id:"F-07", field:"F", type:"thm", ref:"F-3", title:"相続放棄の期限と成年後見制度",
+    body:"相続放棄は自己のために相続開始を知った時から<strong>3ヶ月以内</strong>に家庭裁判所へ申述。後見は補助・保佐・後見の3類型。" },
+  { id:"F-08", field:"F", type:"thm", ref:"F-3", title:"遺言の種類（自筆証書・公正証書・秘密証書）",
+    body:"公正証書遺言は証人2人以上・検認不要。自筆証書遺言は原則検認要（法務局保管制度は不要）。" },
+  { id:"F-09", field:"F", type:"def", ref:"F-4", title:"相続税の基礎控除額と申告期限",
+    body:"3,000万円＋600万円×法定相続人の数。申告・納付期限は<strong>10ヶ月以内</strong>。",
+    cond:{ title:"法定相続人のカウントルール", sub:"養子・相続放棄の扱い", rows:[["普通養子の算入上限","実子あり：1人まで／実子なし：2人まで"],["相続放棄がある場合","基礎控除・非課税枠の人数には含める（相続分は除外)"],["申告期限","相続開始を知った日の翌日から10ヶ月以内"]], note:"配偶者の税額軽減（1億6,000万円または法定相続分）は期限内申告が必要。" } },
+  { id:"F-10", field:"F", type:"thm", ref:"F-4", title:"相続税額の2割加算と配偶者の税額軽減",
+    body:"2割加算は配偶者・1親等血族以外が対象（孫養子等）。配偶者軽減は1億6,000万円または法定相続分まで非課税。" },
+  { id:"F-11", field:"F", type:"thm", ref:"F-4", title:"債務控除と葬式費用の扱い",
+    body:"借入金や未払金は債務控除可。葬式費用は控除可だが、香典返戻・墓石購入・初七日法要等は不可。" },
+  { id:"F-12", field:"F", type:"thm", ref:"F-5", title:"上場株式・取引相場のない株式の評価",
+    body:"上場株式は課税時期の終値等（低い価額を選択可）。非上場株式は類似業種比準価額・純資産価額方式等。" },
+  { id:"F-13", field:"F", type:"thm", ref:"F-6", title:"宅地の評価（路線価方式・倍率方式）",
+    body:"市街地的形態は路線価方式、それ以外は固定資産税評価額×倍率の倍率方式。" },
+  { id:"F-14", field:"F", type:"thm", ref:"F-6", title:"小規模宅地等の特例（減額割合・面積）",
+    body:"特定居住用330㎡（80%減）、特定事業用400㎡（80%減）、貸付事業用200㎡（50%減）。" },
+  { id:"F-15", field:"F", type:"thm", ref:"F-6", title:"貸家建付地の評価式",
+    body:"自用地評価額 × (1 − 借地権割合 × 借家権割合〔30%〕 × 賃貸割合)。" },
+  { id:"F-16", field:"F", type:"thm", ref:"F-7", title:"不動産の相続対策（生前贈与・建築・法人化）",
+    body:"現金より不動産・貸家建付地化で評価圧縮を狙うが、納税資金・分割しやすさ・相続税調査にも留意。" },
+  { id:"F-17", field:"F", type:"thm", ref:"F-9", title:"事業承継対策と民法の特例",
+    body:"自社株分散防止（種類株式・金庫株・信託等）や事業承継税制。遺留分に関する民法の特例（除外合意・固定合意）。" },
+  { id:"F-18", field:"F", type:"ex", ref:"F-4", title:"養子を含む基礎控除の計算演習",
+    q:"配偶者・実子1人・普通養子2人の場合、基礎控除額は？",
+    a:"養子は1人まで算入で計3人。3,000万＋600万×3＝<strong>4,800万円</strong>。" }
+];
 ];
 
 const FIELD_FLOWS = [
   {
     code: "D", title: "D. タックスプランニング（税務の全体ハブ）", color: "#2563eb",
-    svg: `<svg viewBox="0 0 420 96" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="92" height="52" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="50" y="29" font-size="9.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">① 10種の所得</text><text x="50" y="42" font-size="8.2" fill="#475569" text-anchor="middle">収入−経費</text><text x="50" y="54" font-size="7.8" fill="#2563eb" font-weight="700" text-anchor="middle">D-01〜05</text><text x="103" y="40" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="92" height="52" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="160" y="29" font-size="9.5" font-weight="800" fill="#312e81" text-anchor="middle">② 損益通算</text><text x="160" y="42" font-size="8.2" fill="#475569" text-anchor="middle">4所得＋例外</text><text x="160" y="54" font-size="7.8" fill="#4f46e5" font-weight="700" text-anchor="middle">D-06〜10</text><text x="213" y="40" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="92" height="52" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="270" y="29" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">③ 控除・申告</text><text x="270" y="42" font-size="8.2" fill="#475569" text-anchor="middle">15種・税額控除</text><text x="270" y="54" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">D-11〜13</text><text x="323" y="40" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="52" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="375" y="29" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">④ 法人・消費</text><text x="375" y="42" font-size="8.2" fill="#475569" text-anchor="middle">交際費・簡易</text><text x="375" y="54" font-size="7.8" fill="#d97706" font-weight="700" text-anchor="middle">D-14〜15</text><rect x="4" y="70" width="412" height="20" rx="5" fill="#f1f5f9"/><text x="210" y="83" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">他分野との接続：年金(A)・保険金(B)・金融20.315%(C)・譲渡特例(E)がここへ合流</text></svg>`,
+    svg: `<svg viewBox="0 0 420 96" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="92" height="52" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="50" y="29" font-size="9.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">① 10種の所得</text><text x="50" y="42" font-size="8.2" fill="#475569" text-anchor="middle">退職・一時・通算</text><text x="50" y="54" font-size="7.8" fill="#2563eb" font-weight="700" text-anchor="middle">D-01〜10</text><text x="103" y="40" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="92" height="52" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="160" y="29" font-size="9.5" font-weight="800" fill="#312e81" text-anchor="middle">② 控除・申告</text><text x="160" y="42" font-size="8.2" fill="#475569" text-anchor="middle">住宅・青色・準確定</text><text x="160" y="54" font-size="7.8" fill="#4f46e5" font-weight="700" text-anchor="middle">D-11〜20</text><text x="213" y="40" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="92" height="52" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="270" y="29" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">③ 法人・消費</text><text x="270" y="42" font-size="8.2" fill="#475569" text-anchor="middle">インボイス・交際</text><text x="270" y="54" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">D-21〜29</text><text x="323" y="40" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="52" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="375" y="29" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">④ 役員・財務</text><text x="375" y="42" font-size="8.2" fill="#475569" text-anchor="middle">グループ・B/S</text><text x="375" y="54" font-size="7.8" fill="#d97706" font-weight="700" text-anchor="middle">D-30〜35</text><rect x="4" y="70" width="412" height="20" rx="5" fill="#f1f5f9"/><text x="210" y="83" font-size="8.5" font-weight="700" fill="#334155" text-anchor="middle">1投稿＝1項目に分割。⚠️ボタンで条件分岐ポップアップを確認可能</text></svg>`,
     stages: [
-      { label: "Stage 1｜税の基本と10種の所得", sub: "直接/間接税・課税方式・担税力による分類と境界線", refs: ["D-01","D-02","D-03","D-04","D-05"] },
-      { label: "Stage 2｜損益通算と総所得金額", sub: "富士山譲渡の4所得・土地負債利子の例外・計算演習", refs: ["D-06","D-07","D-08","D-09","D-10"] },
-      { label: "Stage 3｜所得控除・税額控除・申告", sub: "基礎/配偶者/扶養/医療・ローン控除・青色・年末調整不可", refs: ["D-11","D-12","D-13"] },
-      { label: "Stage 4｜住民税・法人税・消費税", sub: "交際費1万円以下除外・租税公課・インボイス・簡易課税", refs: ["D-14","D-15"] }
+      { label: "Stage 1｜所得区分と損益通算", sub: "直接/間接・4ステップ・退職/一時・通算", refs: ["D-01","D-02","D-03","D-04","D-05","D-06","D-07","D-08","D-09","D-10"] },
+      { label: "Stage 2｜所得控除・住宅ローン・青色申告", sub: "基礎/配偶者/扶養/医療・住宅・青色・準確定", refs: ["D-11","D-12","D-13","D-14","D-15","D-16","D-17","D-18","D-19","D-20"] },
+      { label: "Stage 3｜住民税・法人税・インボイス", sub: "交際費・租税公課・インボイス経過措置・簡易課税", refs: ["D-21","D-22","D-23","D-24","D-25","D-26","D-27","D-28","D-29"] },
+      { label: "Stage 4｜役員/会社間税務・財務諸表", sub: "役員給与・みなし配当・グループ法人・B/S/P/L", refs: ["D-30","D-31","D-32","D-33","D-34","D-35"] }
     ]
   },
   {
-    code: "A", title: "A. ライフプランニングと資金計画", color: "#0284c7",
-    svg: `<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="94" height="50" rx="8" fill="#f0f9ff" stroke="#0284c7"/><text x="51" y="28" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">① 倫理・家計表</text><text x="51" y="41" font-size="8.2" fill="#475569" text-anchor="middle">法規・CF/BS</text><text x="51" y="53" font-size="7.8" fill="#0284c7" font-weight="700" text-anchor="middle">A-01〜02</text><text x="104" y="38" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="94" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="161" y="28" font-size="9.5" font-weight="800" fill="#312e81" text-anchor="middle">② 6つの係数</text><text x="161" y="41" font-size="8.2" fill="#475569" text-anchor="middle">3組の逆数ペア</text><text x="161" y="53" font-size="7.8" fill="#4f46e5" font-weight="700" text-anchor="middle">A-03〜05</text><text x="214" y="38" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="94" height="50" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="271" y="28" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">③ 社会保険・年金</text><text x="271" y="41" font-size="8.2" fill="#475569" text-anchor="middle">傷病/任意/2階建</text><text x="271" y="53" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">A-06〜10</text><text x="324" y="38" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="50" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="375" y="28" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">④ 老後・住宅</text><text x="375" y="41" font-size="8.2" fill="#475569" text-anchor="middle">iDeCo/ローン</text><text x="375" y="53" font-size="7.8" fill="#d97706" font-weight="700" text-anchor="middle">A-11〜12</text><rect x="4" y="68" width="412" height="18" rx="5" fill="#f1f5f9"/><text x="210" y="80" font-size="8.4" font-weight="700" fill="#334155" text-anchor="middle">実技の山場：A-05（2段階係数）＋ A-11（iDeCo新限度額）＋ D-12（住宅ローン控除）</text></svg>`,
+    code: "A", title: "A. ライフプランニング（年金・社会保険・6係数）", color: "#0284c7",
+    svg: `<svg viewBox="0 0 420 72" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="124" height="46" rx="8" fill="#f0f9ff" stroke="#0284c7"/><text x="70" y="31" font-size="10" font-weight="800" fill="#0369a1" text-anchor="middle">倫理・CF・6係数</text><text x="70" y="47" font-size="8.5" fill="#475569" text-anchor="middle">A-01〜07</text><rect x="148" y="12" width="124" height="46" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="210" y="31" font-size="10" font-weight="800" fill="#312e81" text-anchor="middle">社保・公的年金</text><text x="210" y="47" font-size="8.5" fill="#475569" text-anchor="middle">A-08〜18</text><rect x="288" y="12" width="124" height="46" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="350" y="31" font-size="10" font-weight="800" fill="#065f46" text-anchor="middle">iDeCo・資金計画</text><text x="350" y="47" font-size="8.5" fill="#475569" text-anchor="middle">A-19〜25</text></svg>`,
     stages: [
-      { label: "Stage 1｜FPの倫理・関連法規と家計表", sub: "士業の独占業務・可処分所得で書くCF表・時価評価BS", refs: ["A-01","A-02"] },
-      { label: "Stage 2｜6つの係数（双対ペア・逆数）", sub: "一括／積立／取崩の3組ペアと実技の2段階計算", refs: ["A-03","A-04","A-05"] },
-      { label: "Stage 3｜社会保険と公的年金", sub: "5制度・傷病/任意継続・1〜3号・繰上げ/繰下げ", refs: ["A-06","A-07","A-08","A-09","A-10"] },
-      { label: "Stage 4｜iDeCo・住宅ローン", sub: "掛金限度額・元利均等/元金均等・フラット35", refs: ["A-11","A-12"] }
+      { label: "Stage 1｜倫理・法規・CF・6つの係数", sub: "士業独占・可処分所得・逆数ペア・2段階計算", refs: ["A-01","A-02","A-03","A-04","A-05","A-06","A-07"] },
+      { label: "Stage 2｜健康保険・雇用保険・労災", sub: "高額療養費・傷病手当・任意継続・育休給付", refs: ["A-08","A-09","A-10","A-11","A-12"] },
+      { label: "Stage 3｜公的年金（基礎・厚生・繰上/繰下）", sub: "2階建・受給要件・加給/振替・在職老齢・非課税", refs: ["A-13","A-14","A-15","A-16","A-17","A-18"] },
+      { label: "Stage 4｜企業年金・教育/住宅・中小資金", sub: "国民年金基金・iDeCo・小規模共済・返済方式", refs: ["A-19","A-20","A-21","A-22","A-23","A-24","A-25"] }
     ]
   },
   {
-    code: "B", title: "B. リスク管理（保険の原理と課税）", color: "#059669",
-    svg: `<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="94" height="50" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="51" y="28" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">① 保険の原理</text><text x="51" y="41" font-size="8.2" fill="#475569" text-anchor="middle">大数・収支・告知</text><text x="51" y="53" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">B-01〜02</text><text x="104" y="38" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="94" height="50" rx="8" fill="#f0f9ff" stroke="#0284c7"/><text x="161" y="28" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">② 制度・保護</text><text x="161" y="41" font-size="8.2" fill="#475569" text-anchor="middle">SM比率・クーリング</text><text x="161" y="53" font-size="7.8" fill="#0284c7" font-weight="700" text-anchor="middle">B-03〜04</text><text x="214" y="38" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="94" height="50" rx="8" fill="#eef2ff" stroke="#4f46e5"/><text x="271" y="28" font-size="9.5" font-weight="800" fill="#312e81" text-anchor="middle">③ 生保・損保</text><text x="271" y="41" font-size="8.2" fill="#475569" text-anchor="middle">3型・地震・自賠責</text><text x="271" y="53" font-size="7.8" fill="#4f46e5" font-weight="700" text-anchor="middle">B-05,08〜10</text><text x="324" y="38" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="50" rx="8" fill="#fdf2f8" stroke="#db2777"/><text x="375" y="28" font-size="9.5" font-weight="800" fill="#9d174d" text-anchor="middle">④ 受取時課税</text><text x="375" y="41" font-size="8.2" fill="#475569" text-anchor="middle">相続/一時/贈与</text><text x="375" y="53" font-size="7.8" fill="#db2777" font-weight="700" text-anchor="middle">B-06〜07,11</text><rect x="4" y="68" width="412" height="18" rx="5" fill="#f1f5f9"/><text x="210" y="80" font-size="8.4" font-weight="700" fill="#334155" text-anchor="middle">D・F分野との接続：死亡保険金非課税枠（500万×法定相続人）はB-11とF-05で共通</text></svg>`,
+    code: "B", title: "B. リスク管理（生保・損保・課税・法人）", color: "#059669",
+    svg: `<svg viewBox="0 0 420 64" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="194" height="40" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="107" y="36" font-size="10.5" font-weight="800" fill="#065f46" text-anchor="middle">保険原理・生保/第三 (B-01〜10)</text><rect x="216" y="12" width="194" height="40" rx="8" fill="#f0f9ff" stroke="#0284c7"/><text x="313" y="36" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="middle">損保・課税・法人 (B-11〜20)</text></svg>`,
     stages: [
-      { label: "Stage 1｜保険の原理と安全網", sub: "大数の法則・逆選択防止・SM比率200%・契約者保護機構", refs: ["B-01","B-02","B-03","B-04"] },
-      { label: "Stage 2｜生命保険の基本と受取時課税", sub: "定期/終身/養老・3者の関係で決まる相続/一時/贈与税", refs: ["B-05","B-06","B-07","B-11"] },
-      { label: "Stage 3｜損害保険・地震保険・自賠責", sub: "実損払の原則・地震30〜50%・自賠責上限・賠償責任", refs: ["B-08","B-09","B-10"] }
+      { label: "Stage 1｜保険制度・保護機構", sub: "大数の法則・逆選択・告知義務・SM比率", refs: ["B-01","B-02","B-03","B-04","B-05"] },
+      { label: "Stage 2｜生命保険・第三分野", sub: "定期/終身/養老・収入保障・変額・配当・がん", refs: ["B-06","B-07","B-08","B-09","B-10"] },
+      { label: "Stage 3｜損害保険（火災・地震・自動車）", sub: "実損払・地震保険・自賠責・任意・PL保険", refs: ["B-11","B-12","B-13","B-14","B-15","B-16"] },
+      { label: "Stage 4｜保険と税金・法人契約", sub: "3者関係・生保料控除・経理処理・按分演習", refs: ["B-17","B-18","B-19","B-20"] }
     ]
   },
   {
-    code: "C", title: "C. 金融資産運用（相場・計算・分散）", color: "#7c3aed",
-    svg: `<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="94" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed"/><text x="51" y="28" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">① 相場・投信</text><text x="51" y="41" font-size="8.2" fill="#475569" text-anchor="middle">GDP・金利・NISA</text><text x="51" y="53" font-size="7.8" fill="#7c3aed" font-weight="700" text-anchor="middle">C-01〜04</text><text x="104" y="38" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="94" height="50" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="161" y="28" font-size="9.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">② 債券・株式</text><text x="161" y="41" font-size="8.2" fill="#475569" text-anchor="middle">4利回り・PBR導出</text><text x="161" y="53" font-size="7.8" fill="#2563eb" font-weight="700" text-anchor="middle">C-05〜08</text><text x="214" y="38" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="94" height="50" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="271" y="28" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">③ リスク・評価</text><text x="271" y="41" font-size="8.2" fill="#475569" text-anchor="middle">σ・相関・シャープ</text><text x="271" y="53" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">C-09〜11</text><text x="324" y="38" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="50" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="375" y="28" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">④ 税・保護</text><text x="375" y="41" font-size="8.2" fill="#475569" text-anchor="middle">20.315%・1000万</text><text x="375" y="53" font-size="7.8" fill="#d97706" font-weight="700" text-anchor="middle">C-12</text><rect x="4" y="68" width="412" height="18" rx="5" fill="#f1f5f9"/><text x="210" y="80" font-size="8.4" font-weight="700" fill="#334155" text-anchor="middle">計算の核：債券利回り(C-06)／PBR=PER×ROE(C-08)／シャープ・レシオ(C-10)</text></svg>`,
+    code: "C", title: "C. 金融資産運用（指標・債券・株式・NISA）", color: "#7c3aed",
+    svg: `<svg viewBox="0 0 420 64" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="194" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed"/><text x="107" y="36" font-size="10.5" font-weight="800" fill="#5b21b6" text-anchor="middle">経済・投信・債券/株 (C-01〜13)</text><rect x="216" y="12" width="194" height="40" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="313" y="36" font-size="10.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">PF・税制・保護 (C-14〜20)</text></svg>`,
     stages: [
-      { label: "Stage 1｜マーケット・投信・NISA", sub: "GDP・金利と債券価格・投信3コスト・NISA1,800万", refs: ["C-01","C-02","C-03","C-04"] },
-      { label: "Stage 2｜債券利回りと株式投資指標", sub: "分母=買付価格の導出・EPS/BPS/PER/PBR/ROE", refs: ["C-05","C-06","C-07","C-08"] },
-      { label: "Stage 3｜ポートフォリオ理論・計算演習", sub: "標準偏差σ・相関係数−1.0・シャープ・レシオ", refs: ["C-09","C-10","C-11"] },
-      { label: "Stage 4｜金融商品の税金と保護制度", sub: "税率20.315%・預金保険制度・投資者保護基金", refs: ["C-12"] }
+      { label: "Stage 1｜マーケット・預貯金・NISA", sub: "GDP・日銀・金利逆相関・外貨・NISA", refs: ["C-01","C-02","C-03","C-04","C-05"] },
+      { label: "Stage 2｜投資信託・債券・株式指標", sub: "ETF/REIT・4利回り・PER/PBR/ROE・デリバ", refs: ["C-06","C-07","C-08","C-09","C-10","C-11","C-12","C-13"] },
+      { label: "Stage 3｜ポートフォリオ・税制・保護", sub: "相関係数・シャープ・損益通算・預金/投資者保護", refs: ["C-14","C-15","C-16","C-17","C-18","C-19","C-20"] }
     ]
   },
   {
-    code: "E", title: "E. 不動産（評価・規制・売却特例）", color: "#ea580c",
-    svg: `<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="94" height="50" rx="8" fill="#ffedd5" stroke="#ea580c"/><text x="51" y="28" font-size="9.5" font-weight="800" fill="#9a3412" text-anchor="middle">① 登記・価格</text><text x="51" y="41" font-size="8.2" fill="#475569" text-anchor="middle">甲区/乙区・四価</text><text x="51" y="53" font-size="7.8" fill="#ea580c" font-weight="700" text-anchor="middle">E-01〜03</text><text x="104" y="38" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="94" height="50" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="161" y="28" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">② 取引・法令</text><text x="161" y="41" font-size="8.2" fill="#475569" text-anchor="middle">宅建・建蔽/容積</text><text x="161" y="53" font-size="7.8" fill="#d97706" font-weight="700" text-anchor="middle">E-04〜06,10</text><text x="214" y="38" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="94" height="50" rx="8" fill="#eff6ff" stroke="#2563eb"/><text x="271" y="28" font-size="9.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">③ 譲渡所得・特例</text><text x="271" y="41" font-size="8.2" fill="#475569" text-anchor="middle">1/1基準・3000万</text><text x="271" y="53" font-size="7.8" fill="#2563eb" font-weight="700" text-anchor="middle">E-07〜08</text><text x="324" y="38" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="50" rx="8" fill="#ecfdf5" stroke="#059669"/><text x="375" y="28" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">④ 保有・賃貸</text><text x="375" y="41" font-size="8.2" fill="#475569" text-anchor="middle">1/6軽減・借地借家</text><text x="375" y="53" font-size="7.8" fill="#059669" font-weight="700" text-anchor="middle">E-09</text><rect x="4" y="68" width="412" height="18" rx="5" fill="#f1f5f9"/><text x="210" y="80" font-size="8.4" font-weight="700" fill="#334155" text-anchor="middle">ひっかけ注意：土地建物の長期/短期判定は「譲渡年1/1時点」(E-07) ↔ 総合譲渡は譲渡日時点(D-05)</text></svg>`,
+    code: "E", title: "E. 不動産（登記・取引・制限・税・活用）", color: "#ea580c",
+    svg: `<svg viewBox="0 0 420 64" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="194" height="40" rx="8" fill="#ffedd5" stroke="#ea580c"/><text x="107" y="36" font-size="10.5" font-weight="800" fill="#9a3412" text-anchor="middle">登記・借地借家・制限 (E-01〜13)</text><rect x="216" y="12" width="194" height="40" rx="8" fill="#fef3c7" stroke="#d97706"/><text x="313" y="36" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">取得/譲渡税・活用 (E-14〜20)</text></svg>`,
     stages: [
-      { label: "Stage 1｜登記簿と一物四価", sub: "表題部/甲区/乙区・公示100%/路線価80%/固定70%", refs: ["E-01","E-02","E-03"] },
-      { label: "Stage 2｜取引ルールと建築基準法", sub: "手付/仲介・建蔽率/容積率・接道義務・前面道路制限", refs: ["E-04","E-05","E-06","E-10"] },
-      { label: "Stage 3｜不動産の譲渡・保有税・借地借家", sub: "3,000万控除・10年超14.21%・住宅用地1/6・定期借家", refs: ["E-07","E-08","E-09"] }
+      { label: "Stage 1｜見方・取引・借地借家法", sub: "甲区/乙区・一物四価・鑑定・仲介・借地/借家", refs: ["E-01","E-02","E-03","E-04","E-05","E-06","E-07"] },
+      { label: "Stage 2｜法令上の制限（都計・建基・農地）", sub: "市街化・建蔽/容積・角地・接道・区分所有", refs: ["E-08","E-09","E-10","E-11","E-12","E-13"] },
+      { label: "Stage 3｜税金・有効活用・J-REIT", sub: "固定資産税・3,000万控除・NOI・REIT", refs: ["E-14","E-15","E-16","E-17","E-18","E-19","E-20"] }
     ]
   },
   {
-    code: "F", title: "F. 相続・事業承継（民法・税額・評価）", color: "#db2777",
-    svg: `<svg viewBox="0 0 420 92" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="10" width="94" height="50" rx="8" fill="#fdf2f8" stroke="#db2777"/><text x="51" y="28" font-size="9.5" font-weight="800" fill="#9d174d" text-anchor="middle">① 贈与と法律</text><text x="51" y="41" font-size="8.2" fill="#475569" text-anchor="middle">暦年・精算・7年</text><text x="51" y="53" font-size="7.8" fill="#db2777" font-weight="700" text-anchor="middle">F-01〜02</text><text x="104" y="38" font-size="13" fill="#64748b">→</text><rect x="114" y="10" width="94" height="50" rx="8" fill="#fce7f3" stroke="#db2777"/><text x="161" y="28" font-size="9.5" font-weight="800" fill="#9d174d" text-anchor="middle">② 相続人・相続分</text><text x="161" y="41" font-size="8.2" fill="#475569" text-anchor="middle">代襲・遺留分</text><text x="161" y="53" font-size="7.8" fill="#be185d" font-weight="700" text-anchor="middle">F-03〜04</text><text x="214" y="38" font-size="13" fill="#64748b">→</text><rect x="224" y="10" width="94" height="50" rx="8" fill="#fff1f2" stroke="#e11d48"/><text x="271" y="28" font-size="9.5" font-weight="800" fill="#9f1239" text-anchor="middle">③ 基礎控除・特例</text><text x="271" y="41" font-size="8.2" fill="#475569" text-anchor="middle">10ヶ月・小規模宅地</text><text x="271" y="53" font-size="7.8" fill="#e11d48" font-weight="700" text-anchor="middle">F-05〜08,10</text><text x="324" y="38" font-size="13" fill="#64748b">→</text><rect x="334" y="10" width="82" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed"/><text x="375" y="28" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">④ 財産評価</text><text x="375" y="41" font-size="8.2" fill="#475569" text-anchor="middle">貸家・非上場株</text><text x="375" y="53" font-size="7.8" fill="#7c3aed" font-weight="700" text-anchor="middle">F-09</text><rect x="4" y="68" width="412" height="18" rx="5" fill="#f1f5f9"/><text x="210" y="80" font-size="8.4" font-weight="700" fill="#334155" text-anchor="middle">各チップをタップすると、該当するフィード投稿へ直接ジャンプして復習できます</text></svg>`,
+    code: "F", title: "F. 相続・事業承継（贈与・民法・評価・承継）", color: "#db2777",
+    svg: `<svg viewBox="0 0 420 64" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="194" height="40" rx="8" fill="#fdf2f8" stroke="#db2777"/><text x="107" y="36" font-size="10.5" font-weight="800" fill="#9d174d" text-anchor="middle">贈与・民法・遺言 (F-01〜08)</text><rect x="216" y="12" width="194" height="40" rx="8" fill="#fce7f3" stroke="#db2777"/><text x="313" y="36" font-size="10.5" font-weight="800" fill="#9d174d" text-anchor="middle">相続税・評価・承継 (F-09〜18)</text></svg>`,
     stages: [
-      { label: "Stage 1｜贈与と生前贈与加算", sub: "暦年110万・相続時精算課税・死亡前7年持ち戻し", refs: ["F-01","F-02"] },
-      { label: "Stage 2｜法定相続人・相続分・遺留分", sub: "順位・代襲相続（放棄は代襲なし）・兄弟姉妹に遺留分なし", refs: ["F-03","F-04"] },
-      { label: "Stage 3｜基礎控除・配偶者軽減・小規模宅地", sub: "3,000万＋600万×人・養子上限・80%/50%減額特例", refs: ["F-05","F-06","F-07","F-08","F-10"] },
-      { label: "Stage 4｜財産評価・事業承継", sub: "貸家建付地・非上場株式（類似業種/純資産/配当還元）", refs: ["F-09"] }
+      { label: "Stage 1｜贈与税・特例", sub: "暦年/精算・7年加算・配偶者控除・非課税", refs: ["F-01","F-02","F-03","F-04"] },
+      { label: "Stage 2｜相続と民法・遺言", sub: "代襲/放棄・法定相続分・遺留分・遺言方式", refs: ["F-05","F-06","F-07","F-08"] },
+      { label: "Stage 3｜相続税・財産評価・事業承継", sub: "基礎控除・2割加算・小規模宅地・非上場株", refs: ["F-09","F-10","F-11","F-12","F-13","F-14","F-15","F-16","F-17","F-18"] }
     ]
   }
 ];
@@ -1243,6 +1591,8 @@ function safeSet(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch
 let checkedMap = safeGet(STORAGE_KEY);
 let likesMap = safeGet("fp2_v6_likes");
 let savesMap = safeGet("fp2_v6_saves");
+let commentsMap = safeGet("fp2_v6_comments");
+let openCommentsMap = {};
 let currentField = "ALL";
 let currentType = "ALL";
 let cardIdx = 0;
@@ -1282,13 +1632,17 @@ function renderFeed() {
     const diagramHtml = p.diagram
       ? `<div class="post-diagram">${p.diagram}<div class="diagram-cap">図解：${p.title}</div></div>`
       : "";
+    const condBtnHtml = p.cond
+      ? `<button class="cond-btn" onclick="openCondModal('${p.id}')">⚠️ 条件・数値の詳細</button>`
+      : "";
     const bodyHtml = p.type === "ex"
       ? `<div class="logic-box ${tm.boxClass}">
           <div>${p.q}</div>
           <button class="ans-toggle" onclick="toggleAns('${p.id}')">解答・解説を見る</button>
+          ${condBtnHtml}
           <div class="ans-box" id="ans_${p.id}">${p.a}</div>
         </div>${diagramHtml}`
-      : `<div class="logic-box ${tm.boxClass}">${p.body}</div>${diagramHtml}`;
+      : `<div class="logic-box ${tm.boxClass}">${p.body}${condBtnHtml ? `<div>${condBtnHtml}</div>` : ""}</div>${diagramHtml}`;
 
     return `<article class="post-card" id="post-${p.id}">
       <div class="post-header">
@@ -1307,10 +1661,35 @@ function renderFeed() {
       </div>
       <div class="post-actions">
         <button class="act-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${p.id}', this)">${isLiked ? '❤️' : '🤍'} 理解した</button>
+        <button class="act-btn ${(commentsMap[p.id] && commentsMap[p.id].length) ? 'commented' : ''}" id="cmt_btn_${p.id}" onclick="toggleCommentSection('${p.id}')">💬 コメント${(commentsMap[p.id] && commentsMap[p.id].length) ? ` (${commentsMap[p.id].length})` : ''}</button>
         <button class="act-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${p.id}', this)">${isSaved ? '🔖' : '📑'} 保存</button>
+      </div>
+      <div class="comment-section ${openCommentsMap[p.id] ? 'open' : ''}" id="cmt_sec_${p.id}">
+        <div class="comment-list" id="cmt_list_${p.id}">${renderCommentItems(p.id)}</div>
+        <form class="comment-form" onsubmit="addComment(event, '${p.id}')">
+          <textarea class="comment-input" id="cmt_input_${p.id}" rows="1" placeholder="メモ・気づき・疑問を追加…"></textarea>
+          <button type="submit" class="comment-submit">投稿</button>
+        </form>
       </div>
     </article>`;
   }).join("");
+}
+
+
+function openCondModal(postId) {
+  const p = POSTS.find(x => x.id === postId);
+  if (!p || !p.cond) return;
+  document.getElementById("condModalTitle").textContent = p.cond.title;
+  document.getElementById("condModalSub").textContent = `${p.id} ・ ${p.cond.sub}`;
+  const rowsHtml = p.cond.rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  document.getElementById("condModalBody").innerHTML = `
+    <table class="cond-table"><tbody>${rowsHtml}</tbody></table>
+    <div class="cond-note">⚠️ ${p.cond.note}</div>
+  `;
+  document.getElementById("condModal").classList.add("open");
+}
+function closeCondModal() {
+  document.getElementById("condModal").classList.remove("open");
 }
 
 function toggleAns(id) { document.getElementById(`ans_${id}`).classList.toggle("open"); }
@@ -1327,6 +1706,78 @@ function toggleSave(id, btn) {
   btn.innerHTML = `${savesMap[id] ? '🔖' : '📑'} 保存`;
   if (currentType === "SAVED") renderFeed();
 }
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function renderCommentItems(id) {
+  const list = Array.isArray(commentsMap[id]) ? commentsMap[id] : [];
+  if (!list.length) {
+    return `<div class="comment-empty">まだコメントはありません。自分用のメモやひっかけポイントを残せます。</div>`;
+  }
+  return list.map((c, idx) => `
+    <div class="comment-item">
+      <div class="comment-item-head">
+        <span>${escapeHtml(c.date || "")}</span>
+        <button type="button" class="comment-del-btn" onclick="deleteComment('${id}', ${idx})" aria-label="削除">削除</button>
+      </div>
+      <div class="comment-text">${escapeHtml(c.text)}</div>
+    </div>
+  `).join("");
+}
+
+function updateCommentBtn(id) {
+  const btn = document.getElementById(`cmt_btn_${id}`);
+  if (!btn) return;
+  const cnt = (Array.isArray(commentsMap[id]) ? commentsMap[id] : []).length;
+  btn.classList.toggle("commented", cnt > 0);
+  btn.textContent = cnt > 0 ? `💬 コメント (${cnt})` : "💬 コメント";
+}
+
+function toggleCommentSection(id) {
+  const sec = document.getElementById(`cmt_sec_${id}`);
+  if (!sec) return;
+  const nextOpen = !sec.classList.contains("open");
+  openCommentsMap[id] = nextOpen;
+  sec.classList.toggle("open", nextOpen);
+  if (nextOpen) {
+    const input = document.getElementById(`cmt_input_${id}`);
+    if (input) input.focus();
+  }
+}
+
+function addComment(event, id) {
+  event.preventDefault();
+  const input = document.getElementById(`cmt_input_${id}`);
+  if (!input) return;
+  const text = input.value.trim();
+  if (!text) return;
+  if (!Array.isArray(commentsMap[id])) commentsMap[id] = [];
+  const now = new Date();
+  const dateStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+  commentsMap[id].push({ text, date: dateStr });
+  safeSet("fp2_v6_comments", commentsMap);
+  input.value = "";
+  const listEl = document.getElementById(`cmt_list_${id}`);
+  if (listEl) listEl.innerHTML = renderCommentItems(id);
+  updateCommentBtn(id);
+}
+
+function deleteComment(id, idx) {
+  if (!Array.isArray(commentsMap[id])) return;
+  commentsMap[id].splice(idx, 1);
+  safeSet("fp2_v6_comments", commentsMap);
+  const listEl = document.getElementById(`cmt_list_${id}`);
+  if (listEl) listEl.innerHTML = renderCommentItems(id);
+  updateCommentBtn(id);
+}
+
 
 function renderMap() {
   const c = document.getElementById("fieldFlowsContainer");
@@ -1463,7 +1914,7 @@ const GLOSSARY = [
     num:"建物分の負債利子は通算可", trap:"土地分は損益通算の対象外（租税回避防止）。", refs:["D-08","D-09","D-10"] },
   { id:"GL-D04", term:"準確定申告", reading:"じゅんかくていしんこく", field:"D", mode:"LAW", cat:"申告・納付",
     def:"年の中途で死亡した人の所得税を、相続人が代わって申告・納付する手続き。",
-    num:"期限：相続開始を知った日の翌日から4ヶ月以内", trap:"相続税の10ヶ月以内と混同しない。", refs:["D-12"] },
+    num:"期限：相続開始を知った日の翌日から4ヶ月以内", trap:"相続税の10ヶ月以内と混同しない。", refs:["D-16"] },
   { id:"GL-D05", term:"交際費（1万円基準）", reading:"こうさいひ", field:"D", mode:"LAW", cat:"法人税",
     def:"中小法人の交際費等のうち、社外との飲食費で1人あたり一定額以下のもの。",
     num:"1人1万円以下は除外（社内飲食は除く）", trap:"年800万円枠か飲食費50%かを選択。", refs:["D-14"] },
@@ -1516,7 +1967,7 @@ const GLOSSARY = [
     num:"火災の30〜50%／建物5,000万・家財1,000万", trap:"割引制度（最大50%）は重複適用不可。", refs:["B-09","B-10"] },
   { id:"GL-B07", term:"死亡保険金の課税判定", reading:"しぼうほけんきん", field:"B", mode:"LAW", cat:"保険税務",
     def:"契約者・被保険者・受取人の3者の関係で相続税・一時所得・贈与税に分かれる。",
-    num:"契約＝被保険者→相続税（500万×法定相続人枠）", trap:"契約＝受取人→一時所得、3者別→贈与税。", refs:["B-06","B-07","B-11"] },
+    num:"契約＝被保険者→相続税（500万×法定相続人枠）", trap:"契約＝受取人→一時所得、3者別→贈与税。", refs:["B-06","B-07","B-06"] },
 
   { id:"GL-C01", term:"実質GDP", reading:"じっしつじーでぃーぴー", field:"C", mode:"CALC", cat:"経済指標",
     def:"物価変動の影響を取り除いた国内総生産。景気の実態・成長率を測る。",
@@ -1526,7 +1977,7 @@ const GLOSSARY = [
     num:"残存期間が長いほど価格変動大", trap:"発行体の信用力低下（格下げ）でも価格は下落。", refs:["C-02"] },
   { id:"GL-C03", term:"NISA（非課税保有限度額）", reading:"にーさ", field:"C", mode:"LAW", cat:"税制優遇",
     def:"つみたて投資枠と成長投資枠を併用できる恒久化された非課税口座。",
-    num:"年間360万（つみたて120万＋成長240万）／生涯1,800万", trap:"売却すると翌年以降、簿価ベースで枠が復活。", refs:["C-04","C-12"] },
+    num:"年間360万（つみたて120万＋成長240万）／生涯1,800万", trap:"売却すると翌年以降、簿価ベースで枠が復活。", refs:["C-04","C-08"] },
   { id:"GL-C04", term:"最終利回り", reading:"さいしゅうりまわり", field:"C", mode:"CALC", cat:"債券",
     def:"既発債を買い付け、償還まで保有した場合の年平均利回り（単利）。",
     num:"分母＝買付価格／分子＝表面利率＋(100−買付)÷残存", trap:"応募者利回りは「発行価格」、所有期間は「売却価格」。", refs:["C-05","C-06","C-11"] },
@@ -1548,7 +1999,7 @@ const GLOSSARY = [
     num:"路線価≒公示の80%／固定資産税評価額≒70%", trap:"基準地価は7/1時点、他3つは1/1時点。", refs:["E-02","E-03"] },
   { id:"GL-E03", term:"建蔽率・容積率", reading:"けんぺいりつ・ようせきりつ", field:"E", mode:"CALC", cat:"法令制限",
     def:"建蔽率は建築面積÷敷地面積、容積率は延べ面積÷敷地面積の上限。",
-    num:"前面道路幅員×法定乗数（住居系4/10等）も確認", trap:"指定容積率と道路制限のうち厳しい方を適用。", refs:["E-05","E-10"] },
+    num:"前面道路幅員×法定乗数（住居系4/10等）も確認", trap:"指定容積率と道路制限のうち厳しい方を適用。", refs:["E-05","E-06"] },
   { id:"GL-E04", term:"接道義務・セットバック", reading:"せつどうぎむ", field:"E", mode:"LAW", cat:"法令制限",
     def:"原則、幅員4m以上の道路に2m以上接する義務。4m未満は中心線から2m後退。",
     num:"セットバック部分は敷地面積に不算入", trap:"建蔽率・容積率の算定母数から外れる。", refs:["E-06"] },
@@ -1576,13 +2027,13 @@ const GLOSSARY = [
     num:"直系尊属のみ1/3／それ以外1/2", trap:"兄弟姉妹には遺留分が認められない。", refs:["F-04"] },
   { id:"GL-F05", term:"相続税の基礎控除", reading:"きそこうじょ", field:"F", mode:"CALC", cat:"相続税",
     def:"相続税がかかるかどうかの基準額。申告期限は10ヶ月以内。",
-    num:"3,000万円 ＋ 600万円 × 法定相続人の数", trap:"実子ありの普通養子は1人まで算入可。", refs:["F-05","F-10"] },
+    num:"3,000万円 ＋ 600万円 × 法定相続人の数", trap:"実子ありの普通養子は1人まで算入可。", refs:["F-05","F-08"] },
   { id:"GL-F06", term:"小規模宅地等の特例", reading:"しょうきぼたくちとうのとくれい", field:"F", mode:"LAW", cat:"評価特例",
     def:"被相続人の居住用・事業用宅地の評価額を最大80%減額する特例。",
     num:"居住330㎡(80%)・事業400㎡(80%)・貸付200㎡(50%)", trap:"期限内申告等の要件を満たす必要あり。", refs:["F-06","F-07"] },
   { id:"GL-F07", term:"貸家建付地", reading:"かしやたてつけち", field:"F", mode:"CALC", cat:"財産評価",
     def:"貸家が建っている宅地の相続税評価額。",
-    num:"自用地評価額×(1−借地権割合×借家権30%×賃貸割合)", trap:"借家権割合は全国一律30%。", refs:["F-09"] }
+    num:"自用地評価額×(1−借地権割合×借家権30%×賃貸割合)", trap:"借家権割合は全国一律30%。", refs:["F-07"] }
 ];
 
 // Verify all refs exist in POSTS
